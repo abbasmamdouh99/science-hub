@@ -78,7 +78,8 @@ window.SITE = {
         },
         {
           "id": "s2",
-          "name": "Semester 2"
+          "name": "Semester 2",
+          "layout": "volumes"
         }
       ]
     },
@@ -140,7 +141,8 @@ window.SITE = {
         },
         {
           "id": "s2",
-          "name": "Semester 2"
+          "name": "Semester 2",
+          "layout": "volumes"
         }
       ]
     },
@@ -191,7 +193,8 @@ window.SITE = {
         },
         {
           "id": "s2",
-          "name": "Semester 2"
+          "name": "Semester 2",
+          "layout": "volumes"
         }
       ]
     }
