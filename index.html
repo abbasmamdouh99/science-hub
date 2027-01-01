@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Science Hub</title>
+<meta name="author" content="Te. Abbas Mamdouh">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/hub.css">
+<style>
+.shelf{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;margin:22px 0 28px}
+.spine{position:relative;display:flex;flex-direction:column;justify-content:space-between;min-height:230px;padding:16px;border-radius:18px;color:#fff;text-decoration:none;overflow:hidden;transition:transform .2s}
+.spine:hover{transform:translateY(-4px)}.spine .n{font-size:84px;font-weight:700;line-height:.9;letter-spacing:-.04em}.spine .lbl{font-weight:600;font-size:17px}.spine small{opacity:.9;font-size:13.5px}
+.spine::after{content:"";position:absolute;inset:auto -30px -40px auto;width:140px;height:140px;border-radius:50%;background:rgb(255 255 255/.12)}
+.spine.mine{box-shadow:0 0 0 3px var(--bg),0 0 0 6px var(--gold)}
+.mat{display:flex;gap:12px;align-items:flex-start;text-decoration:none;color:var(--ink);cursor:pointer;text-align:left;width:100%;font:inherit;transition:border-color .2s}
+.mat:hover{border-color:var(--gold)}.mat p{margin:4px 0 0;color:var(--mute);font-size:14.5px}.mat .meta{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.new{background:var(--gold);color:#1d1606}.filters{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}.filters button{min-height:40px;padding:4px 14px;border-radius:99px;border:1px solid var(--line);background:var(--panel);font-weight:600;font-size:14px;cursor:pointer}
+.filters button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.unit{margin-top:26px}.unit>h2{display:flex;align-items:center;gap:10px}.unit>h2::before{content:"";width:10px;height:28px;border-radius:4px;background:var(--gc)}
+.lesson{margin-top:14px}.lesson h3{margin-bottom:10px}.empty{padding:22px;text-align:center;color:var(--mute);border:2px dashed var(--line);border-radius:16px}
+.viewer{position:relative;background:#111;border-radius:16px;overflow:hidden;height:min(74vh,760px)}.viewer iframe,.viewer video,.viewer img{width:100%;height:100%;border:0;display:block;object-fit:contain;background:#fff}
+.login{min-height:100vh;display:grid;place-items:center;padding:16px;background:linear-gradient(160deg,var(--char) 0 46%,var(--bg) 46%)}
+.login .card{width:min(440px,100%);display:grid;gap:14px}.login h1{font-size:30px}
+.search{display:flex;gap:8px;max-width:520px}.crumb{display:flex;flex-wrap:wrap;gap:6px;font-size:14px;color:var(--mute);margin-bottom:6px}.crumb a{color:var(--mute)}
+.semtabs{display:flex;flex-wrap:wrap;gap:10px;margin:14px 0 4px}.semtabs button{display:flex;flex-direction:column;align-items:flex-start;min-width:170px;min-height:56px;padding:8px 18px;border-radius:14px;border:2px solid var(--line);background:var(--panel);color:var(--ink);font:inherit;cursor:pointer;text-align:left}
+.semtabs button b{font-size:17px}.semtabs button small{color:var(--mute);font-size:13px}.semtabs button[aria-selected=true]{background:var(--gc);border-color:var(--gc);color:#fff}.semtabs button[aria-selected=true] small{color:rgb(255 255 255/.85)}
+.semh{margin-top:18px;font-size:clamp(22px,2.6vw,28px)}
+.news li{margin:6px 0}
+@media(max-width:900px){.shelf{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:560px){.shelf{grid-template-columns:repeat(2,minmax(0,1fr))}.spine{min-height:150px}.spine .n{font-size:56px}}
+</style>
+</head>
+<body>
+<div id="app"><div class="wrap"><p class="mute">Loading the Science Hub…</p></div></div>
+<noscript><div class="wrap">Please turn on JavaScript to use the Science Hub.</div></noscript>
+<script src="content.js"></script>
+<script src="assets/hub.js"></script>
+<script>
+{
+const { $, $$, esc } = HUB, app = $('#app');
+let site = HUB.site(), S = site.settings || {};
+document.title = S.title || 'Science Hub';
+const logo = `<svg width="38" height="38" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="19" fill="#D4A247"/><path d="M15 9h10M16.5 9v8l-6 12a2.5 2.5 0 0 0 2.2 3.6h14.6a2.5 2.5 0 0 0 2.2-3.6l-6-12V9" fill="none" stroke="#1d2024" stroke-width="2.4" stroke-linejoin="round"/><path d="M13 25h14" stroke="#1d2024" stroke-width="2.4"/></svg>`;
+const sess = () => HUB.session();
+const visibleGrades = () => { const s = sess(); return site.grades.filter(g => !s || s.teacher || !S.ownGradeOnly || g.id === s.grade); };
+const mats = gid => site.materials.filter(m => m.grade === gid);
+const isNew = m => m.added && (Date.now() - new Date(m.added).getTime()) < 14 * 864e5;
+function top() { const s = sess();
+  return `<header class="top"><a class="brand" href="#home">${logo}<span>${esc(S.title || 'Science Hub')}<small>${esc(S.teacher || '')}</small></span></a>
+    ${s ? `<span class="who">Hello, <b>${esc(s.name)}</b>${s.teacher ? '' : ` · ${esc((site.grades.find(g => g.id === s.grade) || {}).name || '')}${s.cls ? ' · ' + esc(s.cls) : ''}`}</span><button class="btn sm" id="out">Log out</button>` : ''}</header>`; }
+let inGrade = false; const semPick = {};
+const semTag = m => { const g = site.grades.find(x => x.id === m.grade); return g && Array.isArray(g.semesters) && g.semesters.length ? esc(HUB.semName(g, HUB.matSem(site, m)).replace('Semester ', 'S')) + ' · ' : ''; };
+function card(m) { const t = HUB.TYPES[m.type] || HUB.TYPES.other, ln = m.lesson ? HUB.lessonName(site, m.grade, m.lesson) : null;
+  return `<${m.newtab ? `a href="${esc(m.src)}" target="_blank" rel="noopener"` : 'button'} class="card mat" data-m="${esc(m.id)}">${HUB.icon(m.type)}<span><h3>${esc(m.title)}</h3>${m.desc ? `<p>${esc(m.desc)}</p>` : ''}
+    <span class="meta"><span class="chip">${t[0]}</span>${ln && !inGrade ? `<span class="chip">${semTag(m)}${esc(ln[0])} · ${esc(ln[1].split(':')[0])}</span>` : ''}${isNew(m) ? '<span class="chip new">New</span>' : ''}${m.newtab ? '<span class="chip">opens in a new tab</span>' : ''}</span></span></${m.newtab ? 'a' : 'button'}>`; }
+function open(id) { const m = site.materials.find(x => x.id === id); if (!m) return;
+  HUB.log('Opened', m.title, [site.grades.find(g => g.id === m.grade)?.name, ...(HUB.lessonName(site, m.grade, m.lesson) || [])].filter(Boolean).join(' › '));
+  if (!m.newtab) location.hash = 'view-' + id; }
+function bindCards(root = app) { $$('[data-m]', root).forEach(b => b.addEventListener('click', () => open(b.dataset.m))); }
+function bindTop() { const o = $('#out'); if (o) o.onclick = () => { HUB.log('Logged out', ''); HUB.logout(); history.replaceState(null, '', location.pathname + location.search); render(); }; }
+
+function loginView(err) {
+  app.innerHTML = `<div class="login"><form class="card" id="lf" autocomplete="on"><div style="display:flex;gap:12px;align-items:center">${logo}<div><h1>${esc(S.title || 'Science Hub')}</h1><span class="mute">${esc(S.teacher || '')}</span></div></div>
+    <p class="mute" style="margin:0">Log in with the username and password your teacher gave you.</p>
+    <label class="f">Username<input type="text" id="lu" autocomplete="username" autocapitalize="off" spellcheck="false" required></label>
+    <label class="f">Password<input type="password" id="lp" autocomplete="current-password" required></label>
+    <div id="le">${err ? `<div class="fb no">${esc(err)}</div>` : ''}</div><button class="btn pri" id="lb">Log in</button></form></div>`;
+  $('#lf').onsubmit = async e => { e.preventDefault(); const b = $('#lb'); b.disabled = true; b.textContent = 'Checking…';
+    try { await HUB.login($('#lu').value.trim(), $('#lp').value); render(); } catch (er) { $('#le').innerHTML = `<div class="fb no">${esc(er.message)}</div>`; b.disabled = false; b.textContent = 'Log in'; } };
+  $('#lu').focus();
+}
+function home() { const s = sess(), gs = visibleGrades(), mine = s && !s.teacher ? s.grade : null;
+  const ok = new Set(gs.map(g => g.id)), news = site.materials.filter(m => ok.has(m.grade) && m.added).sort((a, b) => b.added.localeCompare(a.added)).slice(0, 6);
+  app.innerHTML = top() + `<main class="wrap"><span class="kick">${esc(S.teacher || '')}</span><h1>${esc(S.tagline || 'Choose your grade')}</h1>
+    <div class="shelf">${gs.map(g => `<a class="spine ${g.id === mine ? 'mine' : ''}" href="#${g.id}" style="background:${esc(g.color)}"><span class="lbl">${esc(g.name.replace(/\d+/, '').trim() || 'Grade')}</span><span class="n">${esc((g.name.match(/\d+/) || [g.name])[0])}</span><small>${g.units.length} unit${g.units.length === 1 ? '' : 's'} · ${mats(g.id).length} material${mats(g.id).length === 1 ? '' : 's'}${g.id === mine ? ' · your grade' : ''}</small></a>`).join('')}</div>
+    <div class="grid g2"><div class="card"><h2>Search all materials</h2><form class="search" id="sf" style="margin-top:12px"><input type="text" id="sq" placeholder="e.g. Punnett, food chain, worksheet" aria-label="Search"><button class="btn dark">Search</button></form><div id="sr" class="grid" style="margin-top:12px"></div></div>
+      <div class="card"><h2>What's new</h2>${news.length ? `<div class="grid" style="margin-top:12px">${news.map(card).join('')}</div>` : '<p class="mute">New lessons and materials will appear here.</p>'}</div></div></main>`;
+  bindTop();
+  bindCards(); $('#sf').onsubmit = e => { e.preventDefault(); const q = $('#sq').value.trim().toLowerCase(), ok = new Set(gs.map(g => g.id));
+    const hits = q ? site.materials.filter(m => ok.has(m.grade) && (m.title + ' ' + (m.desc || '')).toLowerCase().includes(q)).slice(0, 12) : [];
+    $('#sr').innerHTML = q ? (hits.length ? hits.map(card).join('') : '<p class="mute">Nothing found. Try another word.</p>') : ''; bindCards($('#sr')); if (q) HUB.log('Searched', q); };
+}
+function grade(gid) { const g = site.grades.find(x => x.id === gid); if (!g || !visibleGrades().includes(g)) { location.hash = ''; return; }
+  inGrade = true; const all = mats(gid), types = [...new Set(all.map(m => m.type))], useSem = Array.isArray(g.semesters) && g.semesters.length > 0, sems = HUB.sems(g);
+  let filt = 'all', sem = semPick[gid];
+  if (useSem && !sems.some(s => s.id === sem)) { const withContent = sems.filter(s => g.units.some(u => HUB.semOf(u) === s.id) || all.some(m => !m.lesson && HUB.semOf(m) === s.id)); sem = (withContent.at(-1) || sems[0]).id; }
+  const semCount = sid => all.filter(m => HUB.matSem(site, m) === sid).length;
+  const draw = () => { const f = m => filt === 'all' || m.type === filt, inSem = x => !useSem || HUB.semOf(x) === sem;
+    const units = g.units.filter(inSem), gen = all.filter(m => !m.lesson && inSem(m) && f(m)), sName = useSem ? HUB.semName(g, sem) : '';
+    $('#gb').innerHTML = (useSem ? `<h2 class="semh">${esc(sName)}</h2>` : '') +
+      (gen.length ? `<section class="unit"><h2>For the whole grade${useSem ? ' · ' + esc(sName) : ''}</h2><div class="grid g3" style="margin-top:12px">${gen.map(card).join('')}</div></section>` : '') +
+      (units.length ? units.map(u => `<section class="unit"><h2>${esc(u.name)}</h2>${u.lessons.map(l => { const ms = all.filter(m => m.lesson === l.id && f(m));
+        return `<div class="lesson card"><h3>${esc(l.name)}</h3>${ms.length ? `<div class="grid g3">${ms.map(card).join('')}</div>` : `<div class="empty">${filt === 'all' ? 'Materials for this lesson are coming soon.' : 'No materials of this type here.'}</div>`}</div>`; }).join('') || '<div class="empty">Lessons are coming soon.</div>'}</section>`).join('')
+      : gen.length ? '' : `<div class="empty" style="margin-top:20px">${useSem ? `<b>${esc(sName)} is coming soon.</b><br>Your teacher will add the lessons here one by one, with worksheets, presentations and simulations for each lesson.` : `${esc(g.name)} lessons and materials are coming soon.`}</div>`);
+    bindCards($('#gb')); };
+  app.innerHTML = top() + `<main class="wrap" style="--gc:${esc(g.color)}"><div class="crumb"><a href="#home">Home</a>›<span>${esc(g.name)}</span></div><h1 style="color:${esc(g.color)}">${esc(g.name)} Science</h1>
+    ${useSem ? `<div class="semtabs" id="st" role="tablist" aria-label="Semester">${sems.map(s => `<button role="tab" data-s="${esc(s.id)}" aria-selected="${s.id === sem}"><b>${esc(s.name)}</b><small>${semCount(s.id) ? semCount(s.id) + ' material' + (semCount(s.id) === 1 ? '' : 's') : 'coming soon'}</small></button>`).join('')}</div>` : ''}
+    <div class="filters" id="ff">${['all', ...types].map(t => `<button data-f="${t}" aria-pressed="${t === 'all'}">${t === 'all' ? 'Everything' : (HUB.TYPES[t] || HUB.TYPES.other)[0] + 's'}</button>`).join('')}</div><div id="gb"></div></main>`;
+  bindTop(); $$('#ff button').forEach(b => b.onclick = () => { filt = b.dataset.f; $$('#ff button').forEach(x => x.setAttribute('aria-pressed', x === b)); draw(); });
+  $$('#st button').forEach(b => b.onclick = () => { sem = semPick[gid] = b.dataset.s; $$('#st button').forEach(x => x.setAttribute('aria-selected', x === b)); draw(); HUB.log('Opened semester', HUB.semName(g, sem), g.name); }); draw();
+  HUB.log('Visited', g.name);
+}
+function view(id) { const m = site.materials.find(x => x.id === id), g = m && site.grades.find(x => x.id === m.grade);
+  if (!m || !visibleGrades().includes(g)) { location.hash = ''; return; }
+  const src = m.src, ext = HUB.ext(src), abs = new URL(src, location.href).href, yt = HUB.yt(src), web = HUB.isWeb(src), online = /^https?:$/.test(location.protocol), pub = online && !/^(localhost|127\.|10\.|192\.168\.|\[?::1)/.test(location.hostname);
+  let body, note = '';
+  if (yt) body = online ? `<iframe src="https://www.youtube-nocookie.com/embed/${yt}" allow="autoplay; encrypted-media; fullscreen" allowfullscreen title="${esc(m.title)}"></iframe>` : null;
+  else if (['mp4', 'webm', 'ogg', 'mov'].includes(ext)) body = `<video src="${esc(src)}" controls playsinline></video>`;
+  else if (['png', 'jpg', 'jpeg', 'gif', 'webp', 'svg'].includes(ext)) body = `<img src="${esc(src)}" alt="${esc(m.title)}">`;
+  else if (['pdf', 'html', 'htm', 'txt'].includes(ext) || (web && !['pptx', 'ppt', 'docx', 'doc', 'xlsx', 'xls'].includes(ext))) body = `<iframe src="${esc(src)}" title="${esc(m.title)}" allowfullscreen></iframe>`;
+  else if (['pptx', 'ppt', 'docx', 'doc', 'xlsx', 'xls'].includes(ext)) { if (pub) body = `<iframe src="https://view.officeapps.live.com/op/embed.aspx?src=${encodeURIComponent(abs)}" title="${esc(m.title)}" allowfullscreen></iframe>`;
+    note = pub ? 'If the file does not show, use the Download button.' : 'This file opens in PowerPoint or Word on your computer. Use the button below.'; }
+  if (web && !yt) note = note || 'Some websites do not allow showing inside this page. If it stays blank, press “Open in a new tab”.';
+  const ln = HUB.lessonName(site, m.grade, m.lesson);
+  app.innerHTML = top() + `<main class="wrap"><div class="crumb"><a href="#home">Home</a>›<a href="#${g.id}">${esc(g.name)}</a>${ln ? `›<span>${semTag(m)}${esc(ln[0])} · ${esc(ln[1])}</span>` : ''}</div>
+    <div style="display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;margin-bottom:12px"><div style="display:flex;gap:12px;align-items:center">${HUB.icon(m.type, 48)}<div><h1 style="font-size:clamp(22px,3vw,34px)">${esc(m.title)}</h1>${m.desc ? `<span class="mute">${esc(m.desc)}</span>` : ''}</div></div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap"><a class="btn" href="#${g.id}">← Back</a><a class="btn dark" href="${esc(src)}" target="_blank" rel="noopener">Open in a new tab</a>${web ? '' : `<a class="btn pri" href="${esc(src)}" download>Download</a>`}</div></div>
+    ${body ? `<div class="viewer">${body}</div>` : `<div class="card empty" style="padding:40px">${HUB.icon(m.type, 64)}<p>${esc(note || 'Open this material with the buttons above.')}</p></div>`}${body && note ? `<p class="mute" style="font-size:14px">${esc(note)}</p>` : ''}</main>`;
+  bindTop();
+}
+function render() {
+  site = HUB.site(); S = site.settings || {}; inGrade = false;
+  if (HUB.needLogin()) return loginView();
+  const h = location.hash.slice(1);
+  if (h.startsWith('view-')) view(h.slice(5)); else if (site.grades.some(g => g.id === h)) grade(h); else home();
+  window.scrollTo(0, 0);
+}
+addEventListener('hashchange', render);
+if (/[?&]draft/.test(location.search)) setTimeout(() => HUB.toast('Preview of your unsaved changes'), 300);
+render();
+}
+</script>
+</body>
+</html>

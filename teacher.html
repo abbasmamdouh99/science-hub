@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Teacher panel · Science Hub</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/hub.css">
+<style>
+.tp{display:grid;grid-template-columns:230px minmax(0,1fr);gap:18px;align-items:start}
+.side{position:sticky;top:76px;display:grid;gap:6px}.side button{display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:46px;padding:8px 14px;border-radius:12px;border:1px solid transparent;background:transparent;text-align:left;font-weight:600;cursor:pointer}
+.side button[aria-current]{background:var(--panel);border-color:var(--line);box-shadow:var(--shadow)}.badge{background:var(--gold);color:#1d1606;border-radius:99px;padding:0 8px;font-size:13px}
+.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.form{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:12px}
+.mrow{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:12px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}.mrow:last-child{border:0}
+.mrow b{display:block}.mrow small{color:var(--mute);overflow-wrap:anywhere}.acts{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+.u{border:1px solid var(--line);border-radius:14px;padding:12px;margin-top:12px}.l{display:flex;gap:8px;align-items:center;padding:6px 0 6px 14px;border-left:3px solid var(--line);margin:6px 0}
+.l input,.uhead input{min-height:38px}.uhead{display:flex;gap:8px;align-items:center}
+.steps{display:grid;gap:8px;counter-reset:s;padding:0;margin:12px 0;list-style:none}.steps li{counter-increment:s;display:grid;grid-template-columns:32px minmax(0,1fr);gap:10px}
+.steps li::before{content:counter(s);width:28px;height:28px;border-radius:99px;background:var(--gold);color:#1d1606;display:grid;place-items:center;font-weight:700}
+.tl{list-style:none;padding:0;margin:0}.tl li{display:grid;grid-template-columns:8.5em minmax(0,1fr) auto;gap:12px;padding:10px 0;border-bottom:1px solid var(--line);font-size:14.5px}
+.tl time{color:var(--mute);font-variant-numeric:tabular-nums}.score{font-weight:700;color:var(--ok);white-space:nowrap}
+.stat{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,140px),1fr));gap:10px}.stat div{background:var(--soft);border-radius:12px;padding:10px 12px}.stat b{display:block;font-size:24px}
+tr.click{cursor:pointer}tr.click:hover td{background:var(--soft)}
+@media(max-width:860px){.tp{grid-template-columns:minmax(0,1fr)}.side{position:static;grid-template-columns:repeat(auto-fit,minmax(130px,1fr))}.tl li{grid-template-columns:minmax(0,1fr)}}
+</style>
+</head>
+<body>
+<header class="top"><a class="brand" href="index.html" title="Open the student site"><svg width="38" height="38" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="19" fill="#D4A247"/><path d="M15 9h10M16.5 9v8l-6 12a2.5 2.5 0 0 0 2.2 3.6h14.6a2.5 2.5 0 0 0 2.2-3.6l-6-12V9" fill="none" stroke="#1d2024" stroke-width="2.4" stroke-linejoin="round"/></svg><span>Teacher panel<small id="tName"></small></span></a>
+  <a class="btn sm" href="index.html?draft" target="_blank" rel="noopener">Preview my changes</a><a class="btn sm" href="HOW-TO-SET-UP.html" target="_blank" rel="noopener">Help</a></header>
+<div class="wrap"><div class="tp">
+  <nav class="side" aria-label="Teacher sections">
+    <button data-t="mat">Materials</button><button data-t="les">Grades, units and lessons</button><button data-t="act">Student activity</button>
+    <button data-t="chg">Change history</button><button data-t="set">Settings</button><button data-t="save">Save and publish <span class="badge" id="pend"></span></button>
+  </nav>
+  <main id="main"></main>
+</div></div>
+<script src="content.js"></script>
+<script src="assets/hub.js"></script>
+<script>
+{
+const { $, $$, esc, ls } = HUB, KK = 'sciencehub-teacherkey';
+const clone = o => JSON.parse(JSON.stringify(o));
+let D = ls.get(HUB.DKEY); // working copy: {site, pending:[]}
+const fresh = { site: clone(window.SITE || { settings: {}, grades: [], materials: [] }), pending: [] };
+if (!D || !D.site) D = { site: clone(fresh.site), pending: [] };
+D.site.changelog = D.site.changelog || []; D.site.settings = D.site.settings || {};
+const site = () => D.site;
+const persist = () => { ls.set(HUB.DKEY, D); const n = D.pending.length; $('#pend').textContent = n || ''; $('#tName').textContent = site().settings.teacher || ''; };
+function change(action, item, grade, details = '') { const c = { t: Date.now(), action, item, grade, details }; D.pending.push(c); site().changelog.push(c); if (site().changelog.length > 300) site().changelog.shift(); persist(); }
+const gName = id => (site().grades.find(g => g.id === id) || {}).name || id;
+const gFolder = id => 'materials/' + (gName(id).toLowerCase().replace(/[^a-z0-9]+/g, '') || id) + '/';
+const uid = p => p + Date.now().toString(36) + Math.random().toString(36).slice(2, 5);
+let tab = 'mat', curGrade = (site().grades.find(g => g.id === 'g7') || site().grades[0] || {}).id;
+
+function show(t) { tab = t; $$('.side button').forEach(b => b.toggleAttribute('aria-current', b.dataset.t === t)); ({ mat, les, act, chg, set, save })[t](); window.scrollTo(0, 0); }
+$$('.side button').forEach(b => b.onclick = () => show(b.dataset.t));
+const gradeSel = (id, sel) => `<select id="${id}">${site().grades.map(g => `<option value="${esc(g.id)}" ${g.id === sel ? 'selected' : ''}>${esc(g.name)}</option>`).join('')}</select>`;
+const gObj = id => site().grades.find(x => x.id === id);
+const semSel = (id, gid, sel, all) => `<select id="${id}">${all ? `<option value="">All semesters</option>` : ''}${HUB.sems(gObj(gid)).map(s => `<option value="${esc(s.id)}" ${s.id === sel ? 'selected' : ''}>${esc(s.name)}</option>`).join('')}</select>`;
+const useSem = (g, sid) => { if (g && sid && sid !== 's1' && !(Array.isArray(g.semesters) && g.semesters.length)) g.semesters = clone(HUB.SEMS); };
+const TYPEHINT = { presentation: 'Presentation (PowerPoint)', simulation: 'Simulation / HTML app', worksheet: 'Worksheet (Word or PDF)', lesson: 'Lesson (PDF or notes)' };
+let curSem = '';
+const lessonOpts = (gid, sel, sem) => { const g = gObj(gid); sem = sem || 's1'; return `<option value="">The whole grade · ${esc(HUB.semName(g, sem))} (not one lesson)</option>` + (g ? g.units.filter(u => HUB.semOf(u) === sem).map(u => `<optgroup label="${esc(u.name)}">${u.lessons.map(l => `<option value="${esc(l.id)}" ${l.id === sel ? 'selected' : ''}>${esc(l.name)}</option>`).join('')}</optgroup>`).join('') : ''); };
+
+/* ---------- Materials ---------- */
+function mat() {
+  const ms = site().materials.filter(m => m.grade === curGrade && (!curSem || HUB.matSem(site(), m) === curSem));
+  $('#main').innerHTML = `<div class="row" style="justify-content:space-between"><div><span class="kick">Materials</span><h1>Lessons, PPTs, simulations and more</h1></div><button class="btn pri" id="add">+ Add material</button></div>
+    <div class="row" style="margin:14px 0"><label class="f" style="min-width:220px">Grade ${gradeSel('gsel', curGrade)}</label><label class="f" style="min-width:180px">Semester ${semSel('ssel', curGrade, curSem, true)}</label></div><div id="form"></div>
+    <div class="card">${ms.length ? ms.map((m, i) => { const ln = HUB.lessonName(site(), m.grade, m.lesson);
+      return `<div class="mrow">${HUB.icon(m.type)}<div><b>${esc(m.title)}</b><small>${esc(HUB.semName(gObj(m.grade), HUB.matSem(site(), m)))} · ${ln ? esc(ln[0] + ' · ' + ln[1]) : 'Whole grade'} · ${esc((HUB.TYPES[m.type] || HUB.TYPES.other)[0])} · ${esc(m.src)}</small></div>
+        <div class="acts"><button class="btn sm" data-up="${i}" aria-label="Move up">↑</button><button class="btn sm" data-ed="${esc(m.id)}">Edit</button><button class="btn sm danger" data-del="${esc(m.id)}">Delete</button></div></div>`; }).join('')
+      : `<p class="mute">No materials for ${esc(gName(curGrade))}${curSem ? ' · ' + esc(HUB.semName(gObj(curGrade), curSem)) : ''} yet. Press “Add material”.</p>`}</div>`;
+  $('#gsel').onchange = e => { curGrade = e.target.value; mat(); }; $('#ssel').onchange = e => { curSem = e.target.value; mat(); };
+  $('#add').onclick = () => form(); $$('[data-ed]').forEach(b => b.onclick = () => form(site().materials.find(m => m.id === b.dataset.ed)));
+  $$('[data-del]').forEach(b => b.onclick = () => { const m = site().materials.find(x => x.id === b.dataset.del); if (!confirm(`Delete “${m.title}”?`)) return;
+    site().materials = site().materials.filter(x => x !== m); change('Removed material', m.title, m.grade); mat(); });
+  $$('[data-up]').forEach(b => b.onclick = () => { const i = +b.dataset.up; if (!i) return; const a = site().materials, x = ms[i], y = ms[i - 1], ix = a.indexOf(x), iy = a.indexOf(y); [a[ix], a[iy]] = [a[iy], a[ix]]; persist(); mat(); });
+}
+function form(m) {
+  const edit = !!m; m = m ? clone(m) : { grade: curGrade, lesson: '', type: 'presentation', title: '', desc: '', src: '', newtab: false }; const sem0 = edit ? HUB.matSem(site(), m) : (curSem || 's1');
+  const web = HUB.isWeb(m.src);
+  $('#form').innerHTML = `<div class="card" style="margin-bottom:16px;border-color:var(--gold)"><h2>${edit ? 'Edit material' : 'Add a material'}</h2><div class="form" style="margin-top:12px">
+    <label class="f">Title<input type="text" id="fT" value="${esc(m.title)}" placeholder="e.g. Unit 3 Lesson 1 slides"></label>
+    <label class="f">Type<select id="fY">${Object.entries(HUB.TYPES).map(([k, v]) => `<option value="${k}" ${k === m.type ? 'selected' : ''}>${esc(TYPEHINT[k] || v[0])}</option>`).join('')}</select></label>
+    <label class="f">Grade${gradeSel('fG', m.grade)}</label><label class="f">Semester${semSel('fSm', m.grade, sem0)}</label><label class="f">Lesson<select id="fL">${lessonOpts(m.grade, m.lesson, sem0)}</select></label></div>
+    <label class="f" style="margin-top:12px">Short description <span>(optional)</span><input type="text" id="fD" value="${esc(m.desc || '')}"></label>
+    <fieldset style="border:1px solid var(--line);border-radius:12px;margin-top:12px;padding:12px"><legend style="font-weight:600;padding:0 6px">Where is it?</legend>
+      <div class="row"><label><input type="radio" name="src" value="file" ${!web ? 'checked' : ''}> A file in the website folder (PPT, PDF, Word, video, picture, HTML simulation)</label><label><input type="radio" name="src" value="web" ${web ? 'checked' : ''}> A web link (YouTube, PhET, Google Slides, OneDrive…)</label></div>
+      <div id="srcF" style="margin-top:10px" ${web ? 'hidden' : ''}><label class="f">Choose the file <span>(this only reads its name; you copy the file into the folder yourself)</span><input type="file" id="fFile"></label>
+        <label class="f" style="margin-top:8px">File path inside the website folder<input type="text" id="fP" value="${esc(web ? '' : m.src)}" placeholder="${esc(gFolder(m.grade))}my-slides.pptx"></label><div id="fHint" class="mute" style="font-size:14px;margin-top:6px"></div></div>
+      <div id="srcW" style="margin-top:10px" ${web ? '' : 'hidden'}><label class="f">Web address (must start with https://)<input type="url" id="fU" value="${esc(web ? m.src : '')}" placeholder="https://"></label></div>
+      <label style="display:block;margin-top:10px"><input type="checkbox" id="fN" ${m.newtab ? 'checked' : ''}> Open in a new tab instead of inside the site (best for full simulations and apps)</label></fieldset>
+    <div id="fErr"></div><div class="row" style="margin-top:12px"><button class="btn pri" id="fS">${edit ? 'Save changes' : 'Add material'}</button><button class="btn ghost" id="fC">Cancel</button></div></div>`;
+  const hint = () => { const p = $('#fP').value.trim(); $('#fHint').innerHTML = p ? `Copy the file <b>${esc(p.split('/').pop())}</b> into the folder <b>${esc(p.split('/').slice(0, -1).join('/') || '(main folder)')}</b> of the website before uploading.${/\.(pptx?|docx?|xlsx?)$/i.test(p) ? ' PowerPoint and Word files show inside the site once it is online; on a computer they open in PowerPoint/Word.' : ''}` : ''; };
+  $('#fSm').onchange = e => { $('#fL').innerHTML = lessonOpts($('#fG').value, '', e.target.value); };
+  $('#fG').onchange = e => { const sv = $('#fSm').value; $('#fSm').outerHTML = semSel('fSm', e.target.value, sv); $('#fSm').onchange = ev => { $('#fL').innerHTML = lessonOpts($('#fG').value, '', ev.target.value); }; $('#fL').innerHTML = lessonOpts(e.target.value, '', $('#fSm').value); const p = $('#fP'); if (p.value.startsWith('materials/')) p.value = gFolder(e.target.value) + p.value.split('/').pop(); hint(); };
+  $$('[name=src]').forEach(r => r.onchange = () => { const w = $('[name=src]:checked').value === 'web'; $('#srcF').hidden = w; $('#srcW').hidden = !w; });
+  $('#fFile').onchange = e => { const f = e.target.files[0]; if (!f) return; $('#fP').value = gFolder($('#fG').value) + f.name; if (!$('#fT').value) $('#fT').value = f.name.replace(/\.[^.]+$/, '').replace(/[_-]+/g, ' ');
+    const x = HUB.ext(f.name); $('#fY').value = { ppt: 'presentation', pptx: 'presentation', pdf: 'lesson', doc: 'worksheet', docx: 'worksheet', mp4: 'video', webm: 'video', png: 'image', jpg: 'image', jpeg: 'image', html: 'simulation', htm: 'simulation' }[x] || $('#fY').value;
+    $('#fN').checked = ['html', 'htm'].includes(x); hint(); };
+  $('#fP').oninput = hint; hint();
+  $('#fC').onclick = () => $('#form').innerHTML = '';
+  $('#fS').onclick = () => { const w = $('[name=src]:checked').value === 'web', src = w ? $('#fU').value.trim() : $('#fP').value.trim().replace(/^\/+/, ''), title = $('#fT').value.trim();
+    const err = !title ? 'Please give it a title.' : !src ? 'Please choose a file or type a web address.' : w && !/^https:\/\//i.test(src) ? 'Web addresses must start with https://' : '';
+    if (err) { $('#fErr').innerHTML = `<div class="fb no" style="margin-top:10px">${err}</div>`; return; }
+    Object.assign(m, { title, type: $('#fY').value, grade: $('#fG').value, lesson: $('#fL').value, desc: $('#fD').value.trim(), src, newtab: $('#fN').checked });
+    const sm = $('#fSm').value || 's1'; if (m.lesson) delete m.semester; else { m.semester = sm; useSem(gObj(m.grade), sm); }
+    if (edit) { const i = site().materials.findIndex(x => x.id === m.id); site().materials[i] = m; change('Edited material', m.title, m.grade); }
+    else { m.id = uid('m'); m.added = new Date().toISOString().slice(0, 10); site().materials.push(m); change('Added material', m.title, m.grade, [HUB.semName(gObj(m.grade), HUB.matSem(site(), m)), ...(HUB.lessonName(site(), m.grade, m.lesson) || [])].join(' · ')); }
+    curGrade = m.grade; HUB.toast(edit ? 'Saved' : 'Material added'); mat(); };
+  $('#fT').focus(); $('#form').scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
+
+/* ---------- Grades, units, lessons ---------- */
+function les() {
+  const g = site().grades.find(x => x.id === curGrade) || site().grades[0];
+  $('#main').innerHTML = `<span class="kick">Structure</span><h1>Grades, units and lessons</h1><div class="row" style="margin:14px 0"><label class="f" style="min-width:220px">Grade ${gradeSel('gsel', g.id)}</label>
+      <label class="f">Grade name<input type="text" id="gn" value="${esc(g.name)}"></label><label class="f">Colour<input type="color" id="gc" value="${esc(g.color)}" style="min-height:44px;width:70px"></label></div>
+    ${HUB.sems(g).map(sm => { const us = g.units.map((u, ui) => [u, ui]).filter(([u]) => HUB.semOf(u) === sm.id);
+      return `<div class="card semcard" style="margin-top:14px"><h2>${esc(sm.name)} <span class="mute" style="font-size:15px;font-weight:400">· ${us.length} unit${us.length === 1 ? '' : 's'}</span></h2>
+      ${us.map(([u, ui]) => `<div class="u"><div class="uhead"><input type="text" value="${esc(u.name)}" data-un="${ui}" aria-label="Unit name"><select data-usem="${ui}" aria-label="Semester of this unit" style="min-height:38px;width:150px;flex:none">${HUB.sems(g).map(x => `<option value="${esc(x.id)}" ${x.id === sm.id ? 'selected' : ''}>${esc(x.name)}</option>`).join('')}</select><button class="btn sm" data-uup="${ui}" aria-label="Move unit up">↑</button><button class="btn sm danger" data-udel="${ui}">Delete unit</button></div>
+      ${u.lessons.map((l, li) => `<div class="l"><input type="text" value="${esc(l.name)}" data-ln="${ui}.${li}" aria-label="Lesson name"><button class="btn sm" data-lup="${ui}.${li}" aria-label="Move lesson up">↑</button><button class="btn sm danger" data-ldel="${ui}.${li}">Delete</button></div>`).join('')}
+      <button class="btn sm" data-ladd="${ui}" style="margin-top:6px">+ Add lesson</button></div>`).join('') || `<p class="mute">No units in ${esc(sm.name)} yet. Add a unit, then its lessons; then attach worksheets, PowerPoints and HTML simulations to each lesson in Materials.</p>`}
+      <div class="row" style="margin-top:14px"><button class="btn pri" data-uadd="${esc(sm.id)}">+ Add unit to ${esc(sm.name)}</button></div></div>`; }).join('')}
+    <div class="row" style="margin-top:14px"><button class="btn" id="gadd">+ Add a new grade</button></div>`;
+  $('#gsel').onchange = e => { curGrade = e.target.value; les(); };
+  $('#gn').onchange = e => { const old = g.name; g.name = e.target.value.trim() || old; change('Renamed grade', `${old} → ${g.name}`, g.id); };
+  $('#gc').onchange = e => { g.color = e.target.value; change('Changed grade colour', g.name, g.id); };
+  $$('[data-un]').forEach(i => i.onchange = () => { const u = g.units[+i.dataset.un], old = u.name; u.name = i.value.trim() || old; change('Renamed unit', `${old} → ${u.name}`, g.id); });
+  $$('[data-ln]').forEach(i => i.onchange = () => { const [a, b] = i.dataset.ln.split('.').map(Number), l = g.units[a].lessons[b], old = l.name; l.name = i.value.trim() || old; change('Renamed lesson', `${old} → ${l.name}`, g.id); });
+  $$('[data-uup]').forEach(b => b.onclick = () => { const i = +b.dataset.uup, sm = HUB.semOf(g.units[i]); let j = i - 1; while (j >= 0 && HUB.semOf(g.units[j]) !== sm) j--; if (j >= 0) { [g.units[j], g.units[i]] = [g.units[i], g.units[j]]; persist(); les(); } });
+  $$('[data-usem]').forEach(sel => sel.onchange = () => { const u = g.units[+sel.dataset.usem]; u.semester = sel.value; useSem(g, sel.value); change('Moved unit', `${u.name} → ${HUB.semName(g, sel.value)}`, g.id); les(); });
+  $$('[data-lup]').forEach(b => b.onclick = () => { const [a, i] = b.dataset.lup.split('.').map(Number), L = g.units[a].lessons; if (i) { [L[i - 1], L[i]] = [L[i], L[i - 1]]; persist(); les(); } });
+  $$('[data-udel]').forEach(b => b.onclick = () => { const u = g.units[+b.dataset.udel], ids = u.lessons.map(l => l.id), n = site().materials.filter(m => m.grade === g.id && ids.includes(m.lesson)).length;
+    if (!confirm(`Delete ${u.name}${n ? ` and its ${n} material link${n > 1 ? 's' : ''}` : ''}? (Files in the folder are not deleted.)`)) return;
+    site().materials = site().materials.filter(m => !(m.grade === g.id && ids.includes(m.lesson))); g.units.splice(+b.dataset.udel, 1); change('Removed unit', u.name, g.id); les(); });
+  $$('[data-ldel]').forEach(b => b.onclick = () => { const [a, i] = b.dataset.ldel.split('.').map(Number), l = g.units[a].lessons[i], n = site().materials.filter(m => m.grade === g.id && m.lesson === l.id).length;
+    if (!confirm(`Delete “${l.name}”${n ? ` and its ${n} material link${n > 1 ? 's' : ''}` : ''}?`)) return;
+    site().materials = site().materials.filter(m => !(m.grade === g.id && m.lesson === l.id)); g.units[a].lessons.splice(i, 1); change('Removed lesson', l.name, g.id); les(); });
+  $$('[data-ladd]').forEach(b => b.onclick = () => { const u = g.units[+b.dataset.ladd], l = { id: uid('l'), name: `Lesson ${u.lessons.length + 1}: ` }; u.lessons.push(l); change('Added lesson', `${HUB.semName(g, HUB.semOf(u))} · ${u.name} · ${l.name}`, g.id); les(); $(`[data-ln="${b.dataset.ladd}.${u.lessons.length - 1}"]`).focus(); });
+  $$('[data-uadd]').forEach(b => b.onclick = () => { const sm = b.dataset.uadd, u = { id: uid('u'), name: `Unit ${g.units.length + 1}`, semester: sm, lessons: [] }; useSem(g, sm); g.units.push(u); change('Added unit', `${HUB.semName(g, sm)} · ${u.name}`, g.id); les(); const ins = $$('[data-un]'); const last = ins.find(x => +x.dataset.un === g.units.length - 1); if (last) { last.focus(); last.select(); } });
+  $('#gadd').onclick = () => { const n = prompt('Name of the new grade (e.g. Grade 9)'); if (!n) return; const id = uid('g'); site().grades.push({ id, name: n, color: '#5d6268', semesters: clone(HUB.SEMS), units: [] }); curGrade = id; change('Added grade', n, id); les(); };
+}
+
+/* ---------- Student activity (from the Google Sheet) ---------- */
+let REP = null, pick = null;
+async function loadReport() { const key = ls.get(KK); if (!HUB.api() || !key) { REP = { error: 'Connect the Google Sheet first: Settings → Google Sheet link and teacher key.' }; return; }
+  try { const r = await HUB.call({ action: 'report', key }, 40000); REP = r.ok ? r : { error: r.error || 'Could not load the report.' }; } catch (e) { REP = { error: e.message }; } }
+async function act(reload) {
+  $('#main').innerHTML = `<span class="kick">Student activity</span><h1>Follow each student step by step</h1><p class="mute">Loading from your Google Sheet…</p>`;
+  if (!REP || reload) await loadReport(); if (tab !== 'act') return;
+  if (REP.error) { $('#main').innerHTML = `<span class="kick">Student activity</span><h1>Follow each student step by step</h1><div class="fb no" style="margin-top:14px">${esc(REP.error)}</div><p><button class="btn" id="rl">Try again</button> <a class="btn" href="HOW-TO-SET-UP.html" target="_blank">Set-up guide</a></p>`; $('#rl').onclick = () => act(true); return; }
+  const A = REP.activity.map(r => ({ t: r[0], u: String(r[1]).toLowerCase(), name: r[2], grade: r[3], cls: r[4], action: r[5], item: r[6], details: r[7], score: r[8] }));
+  const per = {}; REP.students.forEach(s => per[s.username] = { ...s, ev: [] }); A.forEach(e => (per[e.u] = per[e.u] || { name: e.name, username: e.u, grade: e.grade, cls: e.cls, ev: [] }).ev.push(e));
+  const list = Object.values(per), grades = [...new Set(list.map(s => s.grade).filter(Boolean))].sort(), classes = [...new Set(list.map(s => s.cls).filter(Boolean))].sort();
+  $('#main').innerHTML = `<div class="row" style="justify-content:space-between"><div><span class="kick">Student activity</span><h1>Follow each student step by step</h1></div><button class="btn" id="rl">Refresh</button></div>
+    <div class="stat" style="margin:14px 0"><div>Students<b>${REP.students.length}</b></div><div>Active today<b>${new Set(A.filter(e => new Date(e.t).toDateString() === new Date().toDateString()).map(e => e.u)).size}</b></div><div>Activities recorded<b>${A.length}</b></div><div>Scores recorded<b>${A.filter(e => e.score !== '' && e.score != null).length}</b></div></div>
+    <div class="row"><label class="f">Grade<select id="fg"><option value="">All</option>${grades.map(g => `<option>${esc(g)}</option>`).join('')}</select></label><label class="f">Class<select id="fc"><option value="">All</option>${classes.map(c => `<option>${esc(c)}</option>`).join('')}</select></label><label class="f" style="flex:1">Find a student<input type="text" id="fq" placeholder="name or username"></label></div>
+    <div class="card scroll" style="margin-top:14px"><table><thead><tr><th>Student</th><th>Grade · class</th><th>Last seen</th><th>Logins</th><th>Opened</th><th>Average score</th></tr></thead><tbody id="tb"></tbody></table></div><div id="who" style="margin-top:16px"></div>`;
+  const avg = s => { const sc = s.ev.map(e => parseFloat(e.score)).filter(x => !isNaN(x)); return sc.length ? Math.round(sc.reduce((a, b) => a + b, 0) / sc.length) + '%' : '–'; };
+  const table = () => { const g = $('#fg').value, c = $('#fc').value, q = $('#fq').value.toLowerCase();
+    const rows = list.filter(s => (!g || s.grade === g) && (!c || String(s.cls) === c) && (!q || (s.name + ' ' + s.username).toLowerCase().includes(q))).sort((a, b) => (b.ev.at(-1)?.t || 0) - (a.ev.at(-1)?.t || 0));
+    $('#tb').innerHTML = rows.map(s => `<tr class="click" data-u="${esc(s.username)}"><td><b>${esc(s.name)}</b><br><small class="mute">${esc(s.username)}${s.active === 'N' ? ' · switched off' : ''}</small></td><td>${esc(String(s.grade).replace('g', 'Grade '))}${s.cls ? ' · ' + esc(s.cls) : ''}</td>
+      <td>${s.ev.length ? esc(HUB.fmtDate(s.ev.at(-1).t)) : '<span class="mute">never</span>'}</td><td>${s.ev.filter(e => e.action === 'Logged in').length}</td><td>${s.ev.filter(e => e.action === 'Opened').length}</td><td>${avg(s)}</td></tr>`).join('') || '<tr><td colspan="6" class="mute">No students match.</td></tr>';
+    $$('#tb tr[data-u]').forEach(r => r.onclick = () => { pick = r.dataset.u; timeline(per[pick]); }); };
+  ['fg', 'fc'].forEach(id => $('#' + id).onchange = table); $('#fq').oninput = table; $('#rl').onclick = () => act(true); table(); if (pick && per[pick]) timeline(per[pick]);
+}
+function timeline(s) { const ev = s.ev.slice().reverse();
+  $('#who').innerHTML = `<div class="card"><div class="row" style="justify-content:space-between"><h2>${esc(s.name)} <span class="mute" style="font-size:16px;font-weight:400">· step by step, newest first</span></h2><span class="chip">${ev.length} steps</span></div>
+    ${ev.length ? `<ul class="tl" style="margin-top:10px">${ev.map(e => `<li><time>${esc(HUB.fmtDate(e.t))}</time><span><b>${esc(e.action)}</b> ${esc(e.item)}${e.details ? `<br><small class="mute">${esc(e.details)}</small>` : ''}</span>${e.score !== '' && e.score != null ? `<span class="score">${esc(e.score)}${/%|\//.test(String(e.score)) ? '' : '%'}</span>` : '<span></span>'}</li>`).join('')}</ul>` : '<p class="mute">No activity yet.</p>'}</div>`;
+  $('#who').scrollIntoView({ behavior: 'smooth', block: 'start' }); }
+
+/* ---------- Change history ---------- */
+async function chg() {
+  const local = site().changelog.slice().reverse();
+  $('#main').innerHTML = `<span class="kick">Change history</span><h1>Every change you made to the site</h1>
+    <div class="grid g2" style="margin-top:14px"><div class="card"><h2>In this website</h2><p class="mute" style="font-size:14px">Saved inside content.js. The newest ${Math.min(local.length, 300)} changes.</p>
+      ${local.length ? `<ul class="tl">${local.map(c => `<li><time>${esc(HUB.fmtDate(c.t))}</time><span><b>${esc(c.action)}</b> ${esc(c.item)}<br><small class="mute">${esc(gName(c.grade))}${c.details ? ' · ' + esc(c.details) : ''}</small></span><span>${D.pending.includes(c) || D.pending.some(p => p.t === c.t && p.item === c.item) ? '<span class="chip">not saved yet</span>' : ''}</span></li>`).join('')}</ul>` : '<p class="mute">No changes yet.</p>'}</div>
+      <div class="card"><h2>In your Google Sheet</h2><div id="gs"><p class="mute">Loading…</p></div></div></div>`;
+  if (!REP) await loadReport(); if (tab !== 'chg') return;
+  $('#gs').innerHTML = REP.error ? `<p class="mute">${esc(REP.error)}</p>` : REP.changes.length ? `<ul class="tl">${REP.changes.slice().reverse().map(c => `<li><time>${esc(HUB.fmtDate(c[0]))}</time><span><b>${esc(c[1])}</b> ${esc(c[2])}${c[3] ? `<br><small class="mute">${esc(c[3])}</small>` : ''}</span><span></span></li>`).join('')}</ul>` : '<p class="mute">Changes are copied here each time you press “Save content.js”.</p>';
+}
+
+/* ---------- Settings ---------- */
+function set() { const s = site().settings;
+  $('#main').innerHTML = `<span class="kick">Settings</span><h1>Site settings and Google Sheet</h1><div class="card" style="margin-top:14px"><div class="form">
+    <label class="f">Site title<input type="text" id="sT" value="${esc(s.title || '')}"></label><label class="f">Teacher name<input type="text" id="sN" value="${esc(s.teacher || '')}"></label></div>
+    <label class="f" style="margin-top:12px">Welcome line<input type="text" id="sG" value="${esc(s.tagline || '')}"></label>
+    <label style="display:block;margin-top:12px"><input type="checkbox" id="sO" ${s.ownGradeOnly !== false ? 'checked' : ''}> Students see only their own grade</label></div>
+    <div class="card" style="margin-top:14px"><h2>Google Sheet connection</h2><p class="mute">Needed for student passwords and activity tracking. Follow the <a href="HOW-TO-SET-UP.html" target="_blank">set-up guide</a>. Leave empty to let everyone in without a password.</p>
+    <label class="f">Google web app link <span>(ends with /exec)</span><input type="url" id="sA" value="${esc(s.apiUrl || '')}" placeholder="https://script.google.com/macros/s/…/exec"></label>
+    <label class="f" style="margin-top:12px">Teacher key <span>(from the Settings tab of your Google Sheet; kept only in this browser, never put in the website)</span><input type="password" id="sK" value="${esc(ls.get(KK) || '')}"></label>
+    <div class="row" style="margin-top:12px"><button class="btn pri" id="sS">Save settings</button><button class="btn" id="sX">Test the connection</button></div><div id="sR" style="margin-top:10px"></div></div>`;
+  $('#sS').onclick = () => { ls.set(KK, $('#sK').value.trim()); REP = null; const nw = { ...s, title: $('#sT').value.trim(), teacher: $('#sN').value.trim(), tagline: $('#sG').value.trim(), ownGradeOnly: $('#sO').checked, apiUrl: $('#sA').value.trim() };
+    if (nw.apiUrl && !/^https:\/\/script\.google\.com\/.+\/exec$/.test(nw.apiUrl)) { $('#sR').innerHTML = '<div class="fb no">The link should start with https://script.google.com/ and end with /exec</div>'; return; }
+    const diff = ['title', 'teacher', 'tagline', 'ownGradeOnly', 'apiUrl'].filter(k => String(nw[k] ?? '') !== String(s[k] ?? ''));
+    site().settings = nw; if (diff.length) change('Changed settings', diff.join(', '), ''); else persist(); HUB.toast('Settings saved'); };
+  $('#sX').onclick = async () => { $('#sS').click(); const r = $('#sR'); r.innerHTML = '<p class="mute">Testing…</p>';
+    try { const p = await HUB.call({ action: 'ping' }); if (!p.ok) throw new Error('The link answered, but not as expected.'); const k = await HUB.call({ action: 'check', key: ls.get(KK) });
+      r.innerHTML = `<div class="fb ${k.ok ? 'ok' : 'no'}">${k.ok ? 'Connected! Logins and activity tracking will work once you save content.js and upload the site.' : 'Connected, but the teacher key is wrong. Copy it from the Settings tab of your Google Sheet.'}</div>`; }
+    catch (e) { r.innerHTML = `<div class="fb no">${esc(e.message)} Check the link, and that the web app is deployed with access “Anyone”.</div>`; } };
+}
+
+/* ---------- Save & publish ---------- */
+function save() {
+  $('#main').innerHTML = `<span class="kick">Save and publish</span><h1>Put your changes on the website</h1>
+    <div class="card" style="margin-top:14px">${D.pending.length ? `<p><b>${D.pending.length}</b> change${D.pending.length > 1 ? 's' : ''} not saved yet:</p><ul>${D.pending.slice(-12).map(c => `<li>${esc(c.action)}: ${esc(c.item)}</li>`).join('')}</ul>` : '<p>All changes are saved in your last content.js.</p>'}
+      <ol class="steps"><li><span>Press <b>Save content.js</b>. The file downloads to your computer.</span></li><li><span>Put it in the website folder, replacing the old <b>content.js</b>.</span></li>
+        <li><span>Copy any new files (PPT, PDF, videos…) into the right <b>materials</b> folder.</span></li><li><span>Upload the whole folder again (see the set-up guide). Students see the changes after they refresh.</span></li></ol>
+      <div class="row"><button class="btn pri" id="dl">Save content.js</button><a class="btn" href="index.html?draft" target="_blank" rel="noopener">Preview my changes</a><button class="btn ghost danger" id="discard">Discard my changes</button></div><div id="sv" style="margin-top:10px"></div></div>`;
+  $('#dl').onclick = async () => {
+    const txt = `/* =====================================================================\n   SCIENCE HUB CONTENT FILE\n   Edit this file with the Teacher panel (teacher.html), not by hand.\n   Saved ${new Date().toLocaleString()}\n   ===================================================================== */\nwindow.SITE = ${JSON.stringify(site(), null, 2)};\n`;
+    const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([txt], { type: 'text/javascript' })); a.download = 'content.js'; document.body.append(a); a.click(); a.remove();
+    const sent = D.pending.slice(), key = ls.get(KK); let msg = 'content.js downloaded. Now replace the old file in the website folder and upload the folder.';
+    if (sent.length && HUB.api() && key) { try { const r = await HUB.call({ action: 'change', key, changes: sent.map(c => ({ t: c.t, action: c.action, item: c.item, details: [gName(c.grade), c.details].filter(Boolean).join(' · ') })) }); if (r.ok) msg += ' The changes were also recorded in your Google Sheet.'; } catch (e) { msg += ' (Could not reach the Google Sheet to record the changes.)'; } }
+    D.pending = []; REP = null; persist(); $('#sv').innerHTML = `<div class="fb ok">${msg}</div>`; };
+  $('#discard').onclick = () => { if (!confirm('Throw away all changes that are not in the website’s content.js?')) return; D = { site: clone(fresh.site), pending: [] }; D.site.changelog = D.site.changelog || []; persist(); HUB.toast('Changes discarded'); show('save'); };
+}
+persist(); show('mat');
+}
+</script>
+</body>
+</html>
