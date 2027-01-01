@@ -1,0 +1,1205 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Science Revision Lab</title>
+<meta name="claude:search" content="An interactive Grade 6 science revision platform for the final exam: energy, thermal energy and heat, heat transfer, Earth's four spheres and the water cycle. Students explore rotatable 3D models and simulations, play sorting, matching and timed quiz games, practise all 52 marks of the revision worksheet, sit a timed exam simulation and track their progress. Looks like a bright learning app with a teal header, a spinning 3D Earth and colour-coded lessons.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: friendly, confident science classroom app – clear for 11-year-olds, polished for a big screen.
+   IDEA: a science lab bench: every lesson is an experiment you can pick up and turn around.
+   PICTURE: live 3D models (a spinning Earth on the dashboard, five working simulations in the Lab).
+   COLOUR and TYPE: deep lab teal header band, white benches, sun-orange action colour; one hue per lesson. Lexend throughout.
+   LAYOUT: sticky top bar with wrapping nav; each view is a full-width band; stage left, controls right, stacking under 900px. */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0e1519);--ink:light-dark(#13212b,#e6eef2);--mut:light-dark(#5b6b76,#9fb1bc);
+ --card:light-dark(#ffffff,#16212a);--soft:light-dark(#f1f6f7,#1b2830);--line:light-dark(#d7e2e6,#2a3a44);--teal:#0b5563;--teal2:light-dark(#0e6b7b,#4cc3d4);
+ --acc:#f2711c;--good:light-dark(#18804a,#4fd08c);--bad:light-dark(#c62f2f,#ff7a7a);--goodbg:light-dark(#e3f5ea,#123323);--badbg:light-dark(#fbe6e6,#3a1818);--sel:light-dark(#fff1e0,#3a2a14)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}html{scroll-padding-top:80px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Lexend,system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
+h1,h2,h3,h4{line-height:1.12;margin:0 0 .4em;text-wrap:balance;font-weight:600}h1{font-size:clamp(30px,4.2vw,48px)}h2{font-size:clamp(24px,2.8vw,32px)}h3{font-size:20px}h4{font-size:16px;margin-top:1em}
+button,input,select,textarea{font:inherit;color:inherit}button{cursor:pointer}:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.btn{display:inline-flex;align-items:center;justify-content:center;text-decoration:none;color:inherit;min-height:44px;padding:8px 18px;border-radius:12px;border:1.5px solid var(--line);background:var(--card);font-weight:600}.btn:hover{border-color:var(--teal2)}
+.btn.pri{background:var(--acc);border-color:var(--acc);color:#fff}.btn.big{min-height:54px;padding:10px 26px;font-size:18px}.btn:disabled{opacity:.45;cursor:not-allowed}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:10px 0}.muted{color:var(--mut)}.good{color:var(--good)}.bad{color:var(--bad)}
+.band{padding:clamp(22px,3.5vw,52px) max(4vw,16px)}.wrap{max-width:1240px;margin:0 auto}
+.chip{min-height:44px;padding:6px 14px;border-radius:999px;border:1.5px solid var(--line);background:var(--card);font-weight:500;touch-action:none;user-select:none}
+.chip.on{background:var(--c,var(--teal));border-color:var(--c,var(--teal));color:#fff}.chips{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+.view{display:none}.view.on{display:block;animation:fade .35s ease}@keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+
+<style>
+.top{position:sticky;top:0;z-index:20;background:var(--teal);color:#fff;box-shadow:0 2px 10px rgba(0,0,0,.18)}
+.top .wrap{display:flex;align-items:center;gap:16px;padding:8px max(3vw,12px);flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:10px;color:#fff;text-decoration:none;font-weight:700;font-size:18px}.brand small{display:block;font-weight:400;font-size:12px;opacity:.8}
+.nav{display:flex;gap:4px;flex-wrap:wrap;margin-left:auto}.nav a{color:#fff;text-decoration:none;padding:9px 12px;border-radius:10px;font-weight:500;font-size:15px;min-height:44px;display:flex;align-items:center}
+.nav a:hover{background:rgba(255,255,255,.12)}.nav a.on{background:#fff;color:var(--teal)}
+@media(max-width:760px){.top{position:static}.top .wrap{gap:6px;padding:8px 12px}.brand{font-size:16px}.nav{flex-wrap:nowrap;overflow-x:auto;width:100%;margin:0;scrollbar-width:none}.nav a{flex:none;font-size:14px;padding:8px 10px}
+ .exbar{top:0}.dots button{width:32px;height:32px;font-size:11px}}
+</style>
+<header class="top"><div class="wrap">
+ <a class="brand" href="#home"><svg width="38" height="38" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="7" fill="#f2711c"/><g fill="none" stroke="#fff" stroke-width="2"><ellipse cx="20" cy="20" rx="17" ry="7"/><ellipse cx="20" cy="20" rx="17" ry="7" transform="rotate(60 20 20)"/><ellipse cx="20" cy="20" rx="17" ry="7" transform="rotate(-60 20 20)"/></g></svg>
+  <span>Science Revision Lab<small>Grade 6 · Final exam · Te. Abbas Mamdouh</small></span></a>
+ <nav class="nav" id="nav"><a href="#home">Dashboard</a><a href="#learn">Learn</a><a href="#lab">Science Lab</a><a href="#games">Games</a><a href="#practice">Practice</a><a href="#exam">Final Exam</a><a href="#progress">My Progress</a><a href="#mistakes">My Mistakes</a></nav>
+</div></header>
+
+<style>
+.hero{background:var(--teal);color:#fff;padding:clamp(20px,3vw,44px) max(4vw,16px) clamp(26px,3.5vw,50px)}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(16px,3vw,40px);align-items:center}
+.hero p{font-size:18px;max-width:52ch;opacity:.92}.hero .btn{border-color:rgba(255,255,255,.5);background:transparent;color:#fff}.hero .btn.pri{background:var(--acc);border-color:var(--acc)}
+.herofig{position:relative;height:clamp(300px,38vw,460px);border-radius:24px;background:radial-gradient(circle at 50% 45%,#13434d 0,#08313a 60%,#062830 100%);overflow:hidden}
+.herofig canvas{position:absolute;inset:0;width:100%;height:100%}.herofig .tip{position:absolute;left:14px;bottom:12px;font-size:13px;opacity:.85}
+.stats{display:flex;flex-wrap:wrap;gap:12px;margin-top:18px}.stat{background:rgba(255,255,255,.1);border-radius:14px;padding:10px 16px;min-width:120px}.stat b{display:block;font-size:26px}.stat span{font-size:13px;opacity:.85}
+.tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:16px}
+.tile{display:flex;flex-direction:column;gap:6px;text-decoration:none;color:inherit;background:var(--card);border:1.5px solid var(--line);border-radius:18px;padding:18px;transition:transform .15s,border-color .15s;min-height:150px}
+.tile:hover{transform:translateY(-3px);border-color:var(--teal2)}.tile svg{width:44px;height:44px}.tile b{font-size:18px}.tile em{font-style:normal;color:var(--mut);font-size:14px}.tile .meta{margin-top:auto;font-size:13px;color:var(--teal2);font-weight:600}
+.lstrip{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:12px;margin-top:8px}
+.lcard{border-radius:16px;padding:14px;background:var(--soft);border-left:6px solid var(--c);text-decoration:none;color:inherit}.lcard small{color:var(--mut)}.lcard b{display:block}
+.meter{height:8px;border-radius:9px;background:var(--line);overflow:hidden;margin-top:8px}.meter i{display:block;height:100%;background:var(--c,var(--teal2));border-radius:9px}
+@media(max-width:820px){.hero .wrap{grid-template-columns:1fr}}
+</style>
+<section class="view" id="v-home">
+ <div class="hero"><div class="wrap">
+  <div><h1>Get ready for the Grade 6 science final</h1>
+   <p>Five lessons, one lab bench: spin the Earth, heat spoons, boil water, run the water cycle – then practise every question from the revision worksheet and sit a full 52-mark exam.</p>
+   <p style="font-size:16px;margin:-4px 0 6px;opacity:1"><b>Prepared by Te. Abbas Mamdouh</b></p>
+   <div class="row"><a class="btn pri big" href="#learn">Start learning</a><a class="btn big" href="#exam">Final exam simulation</a></div>
+   <div class="stats" id="homeStats"></div></div>
+  <div class="herofig"><canvas id="herocv" aria-label="3D Earth model. Drag to rotate, scroll or pinch to zoom, click a part to learn about it."></canvas><div class="tip" id="heroTip">Drag to spin · click land, ocean, trees, clouds or the air</div></div>
+ </div></div>
+ <div class="band"><div class="wrap"><h2>Your revision tools</h2><div class="tiles" id="tiles"></div>
+  <h2 style="margin-top:1.4em">Lessons on the exam</h2><div class="lstrip" id="lstrip"></div></div></div>
+</section>
+
+<style>
+.ltabs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px}.ltabs button{border:2px solid var(--c);background:var(--card);color:var(--ink);border-radius:14px;padding:8px 14px;min-height:44px;font-weight:600;text-align:left}
+.ltabs button small{display:block;font-weight:400;color:var(--mut);font-size:12px}.ltabs button.on{background:var(--c);color:#fff}.ltabs button.on small{color:#fff}
+.lhead{border-radius:22px;padding:clamp(18px,3vw,32px);color:#fff;background:var(--c);display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:20px;align-items:center}
+.lhead p{font-size:19px;margin:0}.lhead .anim{background:rgba(255,255,255,.95);border-radius:16px;min-height:230px;display:flex;align-items:center;justify-content:center;color:#13212b}
+.lhead .anim svg{width:100%;height:auto;max-height:260px}
+.ideas{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:24px;margin-top:22px}.ideas ul{padding-left:1.2em;margin:0}.ideas li{margin:.45em 0}
+.flips{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:12px}
+.flip{perspective:800px;height:130px;border:0;background:none;padding:0}.flip>span{position:relative;display:block;width:100%;height:100%;transition:transform .5s;transform-style:preserve-3d}
+.flip.on>span{transform:rotateY(180deg)}.flip i{position:absolute;inset:0;backface-visibility:hidden;border-radius:14px;display:flex;align-items:center;justify-content:center;padding:12px;font-style:normal;text-align:center}
+.flip i:first-child{background:var(--soft);border:2px solid var(--c);font-weight:600;font-size:17px}.flip i:last-child{background:var(--c);color:#fff;transform:rotateY(180deg);font-size:14px}
+.vid{display:flex;gap:12px;align-items:center;background:var(--soft);border-radius:14px;padding:12px 16px;margin-top:14px}.vid svg{flex:none}
+@media(max-width:820px){.lhead,.ideas{grid-template-columns:1fr}}
+</style>
+<section class="view" id="v-learn"><div class="band"><div class="wrap">
+ <h2>Learn: the five lessons</h2><p class="muted">Pick a lesson. Read the key ideas, watch the animation, flip the vocabulary cards, then try it in the Lab.</p>
+ <div class="ltabs" id="ltabs"></div><div id="lesson"></div></div></div></section>
+
+<style>
+.labtabs{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;margin-bottom:14px}
+.labtabs button{border:1.5px solid var(--line);background:var(--card);border-radius:14px;padding:10px;min-height:56px;font-weight:600;border-top:5px solid var(--c)}
+.labtabs button.on{background:var(--c);color:#fff;border-color:var(--c)}
+.labgrid{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(300px,1fr);gap:16px}
+.stage{position:relative;border-radius:20px;overflow:hidden;background:linear-gradient(180deg,light-dark(#eaf4f7,#0f1d24),light-dark(#f8fbfc,#13222a));border:1.5px solid var(--line);min-height:420px;height:clamp(420px,58vh,640px)}
+.stage canvas{position:absolute;inset:0;width:100%;height:100%;cursor:grab}.stage canvas:active{cursor:grabbing}
+.hud{position:absolute;top:10px;right:10px;display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}.hud .btn{min-height:40px;padding:6px 12px;background:var(--card);font-size:14px}
+.hint{position:absolute;left:12px;bottom:10px;font-size:13px;color:var(--mut);background:var(--card);padding:4px 10px;border-radius:10px;opacity:.9}
+.panel{background:var(--card);border:1.5px solid var(--line);border-radius:20px;padding:18px}.panel h3{margin-bottom:.2em}
+.info{background:var(--sel);border-radius:14px;padding:12px 14px;margin-top:12px;min-height:56px}
+.sl{display:block;margin:12px 0}.sl span{display:flex;justify-content:space-between;font-size:14px}.sl input{width:100%;height:32px;accent-color:var(--acc)}
+.mbar{display:grid;grid-template-columns:minmax(0,9em) minmax(0,1fr) 5.2em;gap:8px;align-items:center;font-size:14px;margin:6px 0}.mbar i{height:14px;border-radius:8px;background:var(--soft);overflow:hidden;display:block}
+.mbar i b{display:block;height:100%;border-radius:8px;transition:width .15s}.mbar em{font-style:normal;text-align:right;white-space:nowrap}
+.note{font-size:14px;background:var(--soft);padding:10px 12px;border-radius:12px}.seg{display:flex;gap:6px;flex-wrap:wrap}.tg{display:flex;gap:8px;align-items:center;font-size:14px;min-height:44px}
+.tg input{width:22px;height:22px;accent-color:var(--acc)}.counts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;text-align:center}.counts div{background:var(--soft);border-radius:12px;padding:8px 4px}
+.counts b{display:block;font-size:22px}.counts span{font-size:12px;color:var(--mut)}.mini{width:100%;font-size:14px;border-collapse:collapse;margin:8px 0}.mini td{padding:4px 0;border-bottom:1px solid var(--line)}
+.fig.sm{position:relative;height:150px;margin-top:8px}.fig.sm svg{position:absolute;inset:0;width:100%;height:100%;color:var(--mut)}
+.flow{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:8px 0}.pill{background:var(--teal2);color:#fff;border-radius:999px;padding:5px 12px;font-size:14px}.arr{font-weight:700}
+.chain p{font-size:14px;margin:.3em 0}
+@media(max-width:900px){.labgrid{grid-template-columns:1fr}.labtabs{grid-template-columns:repeat(auto-fill,minmax(140px,1fr))}}
+</style>
+<section class="view" id="v-lab"><div class="band"><div class="wrap">
+ <h2>Interactive Science Lab</h2><p class="muted">Real 3D models you can turn around. Drag to rotate, scroll or pinch to zoom, click any part to learn about it. Keyboard: arrow keys rotate, + and − zoom, R resets.</p>
+ <div class="labtabs" id="labtabs"></div>
+ <div class="labgrid"><div class="stage"><canvas id="labcv" aria-label="Interactive 3D model"></canvas>
+   <div class="hud"><button class="btn" id="lb-reset">Reset view</button><button class="btn" id="lb-lab">Labels: on</button><button class="btn" id="lb-in" aria-label="Zoom in">+</button><button class="btn" id="lb-out" aria-label="Zoom out">−</button></div>
+   <div class="hint">Drag to rotate · pinch or scroll to zoom · click parts</div></div>
+  <aside class="panel"><h3 id="labtitle"></h3><p id="labintro" class="muted" style="font-size:15px"></p><div id="labctl"></div><div id="labread"></div><div class="info" id="labinfo">Click any part of the model to learn about it.</div></aside></div>
+</div></div></section>
+
+<style>
+.gpick{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:14px}
+.gcard{border:1.5px solid var(--line);border-radius:18px;padding:16px;background:var(--card);text-align:left;display:flex;flex-direction:column;gap:6px;min-height:150px;border-top:6px solid var(--c)}
+.gcard b{font-size:18px}.gcard em{font-style:normal;color:var(--mut);font-size:14px}.gcard .meta{margin-top:auto;font-size:13px;color:var(--teal2);font-weight:600}
+.gstage{margin-top:18px;border-radius:22px;background:var(--soft);padding:clamp(16px,3vw,30px);min-height:360px}
+.ghead{display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;align-items:center;margin-bottom:14px}.ghead .sc{display:flex;gap:10px;flex-wrap:wrap}
+.ghead .sc span{background:var(--card);border-radius:12px;padding:6px 12px;font-weight:600}
+.prompt{font-size:clamp(20px,2.4vw,28px);font-weight:600;margin:6px 0 16px}.opts{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:10px}
+.opt{min-height:56px;border-radius:14px;border:2px solid var(--line);background:var(--card);font-weight:600;font-size:17px;padding:8px 12px}
+.opt.ok{background:var(--goodbg);border-color:var(--good)}.opt.no{background:var(--badbg);border-color:var(--bad)}
+.fb{margin-top:14px;padding:12px 16px;border-radius:14px;background:var(--card);font-size:16px}
+.bins{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-top:14px}
+.bin{min-height:120px;border:2.5px dashed var(--line);border-radius:16px;background:var(--card);padding:10px;text-align:center;font-weight:600}.bin.hot{border-color:var(--acc);background:var(--sel)}
+.bin .chip{margin:4px;font-size:13px}.card1{display:inline-block;font-size:20px;font-weight:600;background:var(--card);border:2px solid var(--acc);border-radius:16px;padding:14px 20px;cursor:grab;touch-action:none;user-select:none}
+.thermo{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:12px;align-items:center;text-align:center;margin-bottom:14px}
+.thermo .obj{background:var(--card);border-radius:16px;padding:14px}.thermo .obj b{display:block;font-size:30px}.ends{text-align:center;padding:20px 0}.ends .big{font-size:56px;font-weight:700;color:var(--acc)}
+.team{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:12px}.team div{background:var(--card);border-radius:14px;padding:10px;text-align:center;border:3px solid transparent}.team div.turn{border-color:var(--acc)}
+.team b{font-size:30px;display:block}.ico{width:100%;height:84px}.opt.icon{padding:6px}
+</style>
+<section class="view" id="v-games"><div class="band"><div class="wrap">
+ <h2>Science Games</h2><p class="muted">One game for every lesson, plus a timed challenge and a team battle for the whole class.</p>
+ <div class="gpick" id="gpick"></div><div class="gstage" id="gstage" hidden></div></div></div></section>
+
+<style>
+.player{display:grid;gap:14px}.pl-top{display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;align-items:center}
+.pl-sec{font-weight:600}.pl-sec small{display:block;color:var(--mut);font-weight:400;font-size:13px}
+.pbar{height:10px;border-radius:9px;background:var(--soft);overflow:hidden}.pbar i{display:block;height:100%;background:var(--acc);border-radius:9px;transition:width .3s}
+.dots{display:flex;flex-wrap:wrap;gap:5px}.dots button{width:36px;height:36px;border-radius:10px;border:1.5px solid var(--line);background:var(--card);font-size:12px;font-weight:600;padding:0}
+.dots button.ans{background:var(--sel);border-color:var(--acc)}.dots button.ok{background:var(--goodbg);border-color:var(--good)}.dots button.no{background:var(--badbg);border-color:var(--bad)}
+.dots button.cur{outline:3px solid var(--teal2);outline-offset:1px}.dots .gap{width:8px}
+.qcard{position:relative;border-radius:24px;background:var(--card);border:1.5px solid var(--line);padding:clamp(18px,3vw,36px);min-height:360px;box-shadow:0 6px 24px rgba(10,40,50,.06)}
+.qcard .qn{display:inline-block;background:var(--acc);color:#fff;border-radius:10px;padding:2px 10px;font-weight:700;margin-right:8px}
+.qtext{font-size:clamp(20px,2.3vw,28px);font-weight:600;line-height:1.3;margin:10px 0 18px}.qtext .slot{font-size:inherit;min-width:170px}
+.ins{color:var(--mut);font-size:15px;margin:0}.mk{float:right;font-size:14px;color:var(--mut);font-weight:600}
+.ch{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.ch button{display:flex;gap:12px;align-items:center;text-align:left;min-height:60px;border-radius:14px;border:2px solid var(--line);background:var(--card);padding:8px 14px;font-size:18px}
+.ch button b{flex:none;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:var(--soft);font-size:15px}
+.ch button.pick{border-color:var(--acc);background:var(--sel)}.ch button.ok{border-color:var(--good);background:var(--goodbg)}.ch button.no{border-color:var(--bad);background:var(--badbg)}
+.tf{grid-template-columns:repeat(2,minmax(0,220px))}.tf button{justify-content:center;font-weight:700;font-size:22px;min-height:72px}
+.pl-foot{display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;align-items:center}
+.ex{margin-top:16px;padding:12px 14px;border-radius:14px;font-size:16px}.ex.ok{background:var(--goodbg)}.ex.no{background:var(--badbg)}.ex.info{background:var(--soft)}
+.bank{display:flex;flex-wrap:wrap;gap:8px;padding:12px;background:var(--sel);border:2px solid var(--acc);border-radius:16px;margin:8px 0}
+.bank .chip{background:var(--card);cursor:grab;font-size:17px}.bank .chip.used{opacity:.3;pointer-events:none;text-decoration:line-through}.chip.sel{outline:3px solid var(--acc);outline-offset:2px}
+.slot{display:inline-flex;align-items:center;justify-content:center;min-width:130px;min-height:44px;border-bottom:3px solid var(--mut);margin:0 4px;padding:2px 12px;border-radius:10px 10px 0 0;background:var(--soft);vertical-align:middle;font-weight:600;cursor:pointer}
+.slot.filled{background:var(--sel);border-color:var(--acc)}.slot.ok{background:var(--goodbg);border-color:var(--good)}.slot.no{background:var(--badbg);border-color:var(--bad)}.slot.hot{outline:3px dashed var(--acc)}
+.means{display:grid;gap:8px}.mean{display:flex;gap:12px;align-items:center;padding:10px 12px;border-radius:14px;background:var(--soft);border:2px solid transparent;cursor:grab;touch-action:none;user-select:none;text-align:left;min-height:52px;font-size:17px}
+.mean b{flex:none;width:34px;height:34px;border-radius:50%;background:var(--card);display:grid;place-items:center}.mean.used{opacity:.35;pointer-events:none}.mean.sel{border-color:var(--acc)}
+.mean.ok{background:var(--goodbg);border-color:var(--good)}.mean.no{background:var(--badbg);border-color:var(--bad)}
+.diag{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:18px;align-items:start}.diag svg{width:100%;height:auto;border-radius:14px}
+.lab4{display:grid;gap:10px}.lab4 div{display:flex;align-items:center;gap:8px}.lab4 .n{flex:none;width:34px;height:34px;border-radius:50%;background:#d4a247;color:#fff;font-weight:700;display:grid;place-items:center}
+.lab4 .slot{flex:1;min-width:0;margin:0}
+.bins{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:12px}.bin{min-height:150px;border:2.5px dashed var(--line);border-radius:18px;background:var(--soft);padding:12px;text-align:center;font-weight:700;font-size:18px;cursor:pointer}
+.bin.hot{border-color:var(--acc);background:var(--sel)}.bin .chip{margin:4px;font-size:15px}.bin .chip.ok{background:var(--goodbg);border-color:var(--good)}.bin .chip.no{background:var(--badbg);border-color:var(--bad)}
+textarea{width:100%;min-height:120px;border-radius:14px;border:1.5px solid var(--line);background:var(--card);padding:12px;font-size:18px}
+.crit{list-style:none;padding:0;margin:8px 0}.crit li{display:flex;gap:10px;align-items:flex-start;margin:8px 0;font-size:16px}.crit input{width:24px;height:24px;flex:none;accent-color:var(--good)}
+.preds{display:flex;flex-wrap:wrap;gap:10px;margin:10px 0 14px}.preds button{min-height:52px;border-radius:14px;border:2px solid var(--line);background:var(--card);padding:6px 16px;font-weight:600;font-size:17px}
+.preds button.pick{border-color:var(--acc);background:var(--sel)}.preds button.ok{border-color:var(--good);background:var(--goodbg)}.preds button.no{border-color:var(--bad);background:var(--badbg)}
+.qtabs{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}.qtabs button{min-height:44px;border-radius:12px;border:1.5px solid var(--line);background:var(--card);padding:6px 14px;font-weight:600}
+.qtabs button.on{background:var(--teal);color:#fff;border-color:var(--teal)}
+.ghost{position:fixed;z-index:100;pointer-events:none;transform:translate(-50%,-50%) scale(1.05);box-shadow:0 8px 24px rgba(0,0,0,.25);opacity:.95}
+@media(max-width:700px){.ch,.diag,.bins{grid-template-columns:1fr}.tf{grid-template-columns:1fr 1fr}.qtext .slot{min-width:110px}}
+</style>
+<section class="view" id="v-practice"><div class="band"><div class="wrap">
+ <h2>Practice questions</h2><p class="muted">Every question from the revision worksheet. In practice mode you get feedback and an explanation as soon as you answer.</p>
+ <div class="qtabs" id="ptabs"></div><div class="chips" id="pfilter"></div><div id="ppaper"></div></div></div></section>
+
+<style>
+.exbar{position:sticky;top:62px;z-index:6;display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;background:var(--teal);color:#fff;border-radius:14px;padding:10px 16px;margin:12px 0}
+.exbar b{font-size:20px}.res{display:grid;grid-template-columns:minmax(0,320px) minmax(0,1fr);gap:24px;align-items:center}
+.ring{position:relative;width:min(280px,70vw);aspect-ratio:1;margin:auto}.ring svg{width:100%;height:100%}.ring div{position:absolute;inset:0;display:grid;place-items:center;text-align:center}
+.ring b{font-size:48px;line-height:1;color:var(--ink)}.ring span{color:var(--mut)}.kpis{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:10px}.kpis div{background:var(--soft);border-radius:14px;padding:12px}.kpis b{display:block;font-size:26px}
+.secbars .mbar{grid-template-columns:minmax(0,13em) minmax(0,1fr) 4.5em}.dlg{position:fixed;inset:0;background:rgba(0,0,0,.45);display:grid;place-items:center;z-index:50;padding:16px}
+.dlg>div{background:var(--card);border-radius:20px;padding:22px;max-width:440px;width:100%}.rev li{margin:6px 0}
+@media(max-width:760px){.res{grid-template-columns:1fr}}
+</style>
+<section class="view" id="v-exam"><div class="band"><div class="wrap" id="exam"></div></div></section>
+
+<style>
+.pgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:16px}.pbox{background:var(--card);border:1.5px solid var(--line);border-radius:18px;padding:16px}
+.fig.md{position:relative;height:220px}.fig.md svg{position:absolute;inset:0;width:100%;height:100%;color:var(--mut)}.badges{display:flex;flex-wrap:wrap;gap:8px}
+.badge{border-radius:999px;padding:6px 12px;background:var(--soft);font-size:14px}.badge.on{background:var(--teal2);color:#fff}
+</style>
+<section class="view" id="v-progress"><div class="band"><div class="wrap"><h2>My progress</h2><p class="muted">Saved in this browser on this device.</p><div id="prog"></div></div></div></section>
+<section class="view" id="v-mistakes"><div class="band"><div class="wrap"><h2>Review my mistakes</h2><p class="muted">Questions you got wrong last time. Answer them correctly to clear them from this list.</p><div id="mist"></div></div></div></section>
+<div id="dlg"></div>
+<script>
+{
+const SVG_DIAG={"spheres": "<svg role=\"img\" preserveAspectRatio=\"xMidYMid meet\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 900 480\"> <defs><linearGradient id=\"sky_spheres\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\"><stop offset=\"0\" stop-color=\"#cfe8f7\"/><stop offset=\"1\" stop-color=\"#eef7fc\"/></linearGradient></defs> <rect x=\"0\" y=\"0\" rx=\"18\" fill=\"url(#sky_spheres)\"/> <circle cx=\"95\" cy=\"85\" r=\"42\" fill=\"#F6C343\"/> <g stroke=\"#F6C343\" stroke-width=\"6\" stroke-linecap=\"round\"> <line x1=\"95\" y1=\"20\" x2=\"95\" y2=\"32\"/><line x1=\"95\" y1=\"138\" x2=\"95\" y2=\"150\"/> <line x1=\"30\" y1=\"85\" x2=\"42\" y2=\"85\"/><line x1=\"148\" y1=\"85\" x2=\"160\" y2=\"85\"/> <line x1=\"49\" y1=\"39\" x2=\"58\" y2=\"48\"/><line x1=\"132\" y1=\"122\" x2=\"141\" y2=\"131\"/> <line x1=\"141\" y1=\"39\" x2=\"132\" y2=\"48\"/><line x1=\"58\" y1=\"122\" x2=\"49\" y2=\"131\"/></g><g transform=\"translate(560,90) scale(1)\" fill=\"#ffffff\" stroke=\"#c9d3dc\" stroke-width=\"2\"> <ellipse cx=\"0\" cy=\"0\" rx=\"60\" ry=\"28\"/><ellipse cx=\"-35\" cy=\"5\" rx=\"38\" ry=\"24\"/><ellipse cx=\"38\" cy=\"6\" rx=\"40\" ry=\"24\"/><ellipse cx=\"5\" cy=\"-18\" rx=\"38\" ry=\"26\"/></g><g transform=\"translate(760,140) scale(0.7)\" fill=\"#ffffff\" stroke=\"#c9d3dc\" stroke-width=\"2\"> <ellipse cx=\"0\" cy=\"0\" rx=\"60\" ry=\"28\"/><ellipse cx=\"-35\" cy=\"5\" rx=\"38\" ry=\"24\"/><ellipse cx=\"38\" cy=\"6\" rx=\"40\" ry=\"24\"/><ellipse cx=\"5\" cy=\"-18\" rx=\"38\" ry=\"26\"/></g> <polygon points=\"40,400 230,150 330,280 420,190 560,400\" fill=\"#9a8f84\" stroke=\"#7a7066\" stroke-width=\"2\"/> <polygon points=\"230,150 200,190 262,190\" fill=\"#ffffff\" opacity=\"0.9\"/> <rect x=\"0\" y=\"380\" width=\"560\" height=\"100\" fill=\"#8bbf6a\"/> <path d=\"M0 380 L560 380 L560 480 L0 480 Z\" fill=\"#8bbf6a\"/> <path d=\"M0 440 L560 440 L560 480 L0 480Z\" fill=\"#a8835f\"/> <path d=\"M540 372 Q 600 360 660 380 L900 380 L900 480 L520 480 Z\" fill=\"#3d8fd1\"/> <path d=\"M600 410 q 20 -10 40 0 t 40 0 M700 440 q 20 -10 40 0 t 40 0 M620 460 q 20 -10 40 0\" stroke=\"#bfe0f7\" stroke-width=\"3\" fill=\"none\"/> <rect x=\"128\" y=\"330\" width=\"16\" height=\"60\" fill=\"#7b5236\"/> <circle cx=\"136\" cy=\"310\" r=\"38\" fill=\"#3f8f3a\"/><circle cx=\"112\" cy=\"330\" r=\"24\" fill=\"#3f8f3a\"/><circle cx=\"160\" cy=\"330\" r=\"24\" fill=\"#3f8f3a\"/> <g fill=\"#f08a3c\"><ellipse cx=\"760\" cy=\"430\" rx=\"22\" ry=\"11\"/><polygon points=\"780,430 796,420 796,440\"/></g><circle cx=\"752\" cy=\"427\" r=\"2.5\" fill=\"#222\"/> <line x1=\"420\" y1=\"120\" x2=\"470\" y2=\"70\" stroke=\"#595959\" stroke-width=\"2.5\"/> <circle cx=\"420\" cy=\"120\" r=\"5\" fill=\"#595959\"/> <circle cx=\"470\" cy=\"70\" r=\"22\" fill=\"#D4A247\" stroke=\"#fff\" stroke-width=\"3\"/> <text x=\"470\" y=\"78\" text-anchor=\"middle\" font-family=\"Arial\" font-weight=\"bold\" font-size=\"24\" fill=\"#fff\">1</text> <line x1=\"330\" y1=\"280\" x2=\"340\" y2=\"120\" stroke=\"#595959\" stroke-width=\"2.5\"/> <circle cx=\"330\" cy=\"280\" r=\"5\" fill=\"#595959\"/> <circle cx=\"340\" cy=\"120\" r=\"22\" fill=\"#D4A247\" stroke=\"#fff\" stroke-width=\"3\"/> <text x=\"340\" y=\"128\" text-anchor=\"middle\" font-family=\"Arial\" font-weight=\"bold\" font-size=\"24\" fill=\"#fff\">2</text> <line x1=\"820\" y1=\"400\" x2=\"840\" y2=\"330\" stroke=\"#595959\" stroke-width=\"2.5\"/> <circle cx=\"820\" cy=\"400\" r=\"5\" fill=\"#595959\"/> <circle cx=\"840\" cy=\"330\" r=\"22\" fill=\"#D4A247\" stroke=\"#fff\" stroke-width=\"3\"/> <text x=\"840\" y=\"338\" text-anchor=\"middle\" font-family=\"Arial\" font-weight=\"bold\" font-size=\"24\" fill=\"#fff\">3</text> <line x1=\"165\" y1=\"315\" x2=\"250\" y2=\"330\" stroke=\"#595959\" stroke-width=\"2.5\"/> <circle cx=\"165\" cy=\"315\" r=\"5\" fill=\"#595959\"/> <circle cx=\"250\" cy=\"330\" r=\"22\" fill=\"#D4A247\" stroke=\"#fff\" stroke-width=\"3\"/> <text x=\"250\" y=\"338\" text-anchor=\"middle\" font-family=\"Arial\" font-weight=\"bold\" font-size=\"24\" fill=\"#fff\">4</text> <rect x=\"1.5\" y=\"1.5\" width=\"897\" height=\"477\" rx=\"18\" fill=\"none\" stroke=\"#D4A247\" stroke-width=\"3\"/></svg>", "water": "<svg role=\"img\" preserveAspectRatio=\"xMidYMid meet\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 900 480\"> <defs><linearGradient id=\"sky_water\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\"><stop offset=\"0\" stop-color=\"#cfe8f7\"/><stop offset=\"1\" stop-color=\"#eef7fc\"/></linearGradient></defs> <rect x=\"0\" y=\"0\" rx=\"18\" fill=\"url(#sky_water)\"/> <circle cx=\"95\" cy=\"85\" r=\"42\" fill=\"#F6C343\"/> <g stroke=\"#F6C343\" stroke-width=\"6\" stroke-linecap=\"round\"> <line x1=\"95\" y1=\"20\" x2=\"95\" y2=\"32\"/><line x1=\"95\" y1=\"138\" x2=\"95\" y2=\"150\"/> <line x1=\"30\" y1=\"85\" x2=\"42\" y2=\"85\"/><line x1=\"148\" y1=\"85\" x2=\"160\" y2=\"85\"/> <line x1=\"49\" y1=\"39\" x2=\"58\" y2=\"48\"/><line x1=\"132\" y1=\"122\" x2=\"141\" y2=\"131\"/> <line x1=\"141\" y1=\"39\" x2=\"132\" y2=\"48\"/><line x1=\"58\" y1=\"122\" x2=\"49\" y2=\"131\"/></g> <g transform=\"translate(450,95) scale(1.15)\" fill=\"#f4f7fa\" stroke=\"#c9d3dc\" stroke-width=\"2\"> <ellipse cx=\"0\" cy=\"0\" rx=\"60\" ry=\"28\"/><ellipse cx=\"-35\" cy=\"5\" rx=\"38\" ry=\"24\"/><ellipse cx=\"38\" cy=\"6\" rx=\"40\" ry=\"24\"/><ellipse cx=\"5\" cy=\"-18\" rx=\"38\" ry=\"26\"/></g><g transform=\"translate(640,110) scale(1)\" fill=\"#e3e9ef\" stroke=\"#c9d3dc\" stroke-width=\"2\"> <ellipse cx=\"0\" cy=\"0\" rx=\"60\" ry=\"28\"/><ellipse cx=\"-35\" cy=\"5\" rx=\"38\" ry=\"24\"/><ellipse cx=\"38\" cy=\"6\" rx=\"40\" ry=\"24\"/><ellipse cx=\"5\" cy=\"-18\" rx=\"38\" ry=\"26\"/></g> <polygon points=\"520,430 720,170 900,330 900,430\" fill=\"#9a8f84\" stroke=\"#7a7066\" stroke-width=\"2\"/> <polygon points=\"720,170 690,210 752,210\" fill=\"#ffffff\"/> <path d=\"M0 360 Q 200 345 420 360 Q 470 365 540 420 L540 480 L0 480 Z\" fill=\"#3d8fd1\"/> <path d=\"M520 430 L900 430 L900 480 L540 480Z\" fill=\"#8bbf6a\"/> <path d=\"M60 400 q 20 -10 40 0 t 40 0 M220 430 q 20 -10 40 0 t 40 0\" stroke=\"#bfe0f7\" stroke-width=\"3\" fill=\"none\"/> <g stroke=\"#5aa6e6\" stroke-width=\"3\" stroke-linecap=\"round\"> <line x1=\"600\" y1=\"165\" x2=\"590\" y2=\"195\"/><line x1=\"630\" y1=\"170\" x2=\"620\" y2=\"200\"/><line x1=\"660\" y1=\"165\" x2=\"650\" y2=\"195\"/><line x1=\"690\" y1=\"170\" x2=\"680\" y2=\"200\"/> <line x1=\"610\" y1=\"215\" x2=\"600\" y2=\"245\"/><line x1=\"645\" y1=\"215\" x2=\"635\" y2=\"245\"/><line x1=\"680\" y1=\"215\" x2=\"670\" y2=\"245\"/></g> <path d=\"M800 330 Q 760 360 700 375 Q 620 395 560 420\" stroke=\"#3d8fd1\" stroke-width=\"7\" fill=\"none\" stroke-linecap=\"round\"/> <polygon points=\"538,430 566,404 576,430\" fill=\"#3d8fd1\"/> <g stroke=\"#e07b39\" stroke-width=\"4\" fill=\"none\" stroke-linecap=\"round\"> <path d=\"M220 340 q -12 -25 0 -50 t 0 -50 t 0 -50\"/><path d=\"M290 340 q -12 -25 0 -50 t 0 -50 t 0 -50\"/></g> <polygon points=\"210,195 230,195 220,175\" fill=\"#e07b39\"/><polygon points=\"280,195 300,195 290,175\" fill=\"#e07b39\"/> <line x1=\"220\" y1=\"270\" x2=\"140\" y2=\"260\" stroke=\"#595959\" stroke-width=\"2.5\"/> <circle cx=\"220\" cy=\"270\" r=\"5\" fill=\"#595959\"/> <circle cx=\"140\" cy=\"260\" r=\"22\" fill=\"#D4A247\" stroke=\"#fff\" stroke-width=\"3\"/> <text x=\"140\" y=\"268\" text-anchor=\"middle\" font-family=\"Arial\" font-weight=\"bold\" font-size=\"24\" fill=\"#fff\">1</text> <line x1=\"450\" y1=\"120\" x2=\"450\" y2=\"200\" stroke=\"#595959\" stroke-width=\"2.5\"/> <circle cx=\"450\" cy=\"120\" r=\"5\" fill=\"#595959\"/> <circle cx=\"450\" cy=\"200\" r=\"22\" fill=\"#D4A247\" stroke=\"#fff\" stroke-width=\"3\"/> <text x=\"450\" y=\"208\" text-anchor=\"middle\" font-family=\"Arial\" font-weight=\"bold\" font-size=\"24\" fill=\"#fff\">2</text> <line x1=\"615\" y1=\"230\" x2=\"560\" y2=\"290\" stroke=\"#595959\" stroke-width=\"2.5\"/> <circle cx=\"615\" cy=\"230\" r=\"5\" fill=\"#595959\"/> <circle cx=\"560\" cy=\"290\" r=\"22\" fill=\"#D4A247\" stroke=\"#fff\" stroke-width=\"3\"/> <text x=\"560\" y=\"298\" text-anchor=\"middle\" font-family=\"Arial\" font-weight=\"bold\" font-size=\"24\" fill=\"#fff\">3</text> <line x1=\"690\" y1=\"378\" x2=\"730\" y2=\"450\" stroke=\"#595959\" stroke-width=\"2.5\"/> <circle cx=\"690\" cy=\"378\" r=\"5\" fill=\"#595959\"/> <circle cx=\"730\" cy=\"450\" r=\"22\" fill=\"#D4A247\" stroke=\"#fff\" stroke-width=\"3\"/> <text x=\"730\" y=\"458\" text-anchor=\"middle\" font-family=\"Arial\" font-weight=\"bold\" font-size=\"24\" fill=\"#fff\">4</text> <rect x=\"1.5\" y=\"1.5\" width=\"897\" height=\"477\" rx=\"18\" fill=\"none\" stroke=\"#D4A247\" stroke-width=\"3\"/></svg>"};
+
+/* ================= CONTENT (from the Grade 6 Final Revision Worksheet + answer key) ================= */
+const LESSONS = [
+ {id:'L1', unit:'Unit 3 · Lesson 4', title:'Energy Forms and Conservation', color:'#F2711C', lab:'energy',
+  concept:'Energy comes in many forms and can change from one form to another, but it is never created or destroyed.',
+  ideas:[
+   'Energy is what makes things move, change, heat up, light up or make a sound.',
+   'Common forms: mechanical (kinetic + potential), thermal, electrical, chemical, electromagnetic (light), sound and nuclear.',
+   'All forms of energy are measured in the same unit: the joule (J).',
+   'Energy transfer = energy moves from one object to another. Energy transformation = energy changes from one form to another.',
+   'Law of conservation of energy: in a closed system the total energy never changes. Energy is not created or destroyed.',
+   'Friction changes mechanical (motion) energy into thermal energy, and often sound.'],
+  vocab:[['Kinetic energy','The energy of a moving object, like a rolling ball.'],['Potential energy','Stored energy, like in a stretched spring or a ball held up high.'],
+   ['Chemical energy','Energy stored in the bonds of molecules, like in food and batteries.'],['Electrical energy','Energy carried by moving electric charges in a wire.'],
+   ['Sound energy','Energy carried by vibrations of particles in air, water or solids.'],['Joule (J)','The unit used to measure every form of energy.'],
+   ['Friction','A force between two rubbing surfaces that turns motion energy into thermal energy.'],['Closed system','A system where no energy crosses the boundary.']],
+  video:'forms of energy and energy conservation for kids'},
+ {id:'L2', unit:'Unit 4 · Lesson 1', title:'Thermal Energy, Temperature, and Heat', color:'#D93A3A', lab:'particles',
+  concept:'Particles are always moving. Heat is thermal energy that flows from a warmer object to a cooler one.',
+  ideas:[
+   'All matter is made of tiny particles that are always moving.',
+   'Thermal energy is related to the TOTAL kinetic energy of all the particles in a sample.',
+   'Temperature measures the AVERAGE kinetic energy of the particles. Faster particles = higher temperature.',
+   'Heat is the transfer of thermal energy. It always flows from a warmer object to a cooler one.',
+   'Heat stops flowing when both objects reach the same temperature (thermal equilibrium).',
+   'A big pot of water has more particles, so it needs more energy to heat up than a small pot.'],
+  vocab:[['Particles','Tiny pieces of matter that are always moving.'],['Thermal energy','The total energy of all the moving particles in a sample.'],
+   ['Temperature','A measure of how fast the particles move on average.'],['Heat','Thermal energy moving from a warmer object to a cooler one.'],
+   ['Thermal equilibrium','When two objects reach the same temperature and heat stops flowing.']],
+  video:'thermal energy temperature and heat for kids'},
+ {id:'L3', unit:'Unit 4 · Lesson 2', title:'Heat Transfer and Materials', color:'#C27C0E', lab:'heat',
+  concept:'Heat moves by conduction, convection and radiation. Conductors move heat quickly; insulators move it slowly.',
+  ideas:[
+   'Conduction: heat moves through direct contact, as fast particles bump into slower ones.',
+   'Convection: heat moves with a moving fluid (a liquid or a gas). Warm fluid rises, cool fluid sinks, making a convection current.',
+   'Radiation: heat travels as electromagnetic waves. It needs no particles, so it can cross empty space (like sunlight).',
+   'Thermal conductors (metals) transfer heat quickly. Thermal insulators (wood, plastic, foam, air) transfer heat slowly.',
+   'Specific heat: water needs a lot of energy to change temperature; sand and metal change temperature quickly.',
+   'Most materials grow slightly larger when heated (thermal expansion) and shrink slightly when cooled.'],
+  vocab:[['Conduction','Heat transfer through direct contact.'],['Convection','Heat transfer by a moving fluid (liquid or gas).'],
+   ['Radiation','Heat transfer by electromagnetic waves, even through empty space.'],['Thermal conductor','A material that transfers heat quickly, like metal.'],
+   ['Thermal insulator','A material that transfers heat slowly, like foam or wood.'],['Fluid','A liquid or a gas.'],['Specific heat','How much energy a material needs to change its temperature.']],
+  video:'conduction convection radiation for kids'},
+ {id:'L4', unit:'Unit 5 · Lesson 1', title:'Earth as a Connected System', color:'#2E8B57', lab:'earth',
+  concept:'Earth is a system of four spheres that work together and share matter and energy.',
+  ideas:[
+   'A system is a group of parts that work together as a whole.',
+   'Geosphere: rocks, soil, mountains and Earth’s interior.',
+   'Hydrosphere: all of Earth’s water – liquid, ice and water vapor. Most of it is salt water in the ocean.',
+   'Atmosphere: the layer of air (gases) around Earth.',
+   'Biosphere: all of Earth’s living things – plants, animals and people.',
+   'The spheres are connected: they share matter and energy. Fog, for example, is water (hydrosphere) floating in the air (atmosphere).'],
+  vocab:[['System','A group of parts that work together as a whole.'],['Geosphere','Rocks, soil, mountains and Earth’s interior.'],
+   ['Hydrosphere','All of Earth’s water: liquid, ice and water vapor.'],['Atmosphere','The layer of air (gases) around Earth.'],['Biosphere','All of Earth’s living things.']],
+  video:'earth four spheres geosphere hydrosphere atmosphere biosphere for kids'},
+ {id:'L5', unit:'Unit 5 · Lesson 2', title:'The Water Cycle and Energy Flow', color:'#1F78D1', lab:'water',
+  concept:'Energy from the Sun moves water around Earth, and gravity pulls it back down.',
+  ideas:[
+   'Evaporation: the Sun heats water, and liquid water turns into water vapor (a gas) that rises.',
+   'Condensation: water vapor cools and turns into tiny liquid droplets that form clouds and fog. It is the reverse of evaporation.',
+   'Precipitation: rain, snow, sleet and hail. Gravity pulls them down from the clouds.',
+   'Runoff: water flows downhill across the land into streams, rivers, lakes and the ocean. Some water soaks into the ground (infiltration).',
+   'Water is never lost – a dried-up puddle’s water is in the air and will fall again somewhere.'],
+  vocab:[['Evaporation','Liquid water turns into water vapor when it is heated.'],['Water vapor','Water in the form of an invisible gas.'],
+   ['Condensation','Water vapor cools and turns into tiny liquid droplets.'],['Precipitation','Water falling from clouds: rain, snow, sleet or hail.'],
+   ['Runoff','Water that flows downhill across the land into rivers.'],['Infiltration','Water soaking down into the soil and rock.']],
+  video:'water cycle evaporation condensation precipitation runoff for kids'},
+];
+
+/* Question 1 – Multiple choice (10 marks) */
+const Q1 = [
+ {q:'Energy carried by moving electric charges in a wire is ______ energy.', o:['sound','electrical','nuclear','chemical'], a:1, L:'L1',
+  why:'Moving electric charges carry electrical energy – like the current in a wire that lights a lamp.'},
+ {q:'All forms of energy are measured in the same unit. What is it?', o:['The meter','The kilogram','The degree','The joule'], a:3, L:'L1',
+  why:'Every form of energy is measured in joules (J). Meters measure length, kilograms measure mass and degrees measure temperature.'},
+ {q:'Heat always flows from ______.', o:['warmer objects to cooler objects','cooler objects to warmer objects','smaller objects to larger objects','larger objects to smaller objects'], a:0, L:'L2',
+  why:'Heat always moves from the warmer object to the cooler one, until both reach the same temperature. Size does not decide the direction.'},
+ {q:'When you hold a cold ice cube in your hand, heat flows ______.', o:['from the ice into your hand','nowhere','from your hand into the ice','in both directions equally'], a:2, L:'L2',
+  why:'Your hand is warmer than the ice, so heat flows from your hand into the ice. That is why the ice melts and your hand feels cold.'},
+ {q:'The transfer of heat through direct contact is called ______.', o:['radiation','convection','conduction','evaporation'], a:2, L:'L3',
+  why:'Conduction happens when objects touch: fast-moving particles bump into slower ones and pass energy along.'},
+ {q:'How does the Sun’s heat reach Earth through empty space?', o:['By radiation','By conduction','By convection','By friction'], a:0, L:'L3',
+  why:'Radiation travels as electromagnetic waves and needs no particles, so it can cross empty space. Conduction and convection need particles.'},
+ {q:'Which sphere includes all of Earth’s living things?', o:['Geosphere','Hydrosphere','Atmosphere','Biosphere'], a:3, L:'L4',
+  why:'"Bio" means life. The biosphere is all living things: plants, animals and people.'},
+ {q:'The layer of air (gases) around Earth is called the ______.', o:['biosphere','atmosphere','geosphere','hydrosphere'], a:1, L:'L4',
+  why:'The atmosphere is the blanket of air and other gases that surrounds Earth.'},
+ {q:'Rain, snow, sleet and hail are all forms of ______.', o:['precipitation','evaporation','condensation','infiltration'], a:0, L:'L5',
+  why:'Any water that falls from clouds to Earth is precipitation.'},
+ {q:'Which force pulls rain down from the clouds to Earth?', o:['Sunlight','Wind','Gravity','Friction'], a:2, L:'L5',
+  why:'Gravity pulls precipitation down. The Sun’s energy lifts water up by evaporation; gravity brings it back down.'},
+];
+/* Question 2 – True or false (10 marks) */
+const Q2 = [
+ {q:'Sound energy is carried by vibrations of particles in air or water.', a:true, L:'L1', why:'True. Sound travels as vibrations passed from particle to particle.'},
+ {q:'Energy is destroyed when a bouncing ball finally stops.', a:false, L:'L1', why:'False. Energy is never destroyed. The ball’s energy changed into thermal and sound energy in the ball, floor and air.'},
+ {q:'A bigger object is always hotter than a smaller object.', a:false, L:'L2', why:'False. Temperature depends on how fast the particles move on average, not on the size of the object.'},
+ {q:'The particles in matter are always moving.', a:true, L:'L2', why:'True. Particles never stop moving. Warmer particles move faster.'},
+ {q:'Metals are good thermal conductors.', a:true, L:'L3', why:'True. Metals transfer heat quickly – that is why a metal spoon in hot soup gets hot.'},
+ {q:'Foam and wood transfer heat quickly.', a:false, L:'L3', why:'False. Foam and wood are thermal insulators: they transfer heat slowly.'},
+ {q:'Earth’s four spheres are completely separate and never share materials.', a:false, L:'L4', why:'False. The spheres are connected and share matter and energy – for example, water moves from the ocean into the air.'},
+ {q:'Most of Earth’s water is salt water in the ocean.', a:true, L:'L4', why:'True. Most of the hydrosphere is salt water in the ocean.'},
+ {q:'When a puddle dries up, its water is lost forever.', a:false, L:'L5', why:'False. The water evaporates into the air as water vapor and later returns as precipitation.'},
+ {q:'Condensation is the reverse of evaporation.', a:true, L:'L5', why:'True. Evaporation turns liquid into vapor; condensation turns vapor back into liquid droplets.'},
+];
+/* Question 3 – Fill in the blanks (10 marks) */
+const Q3_BANK = ['runoff','heat','system','kinetic','insulator','evaporation','friction','geosphere','convection','temperature'];
+const Q3 = [
+ {b:'A moving ball has ', w:'kinetic', e:' energy.', L:'L1', why:'Moving objects have kinetic energy (energy of motion).'},
+ {b:'Rubbing your hands together makes them warm because of ', w:'friction', e:'.', L:'L1', why:'Friction turns motion energy into thermal energy.'},
+ {b:'', w:'heat', e:' is the transfer of thermal energy from a warmer object to a cooler one.', L:'L2', why:'Heat is thermal energy on the move, from warmer to cooler.'},
+ {b:'Heat stops flowing when two objects reach the same ', w:'temperature', e:'.', L:'L2', why:'At the same temperature there is no warmer object, so heat stops flowing.'},
+ {b:'Air near the ceiling is warmer than air near the floor because of ', w:'convection', e:'.', L:'L3', why:'Warm air is less dense and rises; cool air sinks. This moving air is convection.'},
+ {b:'A foam cup keeps your hand cool because foam is a good thermal ', w:'insulator', e:'.', L:'L3', why:'Insulators transfer heat slowly, so little heat reaches your hand.'},
+ {b:'A group of parts that work together as a whole is called a ', w:'system', e:'.', L:'L4', why:'That is the definition of a system – like Earth and its four spheres.'},
+ {b:'Mountains, rocks and soil are all part of the ', w:'geosphere', e:'.', L:'L4', why:'"Geo" means Earth (ground). Rocks, soil and mountains belong to the geosphere.'},
+ {b:'When the sun heats a lake, water turns into vapor and rises. This is called ', w:'evaporation', e:'.', L:'L5', why:'Liquid water changing into water vapor is evaporation.'},
+ {b:'Water that flows downhill across the land into rivers is called ', w:'runoff', e:'.', L:'L5', why:'Water running over the land surface is runoff.'},
+];
+/* Question 4 – Matching (5 marks): term -> meaning, one meaning extra */
+const Q4_TERMS = [['Chemical energy','d','L1'],['Thermal energy','f','L2'],['Thermal conductor','a','L3'],['Hydrosphere','c','L4'],['Condensation','e','L5']];
+const Q4_MEAN = [['a','A material that transfers heat quickly'],['b','Water soaking down into the soil and rock'],['c','All of Earth’s water: liquid, ice and water vapor'],
+ ['d','Energy stored in the bonds of molecules, like in food'],['e','Water vapor cools and turns into tiny liquid droplets'],['f','The total energy of all the moving particles in a sample']];
+const Q4_EXTRA = 'b (water soaking into the soil) is infiltration – it is not one of the five terms.';
+/* Question 5 – Diagrams and classification (6 marks: 12 × ½) */
+const Q5 = [
+ {id:'5.1', title:'Label Earth’s four spheres.', svg:'spheres', words:['Atmosphere','Biosphere','Geosphere','Hydrosphere'], key:['Atmosphere','Geosphere','Hydrosphere','Biosphere'], L:'L4',
+  why:['1 points to the air in the sky – atmosphere.','2 points to the mountain rock – geosphere.','3 points to the ocean water – hydrosphere.','4 points to the tree, a living thing – biosphere.']},
+ {id:'5.2', title:'Label the water cycle.', svg:'water', words:['Condensation','Evaporation','Precipitation','Runoff'], key:['Evaporation','Condensation','Precipitation','Runoff'], L:'L5',
+  why:['1: the Sun heats the ocean and vapor rises – evaporation.','2: vapor cools into droplets that form a cloud – condensation.','3: rain falls from the cloud – precipitation.','4: water flows downhill into the ocean – runoff.']},
+];
+const Q5_3 = {id:'5.3', title:'Classify each object as a thermal Conductor or Insulator.', items:[['Metal spoon','Conductor'],['Foam cup','Insulator'],['Wooden spoon','Insulator'],['Metal pot','Conductor']], L:'L3',
+  why:'Metals transfer heat quickly (conductors). Wood and foam transfer heat slowly (insulators).'};
+/* Question 6 – Short answer (8 marks) */
+const Q6 = [
+ {tag:'Compare and contrast', q:'What is the difference between a thermal conductor and a thermal insulator? Give one example of each.', L:'L3',
+  model:'A conductor transfers heat quickly, like metal. An insulator transfers heat slowly, like foam or wood.',
+  crit:[['States the difference: a conductor transfers heat quickly, an insulator slowly', s=>/(conduct)/.test(s)&&/(quick|fast)/.test(s)&&/(slow)/.test(s)],
+        ['Gives a correct example of each (e.g. metal / foam or wood)', s=>/(metal|copper|iron|steel|alumin|silver|gold)/.test(s)&&/(foam|wood|plastic|air|wool|cloth|rubber|styro|glass|paper)/.test(s)]]},
+ {tag:'Cause and effect', q:'Why does a puddle dry up faster on a sunny day than on a cloudy day?', L:'L5',
+  model:'Strong sunlight gives the water more energy. So the water evaporates into the air faster.',
+  crit:[['Says the sunlight gives more energy / heat to the water', s=>/(sun|heat|energy|warm|hot)/.test(s)],
+        ['Says the water evaporates (turns into water vapor) faster', s=>/(evapor|vapo)/.test(s)]]},
+ {tag:'Real-life application', q:'Why do your hands get warm when you rub them together?', L:'L1',
+  model:'Friction between your hands changes mechanical (motion) energy into thermal energy.',
+  crit:[['Names friction', s=>/friction/.test(s)],
+        ['Says motion (mechanical/kinetic) energy changes into thermal energy (heat)', s=>/(motion|mechanical|kinetic|moving)/.test(s)&&/(thermal|heat)/.test(s)]]},
+ {tag:'Real-life application', q:'Fog is part of which two spheres? Explain why.', L:'L4',
+  model:'The atmosphere and the hydrosphere, because fog is tiny drops of water floating in the air.',
+  crit:[['Names both spheres: atmosphere and hydrosphere', s=>/atmos/.test(s)&&/hydro/.test(s)],
+        ['Explains: fog is water (droplets) in the air', s=>/(water|drop)/.test(s)&&/(air|gas|float|sky)/.test(s)]]},
+];
+/* Question 7 – Scientific reasoning (3 marks) */
+const Q7 = {q:'Ahmed puts a small pot and a large pot of water on two identical burners at the same time. Predict which pot will boil first, and explain why.', L:'L2',
+ options:['The small pot','The large pot','Both at the same time'], a:0,
+ model:'The small pot will boil first. It has less water (fewer particles), so it needs less energy to heat up.',
+ crit:[['Prediction: the small pot boils first', null],
+       ['Reason: the small pot has less water / fewer particles (less mass)', s=>/(less|fewer|smaller|small)/.test(s)&&/(water|particle|mass)/.test(s)],
+       ['Reason: so it needs less energy (heat) to reach boiling', s=>/(energy|heat)/.test(s)]]};
+
+/* Marks: Q1 10, Q2 10, Q3 10, Q4 5, Q5 6, Q6 8, Q7 3 = 52 */
+const SECTIONS = [
+ {n:1, title:'Multiple Choice', marks:10, skill:'Concept check'},
+ {n:2, title:'True or False', marks:10, skill:'Concept check'},
+ {n:3, title:'Fill in the Blanks', marks:10, skill:'Key vocabulary'},
+ {n:4, title:'Matching', marks:5, skill:'Key vocabulary'},
+ {n:5, title:'Diagrams and Classification', marks:6, skill:'Diagrams, labeling and classification'},
+ {n:6, title:'Short Answer', marks:8, skill:'Compare & contrast · Cause & effect · Real-life application'},
+ {n:7, title:'Scientific Reasoning', marks:3, skill:'Prediction and scientific reasoning'},
+];
+
+/* ================= GAME BANKS ================= */
+const G_ENERGY = {forms:['Kinetic','Potential','Thermal','Electrical','Chemical','Sound','Light','Nuclear'], rounds:[
+ ['A football rolling across the pitch','Kinetic','It is moving, so it has kinetic energy.'],
+ ['A stretched rubber band, ready to fly','Potential','The stretch stores energy – potential energy.'],
+ ['The food in your lunch box','Chemical','Food stores chemical energy in the bonds of its molecules.'],
+ ['Current flowing through a phone charger cable','Electrical','Moving electric charges carry electrical energy.'],
+ ['A guitar string vibrating','Sound','Vibrations of particles carry sound energy.'],
+ ['Sunlight reaching a solar panel','Light','Light is electromagnetic energy.'],
+ ['A hot cup of tea','Thermal','Fast-moving particles in the hot tea mean lots of thermal energy.'],
+ ['Reactions inside the core of the Sun','Nuclear','Nuclei joining together in the Sun release nuclear energy.'],
+ ['A charged battery in a torch','Chemical','A battery stores chemical energy until it is used.'],
+ ['A book resting on a high shelf','Potential','Its height gives it stored (potential) energy.'],
+ ['A drum being hit','Sound','The drum skin vibrates and makes sound energy.'],
+ ['A glowing light bulb','Light','A glowing bulb gives out light (electromagnetic) energy.']]};
+const G_THERMAL = [ // [left, tempL, right, tempR, answer: 'L'|'R'|'N', why]
+ ['Hot soup',80,'Metal spoon',25,'L','Soup is warmer, so heat flows into the spoon.'],
+ ['Ice cube',0,'Your hand',34,'R','Your hand is warmer, so heat flows into the ice.'],
+ ['Cup of water',40,'Cup of water',40,'N','Same temperature – thermal equilibrium, so no heat flows.'],
+ ['Sun-warmed rock',45,'Lizard',30,'L','The rock is warmer, so the lizard warms up.'],
+ ['Cold juice',5,'Summer air',38,'R','The air is warmer, so heat flows into the juice.'],
+ ['Oven tray',180,'Cookie dough',20,'L','The tray is warmer, so heat flows into the dough.'],
+ ['Snowball',0,'Woolly glove',20,'R','The glove is warmer, so heat flows into the snow.'],
+ ['Bath water',38,'Your body',37,'L','The bath is slightly warmer, so heat flows into you.'],
+ ['Large pot',60,'Small cup',90,'R','Direction depends on temperature, not size: the cup is warmer.'],
+ ['Pan',30,'Pan',30,'N','Same temperature, so no heat flows.']];
+const G_HEAT = [['Conduction','Convection','Radiation'],[
+ ['A metal spoon handle gets hot in a bowl of soup','Conduction'],['Touching a hot pan burns your finger','Conduction'],['An iron pressing a shirt','Conduction'],['An ice cube melting in your hand','Conduction'],
+ ['Warm air rising to the ceiling','Convection'],['Water circling in a boiling pot','Convection'],['A hot-air balloon rising','Convection'],['Warm air from a heater spreading through a room','Convection'],
+ ['The Sun warming your face','Radiation'],['Feeling a campfire’s warmth from a distance','Radiation'],['A heat lamp keeping food warm','Radiation'],['Feeling warmth near an oven without touching it','Radiation']]];
+const G_SPHERES = [['Geosphere','Hydrosphere','Atmosphere','Biosphere'],[
+ ['Mountain','Geosphere'],['Sand','Geosphere'],['Soil','Geosphere'],['Volcano rock','Geosphere'],
+ ['Ocean','Hydrosphere'],['Glacier ice','Hydrosphere'],['River','Hydrosphere'],['Groundwater','Hydrosphere'],
+ ['Oxygen gas','Atmosphere'],['Wind','Atmosphere'],['Air','Atmosphere'],['Carbon dioxide gas','Atmosphere'],
+ ['Palm tree','Biosphere'],['Fish','Biosphere'],['Mushroom','Biosphere'],['People','Biosphere']]];
+const G_WATER = {order:['Evaporation','Condensation','Precipitation','Runoff'],
+ desc:{Evaporation:'The Sun heats the ocean; water turns into vapor and rises.',Condensation:'Water vapor cools high up and forms cloud droplets.',
+       Precipitation:'Gravity pulls rain, snow, sleet or hail down from the clouds.',Runoff:'Water flows downhill over the land into rivers and the ocean.'},
+ next:[['Water vapor rises and cools high in the sky. What happens next?','Condensation'],['Cloud droplets join and get too heavy. What happens next?','Precipitation'],
+       ['Rain lands on a mountain slope. What happens next?','Runoff'],['A river carries water into the warm ocean in the sunshine. What happens next?','Evaporation']]};
+/* timed challenge / team battle: [question, options, answerIndex, kind] kind: q | mystery | diagram */
+const G_BLITZ = [
+ ['I travel through empty space as waves and need no particles. What am I?',['Conduction','Radiation','Convection','Runoff'],1,'mystery'],
+ ['I am the unit for every form of energy. What am I?',['Joule','Degree','Meter','Liter'],0,'mystery'],
+ ['I am all of Earth’s living things. Which sphere am I?',['Geosphere','Atmosphere','Biosphere','Hydrosphere'],2,'mystery'],
+ ['I turn water vapor into tiny droplets that make clouds. What am I?',['Evaporation','Condensation','Runoff','Precipitation'],1,'mystery'],
+ ['I am a force that turns motion energy into thermal energy when surfaces rub.',['Gravity','Magnetism','Friction','Radiation'],2,'mystery'],
+ ['Which picture shows CONVECTION?',['ico:conduction','ico:convection','ico:radiation','ico:evaporation'],1,'diagram'],
+ ['Which picture shows RADIATION?',['ico:convection','ico:evaporation','ico:radiation','ico:conduction'],2,'diagram'],
+ ['Which picture shows CONDUCTION?',['ico:conduction','ico:radiation','ico:convection','ico:precipitation'],0,'diagram'],
+ ['Which picture shows PRECIPITATION?',['ico:evaporation','ico:precipitation','ico:convection','ico:radiation'],1,'diagram'],
+ ['Which material is the best thermal insulator?',['Copper','Steel','Foam','Aluminum'],2,'q'],
+ ['Which has more thermal energy?',['A cup of water at 60 °C','A bathtub of water at 60 °C','They are the same','Neither has any'],1,'q'],
+ ['A swinging pendulum slowly stops. Where did its energy go?',['It was destroyed','Into thermal and sound energy','Into nuclear energy','It disappeared'],1,'q'],
+ ['Which form of energy does a battery store?',['Chemical','Sound','Kinetic','Nuclear'],0,'q'],
+ ['Fog is part of which two spheres?',['Geosphere and biosphere','Atmosphere and hydrosphere','Biosphere and atmosphere','Geosphere and hydrosphere'],1,'q'],
+ ['What gives the water cycle its energy?',['The Moon','The Sun','The wind','Gravity'],1,'q'],
+ ['Which pulls rain down to Earth?',['Gravity','Sunlight','Evaporation','Heat'],0,'q'],
+ ['Water that soaks down into the soil is called…',['Runoff','Infiltration','Condensation','Transpiration'],1,'q'],
+ ['Which of these is part of the geosphere?',['Cloud','Fish','Rock','Rain'],2,'q'],
+ ['Temperature measures the ______ kinetic energy of particles.',['total','average','smallest','stored'],1,'q'],
+ ['Warm air near a heater rises because it is…',['denser','heavier','less dense','colder'],2,'q'],
+ ['When a ball rolls down a ramp, potential energy changes into…',['nuclear energy','kinetic energy','chemical energy','electrical energy'],1,'q'],
+ ['Which surface heats up fastest in the sun?',['Pond water','Sea water','Dry sand','A swimming pool'],2,'q'],
+];
+
+/* ================= Tiny 3D engine (Canvas 2D, no libraries) =================
+   orbit camera · mouse/touch drag rotate · wheel/pinch zoom · keyboard · reset · picking · labels */
+const V3 = {
+  add:(a,b)=>[a[0]+b[0],a[1]+b[1],a[2]+b[2]], sub:(a,b)=>[a[0]-b[0],a[1]-b[1],a[2]-b[2]],
+  mul:(a,s)=>[a[0]*s,a[1]*s,a[2]*s], dot:(a,b)=>a[0]*b[0]+a[1]*b[1]+a[2]*b[2],
+  cross:(a,b)=>[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]],
+  len:a=>Math.hypot(a[0],a[1],a[2]), norm:a=>{const l=Math.hypot(a[0],a[1],a[2])||1;return [a[0]/l,a[1]/l,a[2]/l]},
+  lerp:(a,b,t)=>[a[0]+(b[0]-a[0])*t,a[1]+(b[1]-a[1])*t,a[2]+(b[2]-a[2])*t]
+};
+function hexRgb(h){h=h.replace('#','');return [parseInt(h.slice(0,2),16),parseInt(h.slice(2,4),16),parseInt(h.slice(4,6),16)]}
+function mixRgb(a,b,t){return [a[0]+(b[0]-a[0])*t,a[1]+(b[1]-a[1])*t,a[2]+(b[2]-a[2])*t]}
+function rgbStr(c,a){return a==null||a>=1?`rgb(${c[0]|0},${c[1]|0},${c[2]|0})`:`rgba(${c[0]|0},${c[1]|0},${c[2]|0},${a})`}
+function heatColor(t){ // 0 cold blue -> 1 hot red
+  t=Math.max(0,Math.min(1,t));
+  const stops=[[40,110,230],[70,190,230],[250,215,70],[245,130,40],[220,40,40]];
+  const s=t*(stops.length-1),i=Math.min(stops.length-2,Math.floor(s));return mixRgb(stops[i],stops[i+1],s-i);
+}
+
+class View3D {
+  constructor(canvas, cam){
+    this.cv=canvas; this.ctx=canvas.getContext('2d');
+    this.home={yaw:cam.yaw??0.6,pitch:cam.pitch??0.35,dist:cam.dist??10,target:cam.target||[0,0,0]};
+    this.minD=cam.min??3; this.maxD=cam.max??30; this.reset();
+    this.prims=[]; this.labels=[]; this.showLabels=true; this.light=V3.norm([-0.5,0.8,0.6]);
+    this.onPick=null; this.selected=null; this.ptrs=new Map(); this.moved=0; this.autoRotate=0;
+    this.bg=null; this._bind(); this.resize();
+    this.ro=new ResizeObserver(()=>this.resize()); this.ro.observe(canvas);
+  }
+  reset(){const h=this.home;this.yaw=h.yaw;this.pitch=h.pitch;this.dist=h.dist;this.target=h.target.slice()}
+  resize(){
+    const r=this.cv.getBoundingClientRect(), d=Math.min(2,window.devicePixelRatio||1);
+    this.W=Math.max(1,r.width); this.H=Math.max(1,r.height);
+    this.cv.width=Math.round(this.W*d); this.cv.height=Math.round(this.H*d); this.ctx.setTransform(d,0,0,d,0,0);
+  }
+  _bind(){
+    const c=this.cv; c.tabIndex=0; c.style.touchAction='none';
+    c.addEventListener('pointerdown',e=>{try{c.setPointerCapture(e.pointerId)}catch(_){}this.ptrs.set(e.pointerId,{x:e.clientX,y:e.clientY});this.moved=0;
+      if(this.ptrs.size===2){const p=[...this.ptrs.values()];this.pinch=Math.hypot(p[0].x-p[1].x,p[0].y-p[1].y)}});
+    c.addEventListener('pointermove',e=>{const p=this.ptrs.get(e.pointerId);if(!p)return;
+      const dx=e.clientX-p.x, dy=e.clientY-p.y; p.x=e.clientX; p.y=e.clientY; this.moved+=Math.abs(dx)+Math.abs(dy);
+      if(this.ptrs.size===1){this.yaw-=dx*0.008;this.pitch=Math.max(-1.45,Math.min(1.45,this.pitch+dy*0.008))}
+      else if(this.ptrs.size===2){const q=[...this.ptrs.values()],d=Math.hypot(q[0].x-q[1].x,q[0].y-q[1].y);
+        if(this.pinch){this.zoom(this.pinch/d)} this.pinch=d}});
+    const up=e=>{const was=this.ptrs.has(e.pointerId);this.ptrs.delete(e.pointerId);if(this.ptrs.size<2)this.pinch=0;
+      if(was&&this.moved<6&&e.type==='pointerup'){const r=c.getBoundingClientRect();this.pick(e.clientX-r.left,e.clientY-r.top)}};
+    c.addEventListener('pointerup',up); c.addEventListener('pointercancel',up);
+    c.addEventListener('wheel',e=>{e.preventDefault();this.zoom(e.deltaY>0?1.1:0.9)},{passive:false});
+    c.addEventListener('keydown',e=>{const k=e.key;let h=1;
+      if(k==='ArrowLeft')this.yaw+=0.1;else if(k==='ArrowRight')this.yaw-=0.1;
+      else if(k==='ArrowUp')this.pitch=Math.min(1.45,this.pitch+0.08);else if(k==='ArrowDown')this.pitch=Math.max(-1.45,this.pitch-0.08);
+      else if(k==='+'||k==='=')this.zoom(0.9);else if(k==='-'||k==='_')this.zoom(1.1);else if(k==='r'||k==='R')this.reset();else h=0;
+      if(h)e.preventDefault()});
+  }
+  zoom(f){this.dist=Math.max(this.minD,Math.min(this.maxD,this.dist*f))}
+  _cam(){
+    const cp=Math.cos(this.pitch), eye=[this.target[0]+this.dist*cp*Math.sin(this.yaw),this.target[1]+this.dist*Math.sin(this.pitch),this.target[2]+this.dist*cp*Math.cos(this.yaw)];
+    const f=V3.norm(V3.sub(this.target,eye)), r=V3.norm(V3.cross(f,[0,1,0])), u=V3.cross(r,f);
+    this.eye=eye;this.f=f;this.r=r;this.u=u;this.F=this.H*0.5/Math.tan(0.45);
+  }
+  proj(p){const d=V3.sub(p,this.eye), z=V3.dot(d,this.f); if(z<0.05)return null;
+    return {x:this.W/2+V3.dot(d,this.r)*this.F/z, y:this.H/2-V3.dot(d,this.u)*this.F/z, z, s:this.F/z}}
+  /* ---- primitives (collected per frame, then depth-sorted) ---- */
+  begin(){this._cam();this.prims.length=0;this.labels.length=0}
+  sphere(c,r,col,o={}){const p=this.proj(c);if(!p)return;this.prims.push({k:'s',p,r:r*p.s,col,z:p.z,o})}
+  face(pts,col,o={}){
+    const n=V3.norm(V3.cross(V3.sub(pts[1],pts[0]),V3.sub(pts[2],pts[0])));
+    if(!o.ds && V3.dot(n,V3.sub(this.eye,pts[0]))<0) return;
+    const pp=[];let z=0;for(const q of pts){const p=this.proj(q);if(!p)return;pp.push(p);z+=p.z}
+    let lit=Math.abs(V3.dot(n,this.light)); lit=(o.flat?1:0.55+0.45*lit);
+    this.prims.push({k:'f',pp,col,lit,z:z/pts.length+(o.bias||0),o});
+  }
+  line(a,b,col,w=1.5,o={}){const p=this.proj(a),q=this.proj(b);if(!p||!q)return;this.prims.push({k:'l',p,q,col,w,z:(p.z+q.z)/2+(o.bias||0),o})}
+  label(pos,text,o={}){if(!this.showLabels&&!o.always)return;const p=this.proj(pos);if(p)this.labels.push({p,text,o})}
+  draw(){
+    const g=this.ctx; g.clearRect(0,0,this.W,this.H); if(this.bg)this.bg(g,this.W,this.H);
+    this.prims.sort((a,b)=>b.z-a.z);
+    for(const P of this.prims){
+      const a=P.o.alpha??1, sel=this.selected&&P.o.id&&P.o.id===this.selected;
+      if(P.k==='f'){
+        g.beginPath();g.moveTo(P.pp[0].x,P.pp[0].y);for(let i=1;i<P.pp.length;i++)g.lineTo(P.pp[i].x,P.pp[i].y);g.closePath();
+        const c=P.col.map(v=>v*P.lit); g.fillStyle=rgbStr(sel?mixRgb(c,[255,214,90],0.45):c,a); g.fill();
+        if(P.o.edge){g.strokeStyle=P.o.edge;g.lineWidth=P.o.ew||1;g.stroke()}else if(a>=1){g.strokeStyle=rgbStr(c,a);g.lineWidth=0.6;g.stroke()}
+      } else if(P.k==='s'){
+        const {x,y}=P.p, r=Math.max(0.6,P.r);
+        if(P.o.glow){const gr=g.createRadialGradient(x,y,0,x,y,r*2.4);gr.addColorStop(0,rgbStr(P.col,0.9*a));gr.addColorStop(0.4,rgbStr(P.col,0.35*a));gr.addColorStop(1,rgbStr(P.col,0));g.fillStyle=gr;g.beginPath();g.arc(x,y,r*2.4,0,7);g.fill()}
+        const gr=g.createRadialGradient(x-r*0.35,y-r*0.4,r*0.1,x,y,r); const c=P.col;
+        gr.addColorStop(0,rgbStr(mixRgb(c,[255,255,255],0.55),a));gr.addColorStop(0.7,rgbStr(c,a));gr.addColorStop(1,rgbStr(c.map(v=>v*0.55),a));
+        g.fillStyle=gr;g.beginPath();g.arc(x,y,r,0,7);g.fill();
+        if(sel){g.strokeStyle='#ffd65a';g.lineWidth=3;g.stroke()}
+      } else {g.strokeStyle=rgbStr(P.col,a);g.lineWidth=P.w*(P.o.scale?P.p.s*0.05:1);g.lineCap='round';g.beginPath();g.moveTo(P.p.x,P.p.y);g.lineTo(P.q.x,P.q.y);g.stroke()}
+    }
+    if(this.after)this.after(g);
+    g.font='600 13px Lexend, system-ui, sans-serif'; g.textBaseline='middle';
+    for(const L of this.labels){
+      const dx=L.o.dx??0, dy=L.o.dy??-26, x=L.p.x+dx, y=L.p.y+dy, w=g.measureText(L.text).width+16;
+      g.strokeStyle='rgba(20,30,40,.55)';g.lineWidth=1.2;g.beginPath();g.moveTo(L.p.x,L.p.y);g.lineTo(x,y);g.stroke();
+      g.fillStyle=L.o.bg||'rgba(255,255,255,.94)';g.beginPath();g.roundRect(x-w/2,y-12,w,24,12);g.fill();
+      g.strokeStyle=L.o.col||'#1b2a33';g.lineWidth=1.5;g.stroke();g.fillStyle=L.o.col||'#13212b';g.textAlign='center';g.fillText(L.text,x,y+1);
+    }
+    g.textAlign='start';
+  }
+  pick(x,y){
+    for(let i=this.prims.length-1;i>=0;i--){const P=this.prims[i];if(!P.o.id)continue;
+      if(P.k==='s'){if(Math.hypot(P.p.x-x,P.p.y-y)<=Math.max(P.r,8)){this._sel(P.o.id,{x,y});return}}
+      else if(P.k==='f'){if(inPoly(P.pp,x,y)){this._sel(P.o.id,{x,y});return}}}
+    if(this.pickFallback){const id=this.pickFallback(x,y);if(id){this._sel(id,{x,y});return}}
+    this.selected=null; this.onPick&&this.onPick(null);
+  }
+  _sel(id,pt){this.selected=id;this.onPick&&this.onPick(id,pt)}
+}
+function inPoly(pp,x,y){let c=false;for(let i=0,j=pp.length-1;i<pp.length;j=i++){const a=pp[i],b=pp[j];
+  if(((a.y>y)!==(b.y>y))&&(x<(b.x-a.x)*(y-a.y)/(b.y-a.y)+a.x))c=!c}return c}
+/* mesh helpers */
+function boxFaces(v,c,s,col,o){ // center, size [sx,sy,sz]
+  const [x,y,z]=c,[a,b,d]=s.map(t=>t/2), P=(i,j,k)=>[x+i*a,y+j*b,z+k*d];
+  const F=[[P(-1,-1,1),P(1,-1,1),P(1,1,1),P(-1,1,1)],[P(1,-1,-1),P(-1,-1,-1),P(-1,1,-1),P(1,1,-1)],[P(-1,1,1),P(1,1,1),P(1,1,-1),P(-1,1,-1)],
+           [P(-1,-1,-1),P(1,-1,-1),P(1,-1,1),P(-1,-1,1)],[P(1,-1,1),P(1,-1,-1),P(1,1,-1),P(1,1,1)],[P(-1,-1,-1),P(-1,-1,1),P(-1,1,1),P(-1,1,-1)]];
+  for(const f of F)v.face(f,col,o);
+}
+function boxEdges(v,c,s,col,w=1.5){const [x,y,z]=c,[a,b,d]=s.map(t=>t/2);
+  const C=[];for(const i of[-1,1])for(const j of[-1,1])for(const k of[-1,1])C.push([x+i*a,y+j*b,z+k*d]);
+  const E=[[0,1],[2,3],[4,5],[6,7],[0,2],[1,3],[4,6],[5,7],[0,4],[1,5],[2,6],[3,7]];for(const [i,j] of E)v.line(C[i],C[j],col,w,{bias:-0.01})}
+function cylFaces(v,c,r,h,n,col,o={},open=false){ // side faces (+ top unless open)
+  const [x,y,z]=c;for(let i=0;i<n;i++){const a1=i/n*6.2832,a2=(i+1)/n*6.2832;
+    const p1=[x+r*Math.cos(a1),y,z+r*Math.sin(a1)],p2=[x+r*Math.cos(a2),y,z+r*Math.sin(a2)];
+    v.face([p2,p1,[p1[0],y+h,p1[2]],[p2[0],y+h,p2[2]]],typeof col==='function'?col(i):col,o)}
+  if(!open){const top=[];for(let i=n-1;i>=0;i--){const a=i/n*6.2832;top.push([x+r*Math.cos(a),y+h,z+r*Math.sin(a)])}v.face(top,o.topCol||col,Object.assign({},o,{ds:true}))}
+}
+
+/* ================= LAB MODULES ================= */
+const rnd=(a,b)=>a+Math.random()*(b-a);
+const clamp=(x,a,b)=>Math.max(a,Math.min(b,x));
+function sliderHTML(id,label,min,max,step,val,unit=''){return `<label class="sl"><span>${label} <b id="${id}-v">${val}${unit}</b></span><input id="${id}" type="range" min="${min}" max="${max}" step="${step}" value="${val}"></label>`}
+function bindSlider(root,id,unit,fn,fmt=v=>v){const el=root.querySelector('#'+id),o=root.querySelector('#'+id+'-v');const h=()=>{o.textContent=fmt(+el.value)+unit;fn(+el.value)};el.addEventListener('input',h);return el}
+function runBtns(){return `<div class="row"><button class="btn pri" data-run="start">Start</button><button class="btn" data-run="pause">Pause</button><button class="btn" data-run="reset">Reset</button></div>`}
+function bindRun(root,m){root.querySelectorAll('[data-run]').forEach(b=>b.onclick=()=>{const k=b.dataset.run;if(k==='start')m.running=true;else if(k==='pause')m.running=false;else{m.init();m.running=false}})}
+const bar=(lab,val,max,col,unit='J')=>`<div class="mbar"><span>${lab}</span><i><b style="width:${clamp(val/max*100,0,100).toFixed(1)}%;background:${col}"></b></i><em>${val.toFixed(1)} ${unit}</em></div>`;
+
+/* ---------- A. ENERGY: ball on a half-pipe (conservation of energy) ---------- */
+const LabEnergy={id:'energy',title:'Energy transformations',L:'L1',cam:{yaw:0.35,pitch:0.32,dist:10.5,target:[0,1.1,0]},
+ intro:'A 1 kg ball rolls on a half-pipe. Watch potential energy change into kinetic energy and back. Friction slowly changes motion energy into thermal energy and sound – but the total never changes.',
+ TL:3, HT:2.6, g:9.8, H0:2.2, mu:0.04,
+ yf(x){return this.HT*(x/this.TL)**2},
+ init(){this.x=-this.TL*Math.sqrt(this.H0/this.HT);this.dir=1;this.E0=this.g*this.H0;this.Em=this.E0;this.t=0;this.done=false;this.sparks=[]},
+ step(dt){if(!this.running||this.done)return;const n=6,h=dt/n;
+  for(let i=0;i<n;i++){let y=this.yf(this.x),ke=this.Em-this.g*y;
+   if(ke<=0){const xt=Math.sign(this.x)*this.TL*Math.sqrt(Math.max(0,this.Em)/(this.g*this.HT));this.x=xt*0.999;this.dir=-Math.sign(this.x)||1;ke=1e-4}
+   const v=Math.sqrt(2*ke),sl=2*this.HT*this.x/this.TL**2;this.x+=this.dir*v/Math.sqrt(1+sl*sl)*h;
+   const loss=this.mu*this.g*v*h/Math.sqrt(1+sl*sl);this.Em=Math.max(0,this.Em-loss);
+   if(this.mu>0&&Math.random()<v*h*3*this.mu*10)this.sparks.push({p:[this.x,this.yf(this.x),rnd(-.2,.2)],t:0.6});
+   if(this.Em<0.03&&Math.abs(this.x)<0.05){this.Em=0;this.x=0;this.done=true}}
+  this.sparks.forEach(s=>{s.t-=dt;s.p[1]+=dt*0.6});this.sparks=this.sparks.filter(s=>s.t>0)},
+ render(v){const L=this.TL,w=0.8,N=40;
+  for(let i=-6;i<=6;i++){v.line([i,0,-3],[i,0,3],[200,210,215],1,{bias:5});v.line([-6,0,i/2],[6,0,i/2],[200,210,215],1,{bias:5})}
+  for(let i=0;i<N;i++){const x1=-L+2*L*i/N,x2=-L+2*L*(i+1)/N,y1=this.yf(x1),y2=this.yf(x2);
+   v.face([[x1,y1,w],[x2,y2,w],[x2,y2,-w],[x1,y1,-w]],[196,160,110],{ds:true,id:'track'})}
+  for(const z of[w,-w])for(let i=0;i<N;i+=2){const x1=-L+2*L*i/N,x2=-L+2*L*(i+2)/N;v.line([x1,this.yf(x1)+.04,z],[x2,this.yf(x2)+.04,z],[120,90,60],3)}
+  for(const x of[-L,-L/2,L/2,L])for(const z of[w,-w])v.line([x,0,z],[x,this.yf(x),z],[150,150,155],2);
+  const y=this.yf(this.x),sl=2*this.HT*this.x/L**2,nn=V3.norm([-sl,1,0]),c=V3.add([this.x,y,0],V3.mul(nn,0.28));
+  v.sphere(c,0.28,[242,113,28],{id:'ball'});
+  for(const s of this.sparks)v.sphere(s.p,0.05,[255,90,40],{glow:1,alpha:s.t});
+  v.label([-L,this.yf(-L),0],'Highest potential energy',{dy:-30,col:'#7a3e00'});
+  v.label([0,0,w],'Highest kinetic energy',{dy:34,col:'#7a3e00'});
+  v.label(c,'1 kg ball',{dy:-30,dx:40});
+ },
+ ui(){return `${sliderHTML('e-h','Start height',0.6,2.6,0.1,this.H0,' m')}${sliderHTML('e-mu','Friction',0,0.15,0.01,this.mu,'')}${runBtns()}
+  <div id="e-read"></div>
+  <h4>Energy changes in everyday devices</h4><div class="chips" id="e-dev">${DEVICES.map((d,i)=>`<button class="chip" data-i="${i}">${d[0]}</button>`).join('')}</div><div id="e-chain" class="chain"><p class="muted">Choose a device to see how its energy changes form.</p></div>`},
+ bind(r){bindSlider(r,'e-h',' m',v=>{this.H0=v;this.init()});bindSlider(r,'e-mu','',v=>{this.mu=v});bindRun(r,this);
+  r.querySelectorAll('#e-dev .chip').forEach(b=>b.onclick=()=>{r.querySelectorAll('#e-dev .chip').forEach(x=>x.classList.toggle('on',x===b));const d=DEVICES[+b.dataset.i];
+   r.querySelector('#e-chain').innerHTML=`<div class="flow">${d[1].map((s,i)=>(i?'<span class="arr">→</span>':'')+`<span class="pill">${s}</span>`).join('')}</div><p>${d[2]}</p>`})},
+ readout(){const y=this.yf(this.x),pe=this.g*y,ke=Math.max(0,this.Em-pe),th=this.E0-this.Em,M=Math.max(this.E0,1);
+  return bar('Potential',pe,M,'#3f7fd6')+bar('Kinetic',ke,M,'#F2711C')+bar('Thermal + sound',th,M,'#d93a3a')+bar('Total',pe+ke+th,M,'#2a2f35')+
+   `<p class="note">${this.done?'<b>The ball has stopped.</b> All its energy changed into thermal energy and sound. The total is still '+this.E0.toFixed(1)+' J – energy was not destroyed.':'Total energy stays at '+this.E0.toFixed(1)+' J the whole time: energy is conserved.'}</p>`},
+ pick(id){if(id==='ball'){const y=this.yf(this.x);return `<b>The ball</b> is ${y.toFixed(2)} m high. Higher = more potential energy; faster = more kinetic energy.`}
+  if(id==='track')return '<b>The track.</b> Friction between the ball and the track changes some motion energy into thermal energy (and a little sound).';return ''}
+};
+const DEVICES=[['Torch',['Chemical (battery)','Electrical','Light + thermal'],'The battery’s chemical energy becomes electrical energy, then light (and some heat) in the bulb.'],
+ ['Toaster',['Electrical','Thermal + light'],'Electrical energy heats the wires, which glow red: thermal and light energy.'],
+ ['Solar panel',['Light (electromagnetic)','Electrical'],'Sunlight is changed into electrical energy.'],
+ ['Guitar',['Kinetic (moving string)','Sound'],'Your moving fingers make the string vibrate; the vibrations carry sound energy.'],
+ ['Car engine',['Chemical (fuel)','Thermal','Kinetic + sound'],'Burning fuel releases thermal energy that pushes the engine parts, making the car move (and some noise).'],
+ ['You running',['Chemical (food)','Kinetic + thermal'],'Food energy becomes motion – and you warm up too.']];
+
+/* ---------- B. PARTICLES: temperature, thermal energy, heat flow ---------- */
+const LabParticles={id:'particles',title:'Particles and temperature',L:'L2',cam:{yaw:0.5,pitch:0.35,dist:11,target:[0,0,0]},
+ intro:'Matter is made of particles that never stop moving. Change the temperature and watch them speed up or slow down. Then put a hot and a cold object together and watch heat flow.',
+ mode:'one',T:20,N:60,T1:80,T2:10,N1:60,N2:60,
+ sp(T){return 1.5*Math.sqrt((T+273)/293)},
+ mk(n,c,s,T){const a=[];for(let i=0;i<n;i++){const d=V3.norm([rnd(-1,1),rnd(-1,1),rnd(-1,1)]);a.push({p:[c[0]+rnd(-s[0],s[0])/2,c[1]+rnd(-s[1],s[1])/2,c[2]+rnd(-s[2],s[2])/2],v:V3.mul(d,rnd(.6,1.4)),k:rnd(.6,1.4)})}return a},
+ init(){this.t=0;this.hist=[];if(this.mode==='one'){this.boxes=[{c:[0,0,0],s:[5,3.4,3.4],T:this.T,P:this.mk(this.N,[0,0,0],[5,3.4,3.4])}]}
+  else{this.boxes=[{c:[-1.75,0,0],s:[3.4,3.4,3.4],T:this.T1,P:this.mk(this.N1,[-1.75,0,0],[3.4,3.4,3.4])},{c:[1.75,0,0],s:[3.4,3.4,3.4],T:this.T2,P:this.mk(this.N2,[1.75,0,0],[3.4,3.4,3.4])}]}},
+ step(dt){const run=this.mode==='one'||this.running;
+  if(this.mode==='two'&&this.running){const [A,B]=this.boxes,q=0.35*(A.T-B.T)*dt;A.T-=q*60/A.P.length;B.T+=q*60/B.P.length;this.t+=dt;
+   if(!this.hist.length||this.t-this.hist[this.hist.length-1][0]>0.25)this.hist.push([this.t,A.T,B.T])}
+  if(this.mode==='one')this.boxes[0].T=this.T;
+  for(const b of this.boxes){const s=this.sp(b.T)*(run?1:0.0);
+   for(const p of b.P){for(let k=0;k<3;k++){p.p[k]+=p.v[k]*p.k*s*dt;const lo=b.c[k]-b.s[k]/2+.12,hi=b.c[k]+b.s[k]/2-.12;
+     if(p.p[k]<lo){p.p[k]=lo;p.v[k]=Math.abs(p.v[k])}if(p.p[k]>hi){p.p[k]=hi;p.v[k]=-Math.abs(p.v[k])}}}}},
+ render(v){for(const [i,b] of this.boxes.entries()){boxEdges(v,b.c,b.s,[90,105,115],1.6);
+   for(const p of b.P){const t=clamp((b.T+20)/120*(0.75+0.25*p.k),0,1);v.sphere(p.p,0.14,heatColor(t),{id:'p'+i})}
+   v.label([b.c[0],b.c[1]+b.s[1]/2,b.c[2]],`${this.mode==='one'?'Sample':(i?'Object B':'Object A')}: ${b.T.toFixed(1)} °C`,{dy:-22,col:'#13212b'})}
+  if(this.mode==='two'){const [A,B]=this.boxes,d=A.T-B.T;if(Math.abs(d)>0.4){const s=d>0?1:-1,y=2.35;
+    v.line([-s*0.9,y,0],[s*0.9,y,0],[217,58,58],5);v.line([s*0.9,y,0],[s*0.55,y+0.25,0],[217,58,58],5);v.line([s*0.9,y,0],[s*0.55,y-0.25,0],[217,58,58],5);
+    v.label([0,y,0],'Heat flows from warmer to cooler',{dy:-26,col:'#a02020'})}
+   else v.label([0,3.4,0],'Same temperature: heat stops flowing',{dy:-30,col:'#1d6b3a',always:1})}},
+ ui(){return `<div class="seg"><button class="chip ${this.mode==='one'?'on':''}" data-m="one">One sample</button><button class="chip ${this.mode==='two'?'on':''}" data-m="two">Hot meets cold</button></div><div id="p-ctl"></div><div id="p-read"></div>`},
+ bind(r){r.querySelectorAll('[data-m]').forEach(b=>b.onclick=()=>{this.mode=b.dataset.m;this.running=false;this.init();r.querySelectorAll('[data-m]').forEach(x=>x.classList.toggle('on',x===b));this.ctl(r)});this.ctl(r)},
+ ctl(r){const c=r.querySelector('#p-ctl');
+  if(this.mode==='one'){c.innerHTML=sliderHTML('p-t','Temperature',-20,100,1,this.T,' °C')+sliderHTML('p-n','Number of particles (amount of matter)',20,150,5,this.N,'');
+   bindSlider(c,'p-t',' °C',v=>{this.T=v});bindSlider(c,'p-n','',v=>{this.N=v;this.init()})}
+  else{c.innerHTML=sliderHTML('p-t1','Object A starts at',0,100,1,this.T1,' °C')+sliderHTML('p-t2','Object B starts at',0,100,1,this.T2,' °C')+sliderHTML('p-n2','Size of object B (particles)',20,120,5,this.N2,'')+runBtns()+'<div class="fig sm"><svg id="p-graph"></svg></div>';
+   bindSlider(c,'p-t1',' °C',v=>{this.T1=v;this.running=false;this.init()});bindSlider(c,'p-t2',' °C',v=>{this.T2=v;this.running=false;this.init()});
+   bindSlider(c,'p-n2','',v=>{this.N2=v;this.running=false;this.init()});bindRun(c,this)}},
+ readout(){if(this.mode==='one'){const b=this.boxes[0],te=b.P.length*(b.T+273)/100;
+   return bar('Temperature (average motion)',b.T+20,120,'#d93a3a','').replace(/<em>.*?<\/em>/,`<em>${b.T.toFixed(0)} °C</em>`)+bar('Thermal energy (all particles)',te,150*3.73,'#F2711C','units')+
+   `<p class="note">More particles at the <b>same temperature</b> means <b>more thermal energy</b>. That is why a big pot needs more energy to boil than a small pot.</p>`}
+  const [A,B]=this.boxes,g=document.getElementById('p-graph');if(g)drawTempGraph(g,this.hist);
+  return `<p class="note">${Math.abs(A.T-B.T)<0.5?'<b>Thermal equilibrium:</b> both objects are at the same temperature, so heat stops flowing.':'Heat flows from <b>'+(A.T>B.T?'A to B':'B to A')+'</b> (warmer to cooler). The warmer particles slow down; the cooler ones speed up.'}</p>`},
+ pick(id){if(id&&id[0]==='p'){const b=this.boxes[+id[1]];return `<b>A particle.</b> It is always moving. In this ${this.mode==='one'?'sample':'object'} at ${b.T.toFixed(0)} °C, faster particles are shown red and slower ones blue.`}return ''}
+};
+function drawTempGraph(svg,h){const W=svg.clientWidth||300,H=svg.clientHeight||140;if(h.length<2){svg.innerHTML=`<text x="8" y="20" font-size="12" fill="currentColor">Press Start to plot the temperatures.</text>`;return}
+ const tmax=Math.max(10,h[h.length-1][0]),X=t=>30+(W-40)*t/tmax,Y=T=>H-20-(H-30)*T/100;
+ const pl=i=>h.map(r=>`${X(r[0]).toFixed(1)},${Y(r[i]).toFixed(1)}`).join(' ');
+ svg.setAttribute('viewBox',`0 0 ${W} ${H}`);svg.innerHTML=`<line x1="30" y1="${H-20}" x2="${W-8}" y2="${H-20}" stroke="currentColor" opacity=".4"/><line x1="30" y1="8" x2="30" y2="${H-20}" stroke="currentColor" opacity=".4"/>
+ <text x="2" y="${Y(100)+4}" font-size="11" fill="currentColor">100°</text><text x="8" y="${Y(0)+4}" font-size="11" fill="currentColor">0°</text><text x="${W-60}" y="${H-5}" font-size="11" fill="currentColor">time →</text>
+ <polyline points="${pl(1)}" fill="none" stroke="#d93a3a" stroke-width="2.5"/><polyline points="${pl(2)}" fill="none" stroke="#1f78d1" stroke-width="2.5"/>
+ <text x="36" y="18" font-size="12" fill="#d93a3a">Object A</text><text x="100" y="18" font-size="12" fill="#1f78d1">Object B</text>`}
+
+/* ---------- C. HEAT TRANSFER: conduction (spoons + foam cup), convection, radiation ---------- */
+const LabHeat={id:'heat',title:'Heat transfer lab',L:'L3',cam:{yaw:0.45,pitch:0.3,dist:11,target:[0,1.2,0]},
+ intro:'Heat moves in three ways. Test a metal spoon, a wooden spoon and a foam cup in hot water (conduction), watch water circle in a heated pot (convection), and warm a block with a heat lamp (radiation).',
+ mode:'cond',speed:3,burner:0.7,dist:4,vac:false,shade:false,
+ init(){this.t=0;const n=16;this.rods={metal:Array(n).fill(25),wood:Array(n).fill(25)};this.cup=[90,25,25,25,25,25];
+  this.par=[];for(let i=0;i<150;i++)this.par.push({ph:rnd(0,6.28),th:rnd(0,6.28),rr:rnd(.35,1)});
+  this.block=22;this.ph=[];this.air=[];for(let i=0;i<70;i++)this.air.push([rnd(-4,4),rnd(-.5,3.5),rnd(-2,2)])},
+ step(dt){if(!this.running){this.idle=(this.idle||0)+dt;return}this.t+=dt*this.speed;
+  if(this.mode==='cond'){const sub=Math.ceil(dt*this.speed/0.01),h=dt*this.speed/sub;
+   for(let s=0;s<sub;s++){for(const [m,k] of[['metal',14],['wood',0.12]]){const r=this.rods[m],n=r.length,nr=r.slice();
+     for(let i=0;i<n;i++){if(i<4){nr[i]=90;continue}const up=i<n-1?r[i+1]:r[i];nr[i]=r[i]+h*(k*(r[i-1]+up-2*r[i])-0.025*(r[i]-25))}this.rods[m]=nr}
+    const c=this.cup,nc=c.slice();for(let i=1;i<c.length;i++){const up=i<c.length-1?c[i+1]:c[i];nc[i]=c[i]+h*(0.06*(c[i-1]+up-2*c[i])-(i===c.length-1?0.05:0)*(c[i]-25))}this.cup=nc}}
+  if(this.mode==='conv')for(const p of this.par)p.ph-=dt*this.burner*1.4/(0.6+p.rr);
+  if(this.mode==='rad'){const lit=!this.shade,ab=lit?30/(this.dist*this.dist):0;this.block+=dt*this.speed*(ab-0.08*(this.block-22));
+   if(lit&&Math.random()<dt*30)this.ph.push({p:[-3+0.5,1.5+rnd(-.4,.4),rnd(-.4,.4)],d:V3.norm([1,rnd(-.25,.25),rnd(-.25,.25)])});
+   for(const q of this.ph)q.p=V3.add(q.p,V3.mul(q.d,dt*4));const bx=-3+this.dist;this.ph=this.ph.filter(q=>q.p[0]<bx-0.6&&!(this.shade&&q.p[0]>bx-1.6))}},
+ render(v){
+  if(this.mode==='cond'){
+   v.face([[-5,0,-2.5],[5,0,-2.5],[5,0,2.5],[-5,0,2.5]].reverse(),[226,214,196],{flat:1,bias:8});
+   const wc=heatColor((90-20)/80);boxFaces(v,[-1,0.6,0],[3.6,1.2,1.6],wc,{alpha:0.55,id:'water'});boxEdges(v,[-1,0.6,0],[3.6,1.2,1.6],[120,140,150],1.4);
+   const rod=(x,arr,base,id)=>{const n=arr.length,hseg=0.19;for(let i=0;i<n;i++){const t=(arr[i]-20)/75;v.face([[x-.08,.25+i*hseg,.08],[x+.08,.25+i*hseg,.08],[x+.08,.25+(i+1)*hseg,.08],[x-.08,.25+(i+1)*hseg,.08]],mixRgb(base,heatColor(t),clamp(t*1.3,0,0.85)),{id});
+     boxFaces(v,[x,.25+(i+.5)*hseg,0],[.16,hseg,.16],mixRgb(base,heatColor(t),clamp(t*1.3,0,0.85)),{id})}};
+   rod(-2.2,this.rods.metal,[170,175,185],'metal');rod(0.3,this.rods.wood,[160,110,60],'wood');
+   const ot=(this.cup[this.cup.length-1]-20)/75;cylFaces(v,[2.6,0,0],0.55,1.3,18,mixRgb([245,245,240],heatColor(ot),clamp(ot*1.3,0,.8)),{id:'foam',topCol:heatColor(0.85)});
+   v.label([-2.2,3.3,0],'Metal spoon',{dy:-18,dx:-30});v.label([0.3,3.3,0],'Wooden spoon',{dy:-18,dx:30});v.label([2.6,1.3,0],'Foam cup of hot tea',{dy:-30});v.label([-1,1.2,0.8],'Hot water 90 °C',{dy:30,dx:-40});
+  } else if(this.mode==='conv'){
+   const R=1.7,H=2.6;cylFaces(v,[0,0,0],R,H,24,[150,170,185],{ds:true,alpha:0.28,id:'pot'},true);
+   const bot=[];for(let i=0;i<24;i++){const a=i/24*6.28;bot.push([R*Math.cos(a),0,R*Math.sin(a)])}v.face(bot,[120,130,140],{ds:true,bias:2});
+   v.sphere([0,-0.45,0],0.35+0.25*this.burner,[255,120,30],{glow:1,id:'burner',alpha:this.burner>0?1:0.3});
+   for(const p of this.par){const rc=R*0.5,a=R*0.42*p.rr,b=H*0.4*p.rr,r=rc+a*Math.cos(p.ph),y=H*0.5+b*Math.sin(p.ph),w=0.5+0.5*Math.cos(p.ph-Math.PI*0.85);
+    v.sphere([r*Math.cos(p.th),y,r*Math.sin(p.th)],0.07,heatColor(this.burner>0?w*0.9+0.05:0.15),{id:'wp'})}
+   v.label([0,H*0.72,0],'Warm water rises (less dense)',{dy:-40,col:'#a02020'});v.label([R,H*0.5,0],'Cool water sinks (denser)',{dx:70,dy:0,col:'#1f4fa0'});v.label([0,-0.4,0],'Heat from the burner',{dy:30});
+  } else {
+   v.face([[-6,-0.6,-3],[6,-0.6,-3],[6,-0.6,3],[-6,-0.6,3]].reverse(),[226,214,196],{flat:1,bias:8});
+   v.sphere([-3,1.5,0],0.55,[255,200,60],{glow:1,id:'lamp'});const bx=-3+this.dist;
+   boxFaces(v,[bx,0.4,0],[1.2,2,1.4],heatColor((this.block-20)/60),{id:'block'});
+   if(this.shade)boxFaces(v,[bx-1.2,1,0],[0.1,2.6,2],[90,90,100],{id:'shade'});
+   for(const q of this.ph)v.sphere(q.p,0.07,[255,190,40],{glow:1});
+   if(!this.vac)for(const a of this.air)v.sphere(a,0.04,[160,170,180],{alpha:0.6});
+   v.label([-3,2.1,0],'Heat lamp',{dy:-20});v.label([bx,1.4,0],`Block ${this.block.toFixed(1)} °C`,{dy:-26});
+  }},
+ ui(){return `<div class="seg"><button class="chip ${this.mode==='cond'?'on':''}" data-m="cond">Conduction</button><button class="chip ${this.mode==='conv'?'on':''}" data-m="conv">Convection</button><button class="chip ${this.mode==='rad'?'on':''}" data-m="rad">Radiation</button></div><div id="h-ctl"></div><div id="h-read"></div>`},
+ bind(r){r.querySelectorAll('[data-m]').forEach(b=>b.onclick=()=>{this.mode=b.dataset.m;this.init();this.running=false;r.querySelectorAll('[data-m]').forEach(x=>x.classList.toggle('on',x===b));this.ctl(r);
+   const cams={cond:[0.45,0.3,11,[0,1.2,0]],conv:[0.3,0.35,9,[0,1.2,0]],rad:[0.15,0.35,11,[0,0.8,0]]}[this.mode];app.lab.v.home={yaw:cams[0],pitch:cams[1],dist:cams[2],target:cams[3]};app.lab.v.reset()});this.ctl(r)},
+ ctl(r){const c=r.querySelector('#h-ctl');
+  if(this.mode==='cond'){c.innerHTML=sliderHTML('h-s','Simulation speed',1,10,1,this.speed,'×')+runBtns();bindSlider(c,'h-s','×',v=>this.speed=v)}
+  else if(this.mode==='conv'){c.innerHTML=sliderHTML('h-b','Burner power',0,100,5,Math.round(this.burner*100),'%')+runBtns();bindSlider(c,'h-b','%',v=>this.burner=v/100)}
+  else{c.innerHTML=sliderHTML('h-d','Distance from lamp',2,7,0.5,this.dist,' m')+`<div class="row"><label class="tg"><input type="checkbox" id="h-vac" ${this.vac?'checked':''}> Remove the air (vacuum)</label><label class="tg"><input type="checkbox" id="h-sh" ${this.shade?'checked':''}> Put a shade in front</label></div>`+runBtns();
+   bindSlider(c,'h-d',' m',v=>this.dist=v);c.querySelector('#h-vac').onchange=e=>this.vac=e.target.checked;c.querySelector('#h-sh').onchange=e=>this.shade=e.target.checked}
+  bindRun(c,this)},
+ readout(){if(this.mode==='cond'){const m=this.rods.metal.at(-1),w=this.rods.wood.at(-1),f=this.cup.at(-1),vd=T=>T>45?'<b class="bad">Ouch – too hot to hold!</b>':T>32?'Warm':'<b class="good">Safe to hold</b>';
+   return bar('Metal spoon handle',m,95,'#8a96a6','°C')+bar('Wooden spoon handle',w,95,'#a0703c','°C')+bar('Outside of foam cup',f,95,'#e0c070','°C')+
+   `<table class="mini"><tr><td>Metal spoon</td><td>${vd(m)}</td></tr><tr><td>Wooden spoon</td><td>${vd(w)}</td></tr><tr><td>Foam cup</td><td>${vd(f)}</td></tr></table><p class="note">Metal is a <b>thermal conductor</b>: heat travels up it quickly. Wood and foam are <b>thermal insulators</b>: heat travels through them slowly.</p>`}
+  if(this.mode==='conv')return `<p class="note">${this.burner>0?'The burner heats the water at the bottom. Warm water is less dense, so it <b>rises</b>; cooler water at the top is denser, so it <b>sinks</b>. This loop is a <b>convection current</b>.':'Burner off: no heating, so the convection current stops.'}</p>`;
+  return bar('Block temperature',this.block,120,'#d93a3a','°C')+`<p class="note">${this.shade?'The shade blocks the rays, so the block cools down.':this.vac?'<b>No air at all – and the block still warms!</b> Radiation needs no particles, which is how the Sun’s heat crosses empty space.':'Radiation travels as electromagnetic waves. Move the block closer and it warms faster.'}</p>`},
+ pick(id){return {metal:'<b>Metal spoon</b> – a thermal conductor. Particles pass energy along quickly, so the handle gets hot.',wood:'<b>Wooden spoon</b> – a thermal insulator. Heat moves through wood slowly, so the handle stays cool.',
+  foam:'<b>Foam cup</b> – a thermal insulator. The tea stays hot inside, but the outside stays cool enough to hold.',water:'<b>Hot water</b> passes heat to the spoons by conduction (direct contact).',
+  pot:'<b>The pot</b> holds the water (a fluid). Heat is carried around by the moving water: convection.',wp:'<b>Water particle.</b> Red = warm and rising; blue = cool and sinking.',burner:'<b>The burner</b> heats the bottom of the pot.',
+  lamp:'<b>Heat lamp</b> – gives off electromagnetic waves (radiation).',block:'<b>The block</b> absorbs the radiation and warms up.',shade:'<b>The shade</b> blocks the radiation.'}[id]||''}
+};
+
+/* ---------- D. EARTH SYSTEM: four spheres ---------- */
+const BLOBS=[[5,20,34],[-12,25,22],[50,15,14],[60,40,16],[45,90,38],[62,100,22],[24,45,12],[20,78,12],[12,104,10],[-2,115,8],[45,-100,30],[62,-110,18],[20,-100,10],[-12,-58,22],[-35,-65,10],[-25,134,16],[72,-40,10],[36,138,5],[-5,140,5]];
+function landAt(lat,lon){if(lat<-68)return 'ice';if(lat>78)return 'ice';const r=Math.PI/180;
+ for(const [a,b,R] of BLOBS){const d=Math.acos(clamp(Math.sin(lat*r)*Math.sin(a*r)+Math.cos(lat*r)*Math.cos(a*r)*Math.cos((lon-b)*r),-1,1))/r;
+  if(d<R*(0.85+0.15*Math.sin(lon*0.21+lat*0.17)))return (Math.abs(lat)>14&&Math.abs(lat)<32&&lon>-20&&lon<70)?'desert':'land'}return 'sea'}
+function makeEarth(){const NL=34,NM=68,R=2,cells=[],trees=[],clouds=[];
+ for(let i=0;i<NL;i++)for(let j=0;j<NM;j++){const la=90-(i+0.5)*180/NL,lo=-180+(j+0.5)*360/NM,t=landAt(la,lo);cells.push({i,j,t,la})}
+ const P=(la,lo,rr=R)=>{const r=Math.PI/180;return [rr*Math.cos(la*r)*Math.cos(lo*r),rr*Math.sin(la*r),rr*Math.cos(la*r)*Math.sin(lo*r)]};
+ cells.filter(c=>c.t==='land').forEach((c,k)=>{if(k%6===0)trees.push([90-(c.i+0.5)*180/NL+rnd(-2,2),-180+(c.j+0.5)*360/NM+rnd(-2,2)])});
+ for(let k=0;k<14;k++)clouds.push([rnd(-55,60),rnd(-180,180),rnd(.07,.12)]);
+ return {spin:0,hi:null,
+  render(v){const sp=this.spin,dim=(k,c)=>this.hi&&this.hi!==k?mixRgb(c,[150,155,160],0.72):c;
+   for(const c of cells){const la1=90-c.i*180/NL,la2=90-(c.i+1)*180/NL,lo1=-180+c.j*360/NM+sp,lo2=-180+(c.j+1)*360/NM+sp;
+    const col=c.t==='sea'?mixRgb([22,92,170],[40,130,200],Math.cos(c.la*Math.PI/180)):c.t==='ice'?[238,244,250]:c.t==='desert'?[214,184,128]:mixRgb([70,140,70],[120,160,90],Math.abs(c.la)/60);
+    const k=c.t==='sea'||c.t==='ice'?'hydro':'geo';
+    v.face([P(la1,lo1),P(la2,lo1),P(la2,lo2),P(la1,lo2)],dim(k,col),{id:c.t==='ice'?'ice':k})}
+   for(const [la,lo] of trees){const p=P(la,lo+sp,R*1.03);if(V3.dot(p,V3.sub(v.eye,p))<0)continue;v.sphere(p,0.055,dim('bio',[30,110,40]),{id:'bio'})}
+   for(const [la,lo,r] of clouds){const p=P(la,lo+sp*1.15,R*1.1);if(V3.dot(p,V3.sub(v.eye,p))<0)continue;v.sphere(p,r,[250,252,255],{id:'cloud',alpha:this.hi&&this.hi!=='atmo'&&this.hi!=='hydro'?0.35:0.92})}
+   const fl=(p,t,o)=>{if(V3.dot(p,V3.sub(v.eye,p))>0)v.label(p,t,o)};
+   fl(P(10,25+sp,R),'Geosphere',{dy:-30,col:'#6b4a10'});fl(P(-20,-150+sp,R),'Hydrosphere',{dy:-28,col:'#0b4f8a'});fl(P(-20,30+sp,R),'Hydrosphere',{dy:-28,col:'#0b4f8a'});
+   fl(P(45,90+sp,R),'Biosphere',{dy:-34,col:'#1d6b3a'});fl(P(40,-100+sp,R),'Biosphere',{dy:-34,col:'#1d6b3a'});fl(P(-15,-60+sp,R),'Geosphere',{dy:-30,col:'#6b4a10'});v.label([0,R*1.12,0],'Atmosphere',{dy:-30,col:'#3a5f8f'});
+  },
+  after(v,g){const c=v.proj([0,0,0]);if(!c)return;const r=R*c.s,a=this.hi==='atmo'?0.75:(this.hi?0.18:0.5);
+   const gr=g.createRadialGradient(c.x,c.y,r*0.96,c.x,c.y,r*1.16);gr.addColorStop(0,`rgba(140,200,255,${a})`);gr.addColorStop(1,'rgba(140,200,255,0)');g.fillStyle=gr;g.beginPath();g.arc(c.x,c.y,r*1.16,0,7);g.arc(c.x,c.y,r*0.96,0,7,true);g.fill();
+   this._c=c;this._r=r},
+  fall(x,y){if(!this._c)return null;const d=Math.hypot(x-this._c.x,y-this._c.y);return d>this._r&&d<this._r*1.18?'atmo':null}}}
+const SPHERE_INFO={geo:['Geosphere','#8a5a12','Rocks, soil, sand, mountains and Earth’s hot interior.','Rocks break down into soil that plants (biosphere) grow in.'],
+ hydro:['Hydrosphere','#0b5fa8','All of Earth’s water: oceans, rivers, lakes, ice and water vapor. Most of it is salt water in the ocean.','Water evaporates into the atmosphere and falls back as rain.'],
+ ice:['Hydrosphere (ice)','#0b5fa8','Ice caps and glaciers are frozen water, so they belong to the hydrosphere.','Melting ice flows into the ocean.'],
+ atmo:['Atmosphere','#3a5f8f','The layer of air (gases such as oxygen and carbon dioxide) that surrounds Earth.','Wind moves water vapor and clouds around the planet.'],
+ bio:['Biosphere','#1d6b3a','All living things: plants, animals and people.','Living things breathe gases from the atmosphere and drink water from the hydrosphere.'],
+ cloud:['Clouds – two spheres together','#3a5f8f','Clouds are tiny drops of water (hydrosphere) floating in the air (atmosphere).','Like fog, clouds show that the spheres are connected.']};
+const LabEarth={id:'earth',title:'Earth’s four spheres',L:'L4',cam:{yaw:-0.6,pitch:0.25,dist:7.5,target:[0,0,0],min:4,max:16},
+ intro:'Earth is a system of four connected spheres. Rotate the planet and click land, ocean, ice, trees, clouds or the glowing air to explore each sphere.',
+ init(){if(!this.E)this.E=makeEarth();this.running=true},
+ step(dt){if(this.running)this.E.spin+=dt*6},
+ render(v){this.E.render(v)},
+ after(v,g){this.E.after(v,g)}, fall(x,y){return this.E.fall(x,y)},
+ ui(){return `<div class="chips">${['geo','hydro','atmo','bio'].map(k=>`<button class="chip" data-s="${k}" style="--c:${SPHERE_INFO[k][1]}">${SPHERE_INFO[k][0]}</button>`).join('')}<button class="chip" data-s="">Show all</button></div>
+  <div class="row"><button class="btn" id="ea-rot">Pause spin</button></div>`},
+ bind(r){r.querySelectorAll('[data-s]').forEach(b=>b.onclick=()=>{this.E.hi=b.dataset.s||null;r.querySelectorAll('[data-s]').forEach(x=>x.classList.toggle('on',x===b&&!!b.dataset.s));
+   const info=document.getElementById('labinfo');if(info)info.innerHTML=b.dataset.s?sphereHTML(b.dataset.s):'Click any part of the planet.'});
+  const rb=r.querySelector('#ea-rot');rb.onclick=()=>{this.running=!this.running;rb.textContent=this.running?'Pause spin':'Spin the planet'}},
+ readout(){return `<p class="note">The spheres share matter and energy: water moves from the ocean (hydrosphere) into the air (atmosphere), falls on rocks (geosphere) and is drunk by animals (biosphere).</p>`},
+ pick(id){return SPHERE_INFO[id]?sphereHTML(id):''}};
+function sphereHTML(k){const s=SPHERE_INFO[k];return `<b style="color:${s[1]}">${s[0]}</b><br>${s[2]}<br><span class="muted">Connection: ${s[3]}</span>`}
+
+/* ---------- E. WATER CYCLE ---------- */
+const RIVER=[[2.5,1.0,0.6],[1.8,0.45,1.1],[1.0,0.12,1.3],[0.3,0.02,1.4],[-0.6,0,1.5]];
+const LabWater={id:'water',title:'The water cycle',L:'L5',cam:{yaw:0.35,pitch:0.32,dist:14,target:[0,1.6,0]},
+ intro:'The Sun’s energy drives the water cycle. Turn up the sunlight and follow the water: it evaporates, condenses into a cloud, falls as rain and runs back to the ocean.',
+ sun:0.7,
+ hM(x,z){const d=Math.hypot(x-3.2,z+0.4);return Math.max(0,2.9*(1-d/2.4))},
+ init(){this.vap=[];this.rain=[];this.run=[];this.cw=0;this.raining=false;this.c={ev:0,co:0,pr:0,ru:0};this.t=0},
+ step(dt){if(!this.running)return;this.t+=dt;
+  if(Math.random()<dt*this.sun*16)this.vap.push({p:[rnd(-5.5,-0.6),0.05,rnd(-2.6,2.6)]}),this.c.ev++;
+  const cc=[1.6,4.3,0];for(const q of this.vap){const d=V3.sub(cc,q.p);q.p=V3.add(q.p,[d[0]*0.18*dt+rnd(-.2,.2)*dt,1.1*dt,d[2]*0.18*dt])}
+  const before=this.vap.length;this.vap=this.vap.filter(q=>q.p[1]<4.0);const k=before-this.vap.length;this.cw+=k;this.c.co+=k;
+  if(this.cw>24)this.raining=true;if(this.cw<6)this.raining=false;
+  if(this.raining&&Math.random()<dt*22&&this.cw>0){this.cw--;this.rain.push({p:[cc[0]+rnd(-1.3,1.6),3.7,rnd(-1,1)]})}
+  for(const q of this.rain)q.p[1]-=6*dt;
+  this.rain=this.rain.filter(q=>{const g=q.p[0]<0?0:this.hM(q.p[0],q.p[2]);if(q.p[1]>g)return true;this.c.pr++;if(q.p[0]>=0)this.run.push({p:[q.p[0],g,q.p[2]],seg:-1});return false});
+  for(const q of this.run){const tgt=q.seg<0?RIVER[0]:RIVER[Math.min(q.seg+1,RIVER.length-1)],d=V3.sub(tgt,q.p),l=V3.len(d);
+   if(l<0.15){q.seg++;if(q.seg>=RIVER.length-1){q.done=1}}else q.p=V3.add(q.p,V3.mul(d,Math.min(1,1.8*dt/l)))}
+  const b=this.run.length;this.run=this.run.filter(q=>!q.done);this.c.ru+=b-this.run.length},
+ render(v){
+  for(let i=0;i<6;i++)for(let j=0;j<6;j++){const x=-6+i,z=-3+j,w=0.5+0.5*Math.sin(this.t*1.5+i+j);
+   v.face([[x,0,z+1],[x+1,0,z+1],[x+1,0,z],[x,0,z]],mixRgb([25,105,185],[50,140,215],w*0.4),{id:'ocean',bias:6})}
+  for(let i=0;i<6;i++)for(let j=0;j<6;j++){const x=i,z=-3+j;v.face([[x,0,z+1],[x+1,0,z+1],[x+1,0,z],[x,0,z]],[120,170,90],{id:'land',bias:6})}
+  const ap=[3.2,2.9,-0.4],n=16;for(let i=0;i<n;i++){const a1=i/n*6.283,a2=(i+1)/n*6.283,b1=[3.2+2.4*Math.cos(a1),0,-0.4+2.4*Math.sin(a1)],b2=[3.2+2.4*Math.cos(a2),0,-0.4+2.4*Math.sin(a2)];
+   const m1=V3.lerp(b1,ap,0.72),m2=V3.lerp(b2,ap,0.72);v.face([b2,b1,m1,m2],[150,130,110],{id:'mountain'});v.face([m2,m1,ap],[240,244,248],{id:'mountain'})}
+  for(let i=0;i<RIVER.length-1;i++)v.line(V3.add(RIVER[i],[0,.03,0]),V3.add(RIVER[i+1],[0,.03,0]),[40,120,210],7,{bias:-0.3});
+  v.sphere([-4.6,5.4,-3],0.75,[255,200,50],{glow:1,id:'sun',alpha:0.4+0.6*this.sun});
+  const s=0.55+Math.min(0.6,Math.sqrt(this.cw)*0.09),cg=mixRgb([250,251,253],[150,160,175],clamp(this.cw/30,0,1));
+  for(const [dx,dy,dz,k] of[[0,0,0,1],[0.8,-0.1,0.2,0.8],[-0.8,-0.1,-0.1,0.8],[0.3,0.35,-0.2,0.75],[-0.3,0.3,0.3,0.7]])v.sphere([1.6+dx*s*1.3,4.3+dy,dz],0.55*s*k*1.4,cg,{id:'cloud',alpha:0.95});
+  for(const q of this.vap)v.sphere(q.p,0.06,[170,215,255],{id:'vapor',alpha:0.75});
+  for(const q of this.rain)v.line(q.p,V3.add(q.p,[0,0.25,0]),[60,130,230],2,{});
+  for(const q of this.run)v.sphere(q.p,0.07,[40,120,220],{id:'river'});
+  v.label([-3,1.2,0],'1 Evaporation',{dy:-20,col:'#a24d00'});v.label([1.6,4.3,0],'2 Condensation',{dy:-50,col:'#3a4a5c'});
+  v.label([2.2,2.4,0],'3 Precipitation',{dx:70,dy:-10,col:'#0b4f8a'});v.label(RIVER[2],'4 Runoff',{dy:30,col:'#0b4f8a'});
+ },
+ ui(){return sliderHTML('w-s','Sunlight',0,100,5,Math.round(this.sun*100),'%')+runBtns()+
+  `<div class="chips">${G_WATER.order.map(s=>`<button class="chip" data-st="${s}">${s}</button>`).join('')}</div>`},
+ bind(r){bindSlider(r,'w-s','%',v=>this.sun=v/100);bindRun(r,this);r.querySelectorAll('[data-st]').forEach(b=>b.onclick=()=>{r.querySelectorAll('[data-st]').forEach(x=>x.classList.toggle('on',x===b));document.getElementById('labinfo').innerHTML=`<b>${b.dataset.st}</b><br>${G_WATER.desc[b.dataset.st]}`})},
+ readout(){const c=this.c;return `<div class="counts"><div><b>${c.ev}</b><span>evaporated</span></div><div><b>${c.co}</b><span>condensed</span></div><div><b>${c.pr}</b><span>fell as rain</span></div><div><b>${c.ru}</b><span>ran off to sea</span></div></div>`+
+  bar('Water stored in the cloud',this.cw,30,'#7d8fa6','drops')+`<p class="note">${this.sun===0?'No sunlight, no energy: evaporation stops.':this.raining?'The cloud droplets are too heavy – gravity pulls them down as <b>precipitation</b>.':'The Sun’s energy makes water <b>evaporate</b>; the vapor cools high up and <b>condenses</b> into the cloud.'}</p>`},
+ pick(id){return {ocean:'<b>Ocean</b> – the Sun heats the water and it <b>evaporates</b> into water vapor.',vapor:'<b>Water vapor</b> – water as an invisible gas, rising and cooling.',
+  cloud:'<b>Cloud</b> – vapor cooled and <b>condensed</b> into tiny droplets.',sun:'<b>The Sun</b> – its energy drives the whole water cycle.',
+  mountain:'<b>Mountain</b> (geosphere) – rain falls on it and runs downhill.',river:'<b>Runoff</b> – water flowing downhill over land into the river and back to the ocean.',land:'<b>Land</b> – some water soaks in (infiltration); the rest runs off.'}[id]||''}
+};
+const LABS=[LabEnergy,LabParticles,LabHeat,LabEarth,LabWater];
+
+/* ================= APP ================= */
+const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>[...r.querySelectorAll(s)];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+const LBY=Object.fromEntries(LESSONS.map(l=>[l.id,l]));
+const fmtM=m=>(Math.round(m*2)/2).toString();
+
+/* ---------- saved progress (this browser only) ---------- */
+const KEY='g6SciRevision.v1';
+const store={d:{items:{},games:{},labs:{},lessons:{},exams:[],draft:null},
+ load(){try{const s=JSON.parse(localStorage.getItem(KEY)||'null');if(s)this.d=Object.assign(this.d,s)}catch(e){}},
+ save(){try{localStorage.setItem(KEY,JSON.stringify(this.d))}catch(e){}},
+ rec(id,ok,ans){const r=this.d.items[id]||(this.d.items[id]={n:0,ok:false,c:0});r.n++;r.ok=ok;if(ok)r.c++;r.ans=ans;this.save()}};
+store.load();
+
+/* ---------- the 43 question screens (52 marks) ---------- */
+const ITEMS=[];
+Q1.forEach((x,i)=>ITEMS.push({id:'q1-'+(i+1),sec:1,n:'1.'+(i+1),type:'mcq',marks:1,...x}));
+Q2.forEach((x,i)=>ITEMS.push({id:'q2-'+(i+1),sec:2,n:'2.'+(i+1),type:'tf',marks:1,...x}));
+Q3.forEach((x,i)=>ITEMS.push({id:'q3-'+(i+1),sec:3,n:'3.'+(i+1),type:'fib',marks:1,...x}));
+Q4_TERMS.forEach((x,i)=>ITEMS.push({id:'q4-'+(i+1),sec:4,n:'4.'+(i+1),type:'match',marks:1,term:x[0],a:x[1],L:x[2]}));
+Q5.forEach((x,i)=>ITEMS.push({id:'q5-'+(i+1),sec:5,n:x.id,type:'label',marks:2,...x}));
+ITEMS.push({id:'q5-3',sec:5,n:'5.3',type:'classify',marks:2,...Q5_3});
+Q6.forEach((x,i)=>ITEMS.push({id:'q6-'+(i+1),sec:6,n:'6.'+(i+1),type:'sa',marks:2,...x}));
+ITEMS.push({id:'q7-1',sec:7,n:'7.1',type:'reason',marks:3,...Q7});
+const TOTAL=ITEMS.reduce((s,i)=>s+i.marks,0); // 52
+const INS={1:'Choose the correct answer.',2:'Is the statement true or false?',3:'Drag the correct word from the word bank into the blank, or tap a word. Each word is used once.',
+ 4:'Match the term with its meaning: drag or tap the correct meaning. One meaning is extra and will not be used.',5:'Drag or tap the words onto the numbered places.',
+ 6:'Answer in one or two sentences.',7:'Make your prediction, then explain your reasoning in one or two sentences.'};
+
+function autoTicks(it,text){const s=(text||'').toLowerCase();return it.crit.map(c=>c[1]?!!c[1](s):false)}
+function score(it,r){if(r==null)return 0;
+ switch(it.type){case 'mcq':case 'tf':return r===it.a?1:0;case 'fib':return r===it.w?1:0;case 'match':return r===it.a?1:0;
+  case 'label':return it.key.reduce((s,k,i)=>s+(r[i]===k?0.5:0),0);
+  case 'classify':return it.items.reduce((s,o,i)=>s+(r[i]===o[1]?0.5:0),0);
+  case 'sa':return (r.ticks||[]).filter(Boolean).length;
+  case 'reason':return (r.pred===it.a?1:0)+(r.ticks||[]).slice(1).filter(Boolean).length}}
+function answered(it,r){if(r==null)return false;if(it.type==='label')return r.some(Boolean);if(it.type==='classify')return Object.keys(r).length>0;
+ if(it.type==='sa')return (r.text||'').trim().length>0;if(it.type==='reason')return r.pred!=null||(r.text||'').trim().length>0;return true}
+const words=s=>(s||'').trim().split(/\s+/).filter(Boolean).length;
+
+/* ---------- drag & drop / tap-to-place (mouse, pen, touch) ---------- */
+function dnd(root,{onDrop,onTap}){
+ root.addEventListener('pointerdown',e=>{const el=e.target.closest('[data-drag]');if(!el||!root.contains(el)||el.classList.contains('used'))return;
+  const sx=e.clientX,sy=e.clientY;let ghost=null,hot=null;
+  const mv=ev=>{if(!ghost&&Math.hypot(ev.clientX-sx,ev.clientY-sy)>8){ghost=el.cloneNode(true);ghost.classList.add('ghost');ghost.style.width=el.offsetWidth+'px';document.body.appendChild(ghost)}
+   if(ghost){ghost.style.left=ev.clientX+'px';ghost.style.top=ev.clientY+'px';const t=document.elementFromPoint(ev.clientX,ev.clientY);const d=t&&t.closest('[data-drop]');
+    if(d!==hot){hot&&hot.classList.remove('hot');hot=d&&root.contains(d)?d:null;hot&&hot.classList.add('hot')}}};
+  const up=ev=>{removeEventListener('pointermove',mv);removeEventListener('pointerup',up);removeEventListener('pointercancel',up);
+   if(ghost){ghost.remove();hot&&hot.classList.remove('hot');if(hot&&ev.type==='pointerup')onDrop(el.dataset.drag,hot)}else if(ev.type==='pointerup')onTap(el)};
+  addEventListener('pointermove',mv);addEventListener('pointerup',up);addEventListener('pointercancel',up)});
+ root.addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.target.closest('[data-drag]')){e.preventDefault();onTap(e.target.closest('[data-drag]'))}});
+}
+
+/* ---------- the question-by-question player ---------- */
+/* mode: practice (instant feedback) | exam (no feedback) | review (answers shown) */
+function Player(host,items,mode,o={}){
+ const P={items,mode,i:o.start||0,resp:o.resp||{},checked:new Set(o.checked||[]),sel:null};
+ const it=()=>P.items[P.i];
+ const shown=x=>mode==='review'||P.checked.has(x.id);
+ P.render=()=>{const x=it(),r=P.resp[x.id],S=SECTIONS[x.sec-1],done=P.items.filter(y=>answered(y,P.resp[y.id])).length;
+  host.innerHTML=`<div class="player">
+   <div class="pl-top"><div class="pl-sec">Question ${S.n}: ${S.title}<small>${S.skill} · screen ${P.i+1} of ${P.items.length} · ${done} answered</small></div>${o.topRight?o.topRight(P):''}</div>
+   <div class="pbar"><i style="width:${(P.i+1)/P.items.length*100}%"></i></div>
+   <div class="dots">${P.items.map((y,k)=>{const prev=P.items[k-1];let c='';if(shown(y)&&answered(y,P.resp[y.id]))c=score(y,P.resp[y.id])>=y.marks?'ok':'no';else if(answered(y,P.resp[y.id]))c='ans';
+     return (prev&&prev.sec!==y.sec?'<span class="gap"></span>':'')+`<button class="${c} ${k===P.i?'cur':''}" data-go="${k}" aria-label="Question ${y.n}">${y.n}</button>`}).join('')}</div>
+   <article class="qcard" id="qc"></article>
+   <div class="pl-foot"><button class="btn" data-nav="-1" ${P.i?'':'disabled'}>← Previous</button><span id="pl-mid" class="row"></span>
+    ${P.i<P.items.length-1?'<button class="btn pri" data-nav="1">Next →</button>':(o.lastBtn||'<span></span>')}</div></div>`;
+  card(x,r);
+  $$('[data-go]',host).forEach(b=>b.onclick=()=>{P.i=+b.dataset.go;P.sel=null;P.render()});
+  $$('[data-nav]',host).forEach(b=>b.onclick=()=>{P.i=clamp(P.i+ +b.dataset.nav,0,P.items.length-1);P.sel=null;P.render();host.scrollIntoView({block:'start',behavior:'smooth'})});
+  o.after&&o.after(P)};
+ P.set=(id,v)=>{P.resp[id]=v;o.onChange&&o.onChange(P)};
+ P.check=x=>{const r=P.resp[x.id];if(x.type==='sa'||x.type==='reason'){r.ticks=autoTicks(x,r.text)}
+  P.checked.add(x.id);if(mode==='practice')store.rec(x.id,score(x,r)>=x.marks,r);P.render()};
+ function mid(x,canCheck,label='Check answer'){const m=$('#pl-mid',host);if(mode!=='practice')return;
+  if(P.checked.has(x.id))m.innerHTML=`<b>${fmtM(score(x,P.resp[x.id]))} / ${x.marks} mark${x.marks>1?'s':''}</b><button class="btn" id="retry">Try again</button>`;
+  else m.innerHTML=canCheck===null?'':`<button class="btn pri" id="chk" ${canCheck?'':'disabled'}>${label}</button>`;
+  const c=$('#chk',host);if(c)c.onclick=()=>P.check(x);const t=$('#retry',host);if(t)t.onclick=()=>{P.checked.delete(x.id);delete P.resp[x.id];P.render()}}
+ function card(x,r){const qc=$('#qc',host),sh=shown(x),lock=sh||mode==='review';
+  const head=`<span class="mk">${x.marks} mark${x.marks>1?'s':''}</span><p class="ins">${INS[x.sec]}</p>`;
+  const exp=(ok,txt)=>sh?`<div class="ex ${ok?'ok':'no'}"><b>${ok?'Correct!':'Not quite.'}</b> ${txt}</div>`:'';
+  if(x.type==='mcq'||x.type==='tf'){const opts=x.type==='tf'?['True','False']:x.o,val=k=>x.type==='tf'?k===0:k;
+   qc.innerHTML=head+`<div class="qtext"><span class="qn">${x.n}</span>${esc(x.q)}</div><div class="ch ${x.type==='tf'?'tf':''}">${opts.map((t,k)=>{let c='';
+     if(sh){if(val(k)===x.a)c='ok';else if(r===val(k))c='no'}else if(r===val(k))c='pick';
+     return `<button class="${c}" data-k="${k}" ${lock?'disabled':''}>${x.type==='tf'?'':`<b>${'ABCD'[k]}</b>`}${esc(t)}</button>`}).join('')}</div>`+
+     (sh?exp(r===x.a,(x.type==='tf'?'':`The answer is <b>${'ABCD'[x.a]}: ${esc(x.o[x.a])}</b>. `)+x.why):'');
+   $$('.ch button',qc).forEach(b=>b.onclick=()=>{P.set(x.id,val(+b.dataset.k));if(mode==='practice')P.check(x);else P.render()});mid(x,null);return}
+  if(x.type==='fib'){const used=new Set(P.items.filter(y=>y.type==='fib'&&y.id!==x.id).map(y=>P.resp[y.id]).filter(Boolean));
+   const cls=r?(sh?(r===x.w?'ok':'no'):'filled'):'';
+   qc.innerHTML=head+`<div class="bank" aria-label="Word bank">${Q3_BANK.map(w=>`<button class="chip ${used.has(w)?'used':''} ${P.sel===w?'sel':''}" data-drag="${w}" ${lock?'disabled':''}>${w}</button>`).join('')}</div>
+    <div class="qtext"><span class="qn">${x.n}</span>${esc(x.b)}<span class="slot ${cls}" data-drop="s" tabindex="0" role="button" aria-label="blank">${r?esc(r):' '}</span>${esc(x.e)}</div>`+
+    (sh?exp(r===x.w,`The missing word is <b>${x.w}</b>. ${x.why}`):'');
+   if(!lock){dnd(qc,{onDrop:w=>{P.set(x.id,w);P.render()},onTap:el=>{P.set(x.id,el.dataset.drag);P.render()}});
+    $('.slot',qc).onclick=()=>{if(r){delete P.resp[x.id];o.onChange&&o.onChange(P);P.render()}}}
+   mid(x,!!r);return}
+  if(x.type==='match'){const used=new Set(P.items.filter(y=>y.type==='match'&&y.id!==x.id).map(y=>P.resp[y.id]).filter(Boolean)),mean=Object.fromEntries(Q4_MEAN);
+   qc.innerHTML=head+`<div class="qtext"><span class="qn">${x.n}</span>${esc(x.term)} = <span class="slot ${r?(sh?(r===x.a?'ok':'no'):'filled'):''}" data-drop="s" tabindex="0" role="button">${r?r+') '+esc(mean[r]):'drop the meaning here'}</span></div>
+    <div class="means">${Q4_MEAN.map(([l,t])=>`<div class="mean ${used.has(l)?'used':''} ${sh&&l===x.a?'ok':''} ${sh&&r===l&&l!==x.a?'no':''}" data-drag="${l}" tabindex="0" role="button"><b>${l}</b>${esc(t)}</div>`).join('')}</div>`+
+    (sh?exp(r===x.a,`<b>${esc(x.term)}</b> = ${x.a}) ${esc(mean[x.a])}.`):'');
+   if(!lock){dnd(qc,{onDrop:l=>{P.set(x.id,l);P.render()},onTap:el=>{P.set(x.id,el.dataset.drag);P.render()}});$('.slot',qc).onclick=()=>{if(r){delete P.resp[x.id];o.onChange&&o.onChange(P);P.render()}}}
+   mid(x,!!r);return}
+  if(x.type==='label'){const a=r||[null,null,null,null],used=new Set(a.filter(Boolean));
+   qc.innerHTML=head+`<div class="qtext"><span class="qn">${x.n}</span>${esc(x.title)}</div><div class="diag"><div>${SVG_DIAG[x.svg]}</div><div>
+    <div class="bank">${x.words.map(w=>`<button class="chip ${used.has(w)?'used':''} ${P.sel===w?'sel':''}" data-drag="${w}" ${lock?'disabled':''}>${w}</button>`).join('')}</div>
+    <div class="lab4">${a.map((w,k)=>`<div><span class="n">${k+1}</span><span class="slot ${w?(sh?(w===x.key[k]?'ok':'no'):'filled'):''}" data-drop="${k}" tabindex="0" role="button">${w||' '}</span></div>`).join('')}</div>
+    <p class="muted" style="font-size:14px">${lock?'':'Tip: tap a word, then tap a numbered place. Tap a filled place to clear it.'}</p></div></div>`+
+    (sh?`<div class="ex ${score(x,r)>=2?'ok':'no'}"><b>${fmtM(score(x,r))} / 2 marks.</b><br>${x.why.join('<br>')}</div>`:'');
+   if(!lock){const put=(w,k)=>{const b=a.slice();const j=b.indexOf(w);if(j>=0)b[j]=null;b[k]=w;P.sel=null;P.set(x.id,b);P.render()};
+    dnd(qc,{onDrop:(w,el)=>put(w,+el.dataset.drop),onTap:el=>{P.sel=P.sel===el.dataset.drag?null:el.dataset.drag;P.render()}});
+    $$('.slot',qc).forEach(s=>s.onclick=()=>{const k=+s.dataset.drop;if(P.sel)put(P.sel,k);else if(a[k]){const b=a.slice();b[k]=null;P.set(x.id,b);P.render()}})}
+   mid(x,a.every(Boolean));return}
+  if(x.type==='classify'){const a=r||{},left=x.items.map((o,k)=>k).filter(k=>!a[k]);
+   const chip=k=>`<button class="chip ${sh?(a[k]===x.items[k][1]?'ok':'no'):''} ${P.sel==k?'sel':''}" data-drag="${k}" ${lock?'disabled':''}>${x.items[k][0]}</button>`;
+   qc.innerHTML=head+`<div class="qtext"><span class="qn">${x.n}</span>${esc(x.title)}</div>
+    <div class="bank" style="min-height:60px">${left.length?left.map(chip).join(''):'<span class="muted">All objects sorted.</span>'}</div>
+    <div class="bins">${['Conductor','Insulator'].map(b=>`<div class="bin" data-drop="${b}">${b}s<br><small class="muted" style="font-weight:400">${b==='Conductor'?'transfer heat quickly':'transfer heat slowly'}</small><div>${x.items.map((o,k)=>a[k]===b?chip(k):'').join('')}</div></div>`).join('')}</div>`+
+    (sh?`<div class="ex ${score(x,r)>=2?'ok':'no'}"><b>${fmtM(score(x,r))} / 2 marks.</b> ${x.items.map(o=>`${o[0]}: <b>${o[1]}</b>`).join(' · ')}. ${x.why}</div>`:'');
+   if(!lock){const put=(k,b)=>{const n=Object.assign({},a);n[k]=b;P.sel=null;P.set(x.id,n);P.render()};
+    dnd(qc,{onDrop:(k,el)=>put(k,el.dataset.drop),onTap:el=>{const k=el.dataset.drag;if(a[k]){const n=Object.assign({},a);delete n[k];P.set(x.id,n);P.sel=null;P.render()}else{P.sel=P.sel==k?null:k;P.render()}}});
+    $$('.bin',qc).forEach(b=>b.addEventListener('click',e=>{if(P.sel!=null&&!e.target.closest('.chip'))put(P.sel,b.dataset.drop)}))}
+   mid(x,Object.keys(a).length===4);return}
+  if(x.type==='sa'||x.type==='reason'){const a=r||{text:''},isR=x.type==='reason';
+   const crit=sh?`<div class="ex info"><b>Model answer:</b> ${esc(x.model)}<p style="margin:.6em 0 .2em"><b>Marking criteria</b> ${mode==='practice'?'(ticks suggested from your words – check them honestly)':'(suggested from the answer – the teacher can adjust)'}:</p>
+     <ul class="crit">${x.crit.map((c,k)=>isR&&k===0?`<li><input type="checkbox" disabled ${a.pred===x.a?'checked':''}> ${c[0]} (1 mark)</li>`:
+      `<li><label style="display:flex;gap:10px"><input type="checkbox" data-t="${k}" ${(a.ticks||[])[k]?'checked':''}> ${c[0]} (1 mark)</label></li>`).join('')}</ul>
+     <b>Your mark: <span id="smk">${fmtM(score(x,a))}</span> / ${x.marks}</b></div>`:'';
+   qc.innerHTML=head+`<div class="qtext"><span class="qn">${x.n}</span>${x.tag?`<small style="display:block;font-size:15px;color:var(--acc)">${x.tag}</small>`:''}${esc(x.q)}</div>`+
+    (isR?`<div class="preds">${x.options.map((t,k)=>`<button data-p="${k}" class="${sh?(k===x.a?'ok':(a.pred===k?'no':'')):(a.pred===k?'pick':'')}" ${lock?'disabled':''}>${t}</button>`).join('')}</div>`:'')+
+    `<textarea id="ta" placeholder="${isR?'Explain why…':'Type your answer…'}" ${lock?'readonly':''}>${esc(a.text||'')}</textarea>`+crit;
+   const ta=$('#ta',qc);if(!lock)ta.oninput=()=>{const n=Object.assign({},P.resp[x.id]||{},{text:ta.value});P.resp[x.id]=n;o.onChange&&o.onChange(P);const c=$('#chk',host);if(c)c.disabled=!(words(ta.value)>=3&&(!isR||n.pred!=null))};
+   $$('[data-p]',qc).forEach(b=>b.onclick=()=>{P.set(x.id,Object.assign({},P.resp[x.id]||{text:ta.value},{pred:+b.dataset.p,text:ta.value}));P.render()});
+   $$('[data-t]',qc).forEach(c=>c.onchange=()=>{const t=(a.ticks||[]).slice();t[+c.dataset.t]=c.checked;a.ticks=t;P.resp[x.id]=a;$('#smk',qc).textContent=fmtM(score(x,a));
+    if(mode==='practice')store.rec(x.id,score(x,a)>=x.marks,a);o.onTicks&&o.onTicks(P)});
+   mid(x,words(a.text)>=3&&(!isR||a.pred!=null),'Show model answer');return}
+ }
+ P.render();return P;
+}
+
+/* ---------- PRACTICE ---------- */
+const practice={f:'all',P:null,
+ open(){const fs=[['all','All 43 questions'],...SECTIONS.map(s=>['s'+s.n,'Q'+s.n+' '+s.title]),...LESSONS.map(l=>[l.id,l.unit.replace(' · ',' ')])];
+  $('#ptabs').innerHTML=fs.map(([k,t])=>`<button class="${this.f===k?'on':''}" data-f="${k}">${t}</button>`).join('');
+  $$('#ptabs button').forEach(b=>b.onclick=()=>{this.f=b.dataset.f;this.open()});
+  const list=ITEMS.filter(x=>this.f==='all'||(this.f[0]==='s'?x.sec==this.f.slice(1):x.L===this.f));
+  $('#pfilter').innerHTML='';this.P=Player($('#ppaper'),list,'practice',{topRight:P=>{const ch=P.items.filter(y=>P.checked.has(y.id));return `<span class="badge on">Score: ${fmtM(ch.reduce((s,y)=>s+score(y,P.resp[y.id]),0))} / ${fmtM(ch.reduce((s,y)=>s+y.marks,0))}</span>`},
+   lastBtn:'<a class="btn pri" href="#exam">Try the full exam →</a>'})}};
+
+/* ---------- EXAM (52 marks) ---------- */
+const exam={P:null,timer:null,
+ open(){if(this.P&&this.live)return;const d=store.d.draft,last=store.d.exams.at(-1);
+  $('#exam').innerHTML=`<h2>Final exam simulation</h2><div class="pgrid"><div class="pbox"><h3>How it works</h3><ul>
+   <li><b>43 questions, 52 marks</b> – all seven sections of the revision worksheet, one question per screen.</li><li>No answers or feedback until you submit.</li>
+   <li>Use the numbered buttons to jump between questions. You can change answers before you submit.</li><li>Short answers are marked from the marking criteria; you can review the marks afterwards.</li></ul>
+   <label class="tg"><input type="checkbox" id="ex-t" checked> Use a 60-minute timer</label>
+   <div class="row"><button class="btn pri big" id="ex-go">Start the exam</button>${d?'<button class="btn big" id="ex-cont">Continue my unfinished exam</button>':''}</div></div>
+   <div class="pbox"><h3>Mark scheme</h3><div class="secbars">${SECTIONS.map(s=>`<div class="mbar"><span>Q${s.n} ${s.title}</span><i><b style="width:${s.marks/10*100}%;background:var(--teal2)"></b></i><em>${s.marks} marks</em></div>`).join('')}</div><p><b>Total: ${TOTAL} marks</b></p>
+   ${last?`<p class="muted">Last attempt: ${fmtM(last.s)} / ${TOTAL} (${last.p}%) on ${last.d}. <a href="#" id="ex-rev">Review that attempt</a></p>`:''}</div></div>`;
+  $('#ex-go').onclick=()=>this.start({resp:{},t0:Date.now(),timed:$('#ex-t').checked});
+  if(d)$('#ex-cont').onclick=()=>this.start(d);const rv=$('#ex-rev');if(rv)rv.onclick=e=>{e.preventDefault();this.review(last.resp||{})}},
+ start(d){this.d=d;this.live=true;store.d.draft=d;store.save();
+  $('#exam').innerHTML=`<div class="exbar"><span>Exam mode – answers stay hidden until you submit</span><span><b id="ex-clock"></b></span><span id="ex-cnt"></span><button class="btn pri" id="ex-sub">Submit exam</button></div><div id="ex-pl"></div>`;
+  const sync=P=>{d.resp=P.resp;store.d.draft=d;store.save();const n=ITEMS.filter(x=>answered(x,P.resp[x.id])).length;$('#ex-cnt').textContent=`${n} / ${ITEMS.length} answered`};
+  this.P=Player($('#ex-pl'),ITEMS,'exam',{resp:d.resp,onChange:sync,after:P=>{sync(P);const b=$('#ex-sub2');if(b)b.onclick=()=>this.ask()},lastBtn:'<button class="btn pri" id="ex-sub2">Finish and submit</button>'});
+  $('#ex-sub').onclick=()=>this.ask();
+  clearInterval(this.timer);const tick=()=>{const el=(Date.now()-d.t0)/1000,c=$('#ex-clock');if(!c){clearInterval(this.timer);return}
+   if(d.timed){const left=Math.max(0,3600-el);c.textContent=`${Math.floor(left/60)}:${String(Math.floor(left%60)).padStart(2,'0')} left`;if(left<=0){clearInterval(this.timer);this.submit()}}
+   else c.textContent=`${Math.floor(el/60)} min ${String(Math.floor(el%60)).padStart(2,'0')} s`};tick();this.timer=setInterval(tick,1000)},
+ ask(){const n=ITEMS.filter(x=>!answered(x,this.P.resp[x.id])).length;
+  dialog(`<h3>Submit your exam?</h3><p>${n?`You have <b>${n} unanswered question${n>1?'s':''}</b>. They will score 0.`:'All questions are answered.'}</p>`,[['Keep working',null],['Submit now',()=>this.submit()]])},
+ submit(){clearInterval(this.timer);const resp=this.P.resp;
+  for(const x of ITEMS){const r=resp[x.id];if((x.type==='sa'||x.type==='reason')&&r)r.ticks=autoTicks(x,r.text);store.rec(x.id,answered(x,r)&&score(x,r)>=x.marks,r)}
+  const res=this.result(resp);const now=new Date();res.d=now.toLocaleDateString();res.resp=resp;res.time=Math.round((Date.now()-this.d.t0)/60000);
+  store.d.exams.push({d:res.d,s:res.s,p:res.p,sec:res.sec,resp,time:res.time});store.d.draft=null;store.save();this.live=false;this.show(res)},
+ result(resp){const sec=SECTIONS.map(s=>ITEMS.filter(x=>x.sec===s.n).reduce((t,x)=>t+score(x,resp[x.id]),0));const s=sec.reduce((a,b)=>a+b,0);
+  const ok=ITEMS.filter(x=>score(x,resp[x.id])>=x.marks),un=ITEMS.filter(x=>!answered(x,resp[x.id])),bad=ITEMS.filter(x=>score(x,resp[x.id])<x.marks);
+  return {s,p:Math.round(s/TOTAL*100),sec,ok,un,bad}},
+ show(res){const pc=res.p,fb=pc>=90?['Outstanding!','You are ready for the final exam. Keep your knowledge fresh with a game or two.']:pc>=75?['Very good work!','A few gaps left – review your mistakes below and try again.']:pc>=60?['Good effort.','Revise the lessons listed below, then retake the exam.']:pc>=50?['You passed – but keep revising.','Focus on the lessons below, use the Lab, then try again.']:['More revision needed.','Start with the lessons listed below, practise question by question, then try again.'];
+  const byL={};res.bad.forEach(x=>{(byL[x.L]=byL[x.L]||[]).push(x)});const weak=Object.keys(byL).sort((a,b)=>byL[b].length-byL[a].length);
+  const C=2*Math.PI*54;
+  $('#exam').innerHTML=`<h2>Your exam results</h2><div class="res"><div class="ring"><svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="54" fill="none" stroke="var(--soft)" stroke-width="12"/><circle cx="60" cy="60" r="54" fill="none" stroke="${pc>=50?'var(--good)':'var(--bad)'}" stroke-width="12" stroke-linecap="round" stroke-dasharray="${C*pc/100} ${C}" transform="rotate(-90 60 60)"/></svg><div><span><b>${pc}%</b><br>${fmtM(res.s)} / ${TOTAL} marks</span></div></div>
+   <div><h3>${fb[0]}</h3><p>${fb[1]}${weak.length?' Your weakest lesson: <b>'+LBY[weak[0]].title+'</b>.':''}</p>
+   <div class="kpis"><div><b>${TOTAL}</b>total marks</div><div><b>${fmtM(res.s)}</b>marks obtained</div><div><b>${pc}%</b>percentage</div><div><b class="good">${res.ok.length}</b>questions fully correct</div><div><b class="bad">${res.bad.length}</b>questions not fully correct</div><div><b>${res.un.length}</b>unanswered</div></div>
+   <div class="row"><button class="btn pri big" id="r-again">Try again</button><button class="btn big" id="r-rev">Review my answers</button><a class="btn big" href="#mistakes">Practise my mistakes</a></div></div></div>
+   <div class="pgrid" style="margin-top:20px"><div class="pbox"><h3>Marks by section</h3><div class="secbars">${SECTIONS.map((s,k)=>`<div class="mbar"><span>Q${s.n} ${s.title}</span><i><b style="width:${res.sec[k]/s.marks*100}%;background:${res.sec[k]/s.marks>=0.7?'var(--good)':'var(--acc)'}"></b></i><em>${fmtM(res.sec[k])} / ${s.marks}</em></div>`).join('')}</div></div>
+   <div class="pbox"><h3>Questions requiring further revision</h3>${weak.length?weak.map(l=>`<p style="margin:.6em 0 .2em"><b style="color:${LBY[l].color}">${LBY[l].unit}: ${LBY[l].title}</b> – <a href="#learn" data-lesson="${l}">revise this lesson</a></p><ul class="rev">${byL[l].map(x=>`<li>${x.n} ${esc(qShort(x))}</li>`).join('')}</ul>`).join(''):'<p>None – full marks!</p>'}</div></div>`;
+  $('#r-again').onclick=()=>{this.P=null;this.open()};$('#r-rev').onclick=()=>this.review(res.resp);
+  $$('[data-lesson]').forEach(a=>a.onclick=()=>{learn.cur=a.dataset.lesson})},
+ review(resp){$('#exam').innerHTML=`<div class="exbar"><span>Answer review – correct answers and explanations are shown</span><button class="btn pri" id="rv-back">Back to results</button></div><div id="rv-pl"></div>`;
+  Player($('#rv-pl'),ITEMS,'review',{resp,onTicks:P=>{const last=store.d.exams.at(-1);if(last&&last.resp===resp){const r=this.result(P.resp);last.s=r.s;last.p=r.p;last.sec=r.sec;store.save()}}});
+  $('#rv-back').onclick=()=>this.show(Object.assign(this.result(resp),{resp}))}};
+function qShort(x){return x.q||x.term&&('Meaning of “'+x.term+'”')||x.title||(x.b+'____'+x.e)}
+
+function dialog(html,btns){const d=$('#dlg');d.innerHTML=`<div class="dlg" role="dialog" aria-modal="true"><div>${html}<div class="row">${btns.map((b,i)=>`<button class="btn ${i===btns.length-1?'pri':''}" data-i="${i}">${b[0]}</button>`).join('')}</div></div></div>`;
+ $$('[data-i]',d).forEach(b=>b.onclick=()=>{d.innerHTML='';const f=btns[+b.dataset.i][1];f&&f()});$('[data-i]',d).focus()}
+
+/* ---------- MISTAKES ---------- */
+const mistakes={open(){const list=ITEMS.filter(x=>store.d.items[x.id]&&!store.d.items[x.id].ok);
+  if(!list.length){$('#mist').innerHTML=`<div class="pbox" style="text-align:center;padding:40px"><h3>No mistakes to review</h3><p class="muted">${Object.keys(store.d.items).length?'Great – every question you tried is now correct.':'Answer some practice questions or sit the exam first.'}</p><div class="row" style="justify-content:center"><a class="btn pri" href="#practice">Practice questions</a><a class="btn" href="#exam">Final exam</a></div></div>`;return}
+  $('#mist').innerHTML=`<p><b>${list.length}</b> question${list.length>1?'s':''} to fix.</p><div id="mi-pl"></div>`;
+  Player($('#mi-pl'),list,'practice',{lastBtn:'<button class="btn pri" id="mi-done">Refresh my list</button>',after:()=>{const b=$('#mi-done');if(b)b.onclick=()=>this.open()}})}};
+
+/* ---------- LEARN ---------- */
+const ANIM={
+ L1:`<svg viewBox="0 0 320 220"><style>.bl{animation:sw 3s ease-in-out infinite alternate;transform-origin:160px 20px}@keyframes sw{from{transform:rotate(-38deg)}to{transform:rotate(38deg)}}.ke{animation:ke 1.5s ease-in-out infinite alternate}@keyframes ke{from{width:8px}to{width:110px}}.pe{animation:pe 1.5s ease-in-out infinite alternate}@keyframes pe{from{width:110px}to{width:8px}}</style>
+  <line x1="60" y1="20" x2="260" y2="20" stroke="#555" stroke-width="4"/><g class="bl"><line x1="160" y1="20" x2="160" y2="150" stroke="#333" stroke-width="2"/><circle cx="160" cy="158" r="16" fill="#F2711C"/></g>
+  <text x="20" y="196" font-size="13" fill="#333">Potential</text><rect x="90" y="186" width="110" height="12" rx="6" fill="#e5e5e5"/><rect class="pe" x="90" y="186" height="12" rx="6" fill="#3f7fd6"/>
+  <text x="20" y="214" font-size="13" fill="#333">Kinetic</text><rect x="90" y="204" width="110" height="12" rx="6" fill="#e5e5e5"/><rect class="ke" x="90" y="204" height="12" rx="6" fill="#F2711C"/><text x="210" y="208" font-size="12" fill="#333">Total stays the same</text></svg>`,
+ L2:`<svg viewBox="0 0 320 200"><style>.s circle{animation:j 1.6s ease-in-out infinite alternate}.f circle{animation:j .35s ease-in-out infinite alternate}@keyframes j{from{transform:translate(-5px,3px)}to{transform:translate(5px,-4px)}}</style>
+  <rect x="10" y="30" width="135" height="130" rx="10" fill="#e8f1fb" stroke="#1f78d1"/><rect x="175" y="30" width="135" height="130" rx="10" fill="#fdeaea" stroke="#d93a3a"/>
+  <g class="s" fill="#1f78d1">${[[40,60],[90,70],[120,110],[50,130],[80,105],[110,50],[30,95]].map(p=>`<circle cx="${p[0]}" cy="${p[1]}" r="8"/>`).join('')}</g>
+  <g class="f" fill="#d93a3a">${[[205,60],[255,70],[285,110],[215,130],[245,105],[275,50],[195,95]].map(p=>`<circle cx="${p[0]}" cy="${p[1]}" r="8"/>`).join('')}</g>
+  <text x="30" y="185" font-size="14" fill="#1f78d1">Cold: slow particles</text><text x="190" y="185" font-size="14" fill="#d93a3a">Hot: fast particles</text><text x="125" y="20" font-size="13" fill="#333">heat flows ← hot to cold</text></svg>`,
+ L3:`<svg viewBox="0 0 330 200"><style>.cd{animation:cd 2.5s linear infinite}@keyframes cd{from{stop-color:#999}to{stop-color:#e33}}.cv{animation:rot 3s linear infinite;transform-origin:165px 110px}@keyframes rot{to{transform:rotate(360deg)}}.rw{animation:mv 1.4s linear infinite}@keyframes mv{from{transform:translateX(0)}to{transform:translateX(34px)}}</style>
+  <defs><linearGradient id="gcd" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#e33"/><stop class="cd" offset="1" stop-color="#999"/></linearGradient></defs>
+  <rect x="20" y="110" width="70" height="50" rx="8" fill="#f7b4a0"/><rect x="48" y="40" width="10" height="100" rx="4" fill="url(#gcd)"/><text x="18" y="185" font-size="13" fill="#333">Conduction</text>
+  <rect x="125" y="70" width="80" height="85" rx="6" fill="#dbe9f7" stroke="#557"/><g class="cv" fill="none" stroke="#d93a3a" stroke-width="3"><path d="M150 135 A20 28 0 0 1 180 85" /><path d="M180 85 A20 28 0 0 1 150 135" stroke="#1f78d1"/></g><text x="130" y="185" font-size="13" fill="#333">Convection</text>
+  <circle cx="250" cy="70" r="20" fill="#f6c343"/><g class="rw" stroke="#e3a21a" stroke-width="3" fill="none"><path d="M265 95 q6 -6 12 0 t12 0"/><path d="M262 110 q6 -6 12 0 t12 0"/></g><rect x="295" y="95" width="22" height="40" fill="#999"/><text x="245" y="185" font-size="13" fill="#333">Radiation</text></svg>`,
+ L4:`<svg viewBox="0 0 320 220"><style>.sp{animation:rot 20s linear infinite;transform-origin:160px 110px}@keyframes rot{to{transform:rotate(360deg)}}</style>
+  <circle cx="160" cy="110" r="92" fill="#d6ecfb"/><circle cx="160" cy="110" r="74" fill="#1f6fb2"/><g class="sp"><path d="M110 80 q30 -30 60 -5 q20 25 -10 40 q-30 10 -50 -35z" fill="#5a9a4a"/><path d="M180 130 q30 -10 35 20 q-20 25 -40 5z" fill="#c9a86a"/><circle cx="135" cy="85" r="5" fill="#1d6b3a"/><circle cx="150" cy="95" r="5" fill="#1d6b3a"/></g>
+  <text x="20" y="26" font-size="13" fill="#3a5f8f">Atmosphere</text><text x="230" y="26" font-size="13" fill="#1d6b3a">Biosphere</text><text x="10" y="210" font-size="13" fill="#0b4f8a">Hydrosphere</text><text x="232" y="210" font-size="13" fill="#6b4a10">Geosphere</text></svg>`,
+ L5:`<svg viewBox="0 0 320 210"><style>.up{animation:up 2s linear infinite}@keyframes up{from{transform:translateY(0);opacity:1}to{transform:translateY(-60px);opacity:0}}.dn{animation:dn 1s linear infinite}@keyframes dn{from{transform:translateY(0)}to{transform:translateY(40px)}}</style>
+  <circle cx="40" cy="35" r="20" fill="#f6c343"/><path d="M0 170 q80 -10 150 0 L150 210 L0 210z" fill="#1f78d1"/><path d="M150 210 L230 90 L320 170 L320 210z" fill="#9a8f84"/>
+  <g class="up" stroke="#e07b39" stroke-width="3" fill="none"><path d="M60 160 q-6 -10 0 -20 t0 -20"/><path d="M100 160 q-6 -10 0 -20 t0 -20"/></g>
+  <g fill="#eef2f6" stroke="#aab"><ellipse cx="200" cy="45" rx="45" ry="20"/></g><g class="dn" stroke="#4d8fe0" stroke-width="2"><line x1="185" y1="70" x2="181" y2="82"/><line x1="205" y1="72" x2="201" y2="84"/><line x1="222" y1="70" x2="218" y2="82"/></g>
+  <path d="M245 125 Q200 160 150 175" stroke="#1f78d1" stroke-width="5" fill="none"/><text x="60" y="110" font-size="12">evaporation</text><text x="160" y="20" font-size="12">condensation</text><text x="235" y="78" font-size="12">precipitation</text><text x="190" y="155" font-size="12" fill="#fff">runoff</text></svg>`};
+const learn={cur:'L1',open(){
+  $('#ltabs').innerHTML=LESSONS.map(l=>`<button style="--c:${l.color}" class="${l.id===this.cur?'on':''}" data-l="${l.id}"><small>${l.unit}</small>${l.title}</button>`).join('');
+  $$('#ltabs button').forEach(b=>b.onclick=()=>{this.cur=b.dataset.l;this.open()});
+  const l=LBY[this.cur];store.d.lessons[l.id]=true;store.save();
+  $('#lesson').innerHTML=`<div class="lhead" style="--c:${l.color}"><div><small>${l.unit}</small><h2>${l.title}</h2><p>${l.concept}</p>
+    <div class="row"><a class="btn" style="background:#fff;color:#13212b" href="#lab" data-lab="${l.lab}">Try it in the 3D lab</a><a class="btn" style="background:transparent;color:#fff;border-color:#fff" href="#practice" data-pl="${l.id}">Practise this lesson</a></div></div>
+    <div class="anim">${ANIM[l.id]}</div></div>
+   <div class="ideas"><div><h3>Key ideas</h3><ul>${l.ideas.map(i=>`<li>${i}</li>`).join('')}</ul>
+    <div class="vid"><svg width="40" height="40" viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="10" fill="#d93a3a"/><path d="M16 12l12 8-12 8z" fill="#fff"/></svg>
+     <div><b>Watch short videos</b><br><a href="https://www.youtube.com/results?search_query=${encodeURIComponent(l.video)}" target="_blank" rel="noopener">Search YouTube for “${l.video}”</a><br><small class="muted">Opens YouTube in a new tab (needs internet). Videos cannot play inside this page, so the animation above explains the idea here.</small></div></div></div>
+    <div><h3>Vocabulary cards</h3><p class="muted" style="margin-top:0">Tap a card to flip it.</p><div class="flips" style="--c:${l.color}">${l.vocab.map(v=>`<button class="flip"><span><i>${v[0]}</i><i>${v[1]}</i></span></button>`).join('')}</div></div></div>`;
+  $$('.flip').forEach(f=>f.onclick=()=>f.classList.toggle('on'));
+  $$('[data-lab]').forEach(a=>a.onclick=()=>{lab.cur=a.dataset.lab});$$('[data-pl]').forEach(a=>a.onclick=()=>{practice.f=a.dataset.pl})}};
+
+/* ---------- LAB controller ---------- */
+const lab={cur:'energy',v:null,mod:null,
+ ensure(){if(this.v)return;this.v=new View3D($('#labcv'),{});
+  $('#labtabs').innerHTML=LABS.map(m=>`<button style="--c:${LBY[m.L].color}" data-m="${m.id}">${m.title}</button>`).join('');
+  $$('#labtabs button').forEach(b=>b.onclick=()=>{this.cur=b.dataset.m;this.open()});
+  $('#lb-reset').onclick=()=>this.v.reset();$('#lb-in').onclick=()=>this.v.zoom(0.85);$('#lb-out').onclick=()=>this.v.zoom(1.18);
+  $('#lb-lab').onclick=e=>{this.v.showLabels=!this.v.showLabels;e.target.textContent='Labels: '+(this.v.showLabels?'on':'off')};
+  this.v.onPick=id=>{$('#labinfo').innerHTML=id?(this.mod.pick(id)||'Click any part of the model to learn about it.'):'Click any part of the model to learn about it.'}},
+ open(){this.ensure();const m=LABS.find(x=>x.id===this.cur)||LABS[0];this.mod=m;
+  $$('#labtabs button').forEach(b=>b.classList.toggle('on',b.dataset.m===m.id));
+  this.v.home=Object.assign({yaw:0.6,pitch:0.35,dist:10,target:[0,0,0]},m.cam);this.v.minD=m.cam.min||3;this.v.maxD=m.cam.max||30;this.v.reset();this.v.selected=null;
+  this.v.after=m.after?g=>m.after(this.v,g):null;this.v.pickFallback=m.fall?(x,y)=>m.fall(x,y):null;
+  $('#labtitle').textContent=m.title;$('#labintro').textContent=m.intro;m.init();if(m.id!=='earth')m.running=false;
+  $('#labctl').innerHTML=m.ui();m.bind($('#labctl'));$('#labinfo').textContent='Click any part of the model to learn about it.';
+  store.d.labs[m.id]=true;store.save();requestAnimationFrame(()=>this.v.resize())},
+ frame(dt){if(!this.mod)return;this.mod.step(dt);this.v.begin();this.mod.render(this.v);this.v.draw()}};
+
+/* ---------- dashboard hero Earth ---------- */
+const hero={v:null,E:null,ensure(){if(this.v)return;this.v=new View3D($('#herocv'),{yaw:-0.6,pitch:0.25,dist:7.2,min:4.5,max:14});this.E=makeEarth();
+  this.v.after=g=>this.E.after(this.v,g);this.v.pickFallback=(x,y)=>this.E.fall(x,y);
+  this.v.onPick=id=>{$('#heroTip').innerHTML=id&&SPHERE_INFO[id]?`<b>${SPHERE_INFO[id][0]}:</b> ${SPHERE_INFO[id][2]}`:'Drag to spin · click land, ocean, trees, clouds or the air'}},
+ frame(dt){this.E.spin+=dt*8;this.v.begin();this.E.render(this.v);this.v.draw()}};
+
+/* ---------- GAMES ---------- */
+const GAMES=[
+ {id:'energy',L:'L1',t:'Energy detective',d:'Identify the form of energy in 10 everyday situations.'},
+ {id:'thermal',L:'L2',t:'Heat flow predictor',d:'Predict which way heat flows – or if it flows at all.'},
+ {id:'heat',L:'L3',t:'Conduction, convection or radiation?',d:'Sort 12 situations into the right type of heat transfer.'},
+ {id:'spheres',L:'L4',t:'Sphere sorter',d:'Classify 12 things into Earth’s four spheres.'},
+ {id:'water',L:'L5',t:'Water cycle order',d:'Put the stages in order, then predict what happens next.'},
+ {id:'blitz',L:'L3',t:'60-second challenge',d:'Mystery riddles, diagrams and quick questions against the clock.'},
+ {id:'team',L:'L2',t:'Class team battle',d:'Team A vs Team B on the classroom screen. Take turns!'}];
+const ICO={conduction:'<svg class="ico" viewBox="0 0 100 70"><rect x="20" y="40" width="60" height="22" rx="6" fill="#f7b4a0"/><rect x="47" y="6" width="8" height="46" rx="3" fill="#c33"/><path d="M30 66 q5 -8 10 0 q5 -8 10 0 q5 -8 10 0" stroke="#f60" fill="none" stroke-width="3"/></svg>',
+ convection:'<svg class="ico" viewBox="0 0 100 70"><rect x="25" y="12" width="50" height="48" rx="5" fill="#dbe9f7" stroke="#557"/><path d="M42 50 A10 16 0 0 1 58 22" stroke="#d33" stroke-width="3" fill="none"/><path d="M58 22 A10 16 0 0 1 42 50" stroke="#36c" stroke-width="3" fill="none"/><path d="M38 66 q4 -6 8 0 q4 -6 8 0 q4 -6 8 0" stroke="#f60" fill="none" stroke-width="3"/></svg>',
+ radiation:'<svg class="ico" viewBox="0 0 100 70"><circle cx="22" cy="35" r="14" fill="#f6c343"/><path d="M42 25 q5 -5 10 0 t10 0 M42 45 q5 -5 10 0 t10 0" stroke="#e3a21a" stroke-width="3" fill="none"/><rect x="74" y="20" width="16" height="30" fill="#999"/></svg>',
+ evaporation:'<svg class="ico" viewBox="0 0 100 70"><path d="M5 55 q45 -8 90 0 L95 70 L5 70z" fill="#1f78d1"/><path d="M35 50 q-5 -8 0 -16 t0 -16 M60 50 q-5 -8 0 -16 t0 -16" stroke="#e07b39" stroke-width="3" fill="none"/><circle cx="85" cy="14" r="9" fill="#f6c343"/></svg>',
+ precipitation:'<svg class="ico" viewBox="0 0 100 70"><ellipse cx="50" cy="20" rx="32" ry="14" fill="#cfd6de"/><path d="M35 40 l-4 12 M50 42 l-4 12 M65 40 l-4 12" stroke="#36c" stroke-width="3"/></svg>'};
+const games={cur:null,
+ open(){$('#gpick').innerHTML=GAMES.map(g=>`<button class="gcard" style="--c:${LBY[g.L].color}" data-g="${g.id}"><b>${g.t}</b><em>${g.d}</em><span class="meta">${store.d.games[g.id]!=null?'Best: '+store.d.games[g.id]:'Not played yet'}</span></button>`).join('');
+  $$('#gpick [data-g]').forEach(b=>b.onclick=()=>this.start(b.dataset.g))},
+ start(id){this.cur=id;this.tok=null;const st=$('#gstage');st.hidden=false;st.scrollIntoView({behavior:'smooth',block:'start'});
+  const g=GAMES.find(x=>x.id===id);const S={score:0,streak:0,i:0};this.S=S;
+  const head=(r,n,extra='')=>`<div class="ghead"><h3 style="margin:0">${g.t}</h3><div class="sc"><span>Round ${Math.min(r+1,n)} / ${n}</span><span>Score ${S.score}</span><span>Streak ${S.streak}</span>${extra}</div></div>`;
+  const finish=(max)=>{const best=store.d.games[id];if(best==null||S.score>best){store.d.games[id]=S.score;store.save()}
+   const stars=S.score>=max*0.85?3:S.score>=max*0.6?2:S.score>=max*0.3?1:0;
+   st.innerHTML=`<div class="ends"><div class="big">${S.score}</div><p>points out of ${max} · ${'★'.repeat(stars)}${'☆'.repeat(3-stars)}</p><p>${stars===3?'Brilliant – science champion!':stars===2?'Great job! Play again to beat your best.':'Good try! Revise the lesson and play again.'}</p>
+    <div class="row" style="justify-content:center"><button class="btn pri big" id="g-again">Play again</button><button class="btn big" id="g-back">All games</button></div></div>`;
+   $('#g-again').onclick=()=>this.start(id);$('#g-back').onclick=()=>{st.hidden=true;this.open()};this.open()};
+  const award=ok=>{if(ok){S.streak++;S.score+=10+Math.min(5,S.streak-1)*2}else S.streak=0};
+  const ask=(rounds,render,max)=>{const step=()=>{if(S.i>=rounds.length)return finish(max);render(rounds[S.i],ok=>{award(ok)},()=>{S.i++;step()})};step()};
+  /* simple multiple-choice style round */
+  const mc=(rounds,max,build)=>ask(rounds,(r,ok,next)=>{const [prompt,opts,ans,why,extra]=build(r);
+   st.innerHTML=head(S.i,rounds.length)+(extra||'')+`<div class="prompt">${prompt}</div><div class="opts">${opts.map((o,k)=>`<button class="opt ${o.startsWith('ico:')?'icon':''}" data-k="${k}">${o.startsWith('ico:')?ICO[o.slice(4)]:esc(o)}</button>`).join('')}</div><div id="gfb"></div>`;
+   $$('.opt',st).forEach(b=>b.onclick=()=>{const k=+b.dataset.k,good=k===ans;ok(good);$$('.opt',st).forEach(x=>{x.disabled=true;if(+x.dataset.k===ans)x.classList.add('ok');else if(x===b)x.classList.add('no')});
+    $('#gfb').innerHTML=`<div class="fb"><b class="${good?'good':'bad'}">${good?'Correct!':'Not this time.'}</b> ${why}</div><div class="row"><button class="btn pri" id="gnext">${S.i+1<rounds.length?'Next →':'See my score'}</button></div>`;$('#gnext').onclick=next;$('#gnext').focus()})},max);
+  /* sorting into bins */
+  const sorter=(bins,cards,max)=>ask(cards,(c,ok,next)=>{st.innerHTML=`<div class="gr">`+head(S.i,cards.length)+`<p class="muted">Drag the card into the right box, or tap a box.</p><div style="text-align:center"><span class="card1" data-drag="c" tabindex="0">${esc(c[0])}</span></div>
+    <div class="bins">${bins.map(b=>`<div class="bin" data-drop="${b}" role="button" tabindex="0">${b}</div>`).join('')}</div><div id="gfb"></div></div>`;
+   let done=false;const go=b=>{if(done)return;done=true;const good=b===c[1];ok(good);$$('.bin',st).forEach(x=>{if(x.dataset.drop===c[1])x.style.borderColor='var(--good)';if(x.dataset.drop===b&&!good)x.style.borderColor='var(--bad)'});
+    $('#gfb').innerHTML=`<div class="fb"><b class="${good?'good':'bad'}">${good?'Correct!':'Not quite.'}</b> “${esc(c[0])}” is <b>${c[1]}</b>.</div><div class="row"><button class="btn pri" id="gnext">${S.i+1<cards.length?'Next card →':'See my score'}</button></div>`;$('#gnext').onclick=next};
+   dnd($('.gr',st),{onDrop:(v,el)=>go(el.dataset.drop),onTap:()=>{}});$$('.bin',st).forEach(b=>{b.onclick=()=>go(b.dataset.drop);b.onkeydown=e=>{if(e.key==='Enter')go(b.dataset.drop)}})},max);
+  if(id==='energy'){const R=shuffle(G_ENERGY.rounds).slice(0,10);mc(R,R.length*20,r=>[`What form of energy is this? <br><span style="color:var(--acc)">${esc(r[0])}</span>`,G_ENERGY.forms,G_ENERGY.forms.indexOf(r[1]),r[2]])}
+  if(id==='thermal'){const R=shuffle(G_THERMAL).slice(0,8);mc(R,R.length*20,r=>['Which way does heat flow?',[`${r[0]} → ${r[2]}`,`${r[2]} → ${r[0]}`,'No heat flows'],r[4]==='L'?0:r[4]==='R'?1:2,r[5],
+    `<div class="thermo"><div class="obj"><span>${r[0]}</span><b style="color:${heatCss(r[1])}">${r[1]} °C</b></div><div style="font-size:28px">↔</div><div class="obj"><span>${r[2]}</span><b style="color:${heatCss(r[3])}">${r[3]} °C</b></div></div>`])}
+  if(id==='heat'){const C=shuffle(G_HEAT[1]);sorter(G_HEAT[0],C,C.length*20)}
+  if(id==='spheres'){const C=shuffle(G_SPHERES[1]).slice(0,12);sorter(G_SPHERES[0],C,C.length*20)}
+  if(id==='water'){const ord=shuffle(G_WATER.order);let pick=[];const lvl1=()=>{st.innerHTML=head(0,2)+`<div class="prompt">Tap the stages in the correct order, starting at the ocean.</div><div class="opts">${ord.map(s=>`<button class="opt" data-s="${s}">${s}<br><small class="muted" style="font-weight:400">${G_WATER.desc[s]}</small></button>`).join('')}</div><div class="flow" id="wseq"></div><div id="gfb"></div>`;
+    $$('.opt',st).forEach(b=>b.onclick=()=>{if(b.disabled)return;const s=b.dataset.s,good=s===G_WATER.order[pick.length];if(good){pick.push(s);b.disabled=true;b.classList.add('ok');award(true);$('#wseq').innerHTML=pick.map((p,i)=>(i?'<span class="arr">→</span>':'')+`<span class="pill">${i+1}. ${p}</span>`).join('');
+      if(pick.length===4){$('#gfb').innerHTML=`<div class="fb"><b class="good">Perfect cycle!</b> Evaporation → condensation → precipitation → runoff, and back to evaporation.</div><div class="row"><button class="btn pri" id="gnext">Level 2 →</button></div>`;$('#gnext').onclick=lvl2}}
+     else{award(false);b.classList.add('no');setTimeout(()=>b.classList.remove('no'),600);$('#gfb').innerHTML=`<div class="fb"><b class="bad">Not next.</b> Think: what happens to the water after ${pick.length?pick.at(-1).toLowerCase():'the Sun heats the ocean'}?</div>`}})};
+   const lvl2=()=>{S.i=0;mc(G_WATER.next,4*20+80,r=>[r[0],G_WATER.order,G_WATER.order.indexOf(r[1]),G_WATER.desc[r[1]]])};lvl1()}
+  if(id==='blitz'){let left=60,qs=shuffle(G_BLITZ),k=0;S.n=0;const tok={};this.tok=tok;const tick=setInterval(()=>{left--;const t=$('#bt');if(!t||this.tok!==tok){clearInterval(tick);return}t.textContent=left+' s';if(left<=0){clearInterval(tick);finish(qs.length*10)}},1000);
+   const show=()=>{const q=qs[k%qs.length];st.innerHTML=`<div class="ghead"><h3 style="margin:0">${g.t}</h3><div class="sc"><span id="bt">${left} s</span><span>Score ${S.score}</span><span>Answered ${S.n}</span></div></div>
+    <div class="prompt">${q[3]==='mystery'?'🔎 ':''}${esc(q[0])}</div><div class="opts">${q[1].map((o,j)=>`<button class="opt ${o.startsWith('ico:')?'icon':''}" data-k="${j}">${o.startsWith('ico:')?ICO[o.slice(4)]:esc(o)}</button>`).join('')}</div>`;
+    $$('.opt',st).forEach(b=>b.onclick=()=>{const good=+b.dataset.k===q[2];b.classList.add(good?'ok':'no');S.n++;if(good)S.score+=10;else S.score=Math.max(0,S.score-3);k++;setTimeout(()=>{if(left>0&&this.tok===tok)show()},350)})};show()}
+  if(id==='team'){const qs=shuffle(G_BLITZ).slice(0,12),T=[0,0];let k=0;const show=()=>{if(k>=qs.length){const w=T[0]===T[1]?'It’s a draw!':`Team ${T[0]>T[1]?'A':'B'} wins!`;S.score=Math.max(...T);
+     st.innerHTML=`<div class="ends"><div class="big">${w}</div><p>Team A: ${T[0]} · Team B: ${T[1]}</p><div class="row" style="justify-content:center"><button class="btn pri big" id="g-again">Play again</button><button class="btn big" id="g-back">All games</button></div></div>`;
+     $('#g-again').onclick=()=>this.start('team');$('#g-back').onclick=()=>{st.hidden=true;this.open()};return}
+    const q=qs[k],t=k%2;st.innerHTML=`<div class="team"><div class="${t===0?'turn':''}">Team A<b>${T[0]}</b></div><div class="${t===1?'turn':''}">Team B<b>${T[1]}</b></div></div><p><b>Team ${t?'B':'A'}</b>, it’s your turn – question ${k+1} of ${qs.length}.</p>
+     <div class="prompt">${esc(q[0])}</div><div class="opts">${q[1].map((o,j)=>`<button class="opt ${o.startsWith('ico:')?'icon':''}" data-k="${j}">${o.startsWith('ico:')?ICO[o.slice(4)]:esc(o)}</button>`).join('')}</div><div id="gfb"></div>`;
+    $$('.opt',st).forEach(b=>b.onclick=()=>{const good=+b.dataset.k===q[2];if(good)T[t]++;$$('.opt',st).forEach(x=>{x.disabled=true;if(+x.dataset.k===q[2])x.classList.add('ok');else if(x===b)x.classList.add('no')});
+     $('#gfb').innerHTML=`<div class="fb"><b class="${good?'good':'bad'}">${good?'Point to Team '+(t?'B':'A')+'!':'No point.'}</b></div><div class="row"><button class="btn pri" id="gnext">Next team →</button></div>`;$('#gnext').onclick=()=>{k++;show()}})};show()}
+ }};
+function heatCss(T){return rgbStr(heatColor(clamp(T/100,0,1)))}
+
+/* ---------- PROGRESS ---------- */
+function mastery(L){const it=ITEMS.filter(x=>x.L===L),m=it.reduce((s,x)=>s+x.marks,0),got=it.reduce((s,x)=>s+(store.d.items[x.id]&&store.d.items[x.id].ok?x.marks:0),0),tried=it.filter(x=>store.d.items[x.id]).length;return {p:Math.round(got/m*100),tried,n:it.length}}
+const progress={open(){const ex=store.d.exams,last=ex.at(-1),tried=Object.keys(store.d.items).length,ok=ITEMS.filter(x=>store.d.items[x.id]&&store.d.items[x.id].ok).length;
+  $('#prog').innerHTML=`<div class="kpis" style="margin-bottom:16px"><div><b>${ok} / ${ITEMS.length}</b>questions correct</div><div><b>${tried}</b>questions tried</div><div><b>${ex.length}</b>exams taken</div><div><b>${last?last.p+'%':'–'}</b>last exam</div><div><b>${ex.length?Math.max(...ex.map(e=>e.p))+'%':'–'}</b>best exam</div></div>
+  <div class="pgrid"><div class="pbox"><h3>Lesson mastery</h3>${LESSONS.map(l=>{const m=mastery(l.id);return `<div class="mbar"><span style="color:${l.color};font-weight:600">${l.unit.split(' · ')[0]}, ${l.unit.split(' · ')[1]}</span><i><b style="width:${m.p}%;background:${l.color}"></b></i><em>${m.p}%</em></div>`}).join('')}<p class="muted" style="font-size:13px">Share of each lesson’s marks you have answered correctly.</p></div>
+   <div class="pbox"><h3>Exam scores over time</h3><div class="fig md"><svg id="exchart" role="img" aria-label="Exam scores over time"></svg></div></div>
+   <div class="pbox"><h3>Last exam by section</h3>${last?`<div class="secbars">${SECTIONS.map((s,k)=>`<div class="mbar"><span>Q${s.n} ${s.title}</span><i><b style="width:${last.sec[k]/s.marks*100}%;background:var(--teal2)"></b></i><em>${fmtM(last.sec[k])} / ${s.marks}</em></div>`).join('')}</div>`:'<p class="muted">Take the final exam simulation to see this.</p>'}</div>
+   <div class="pbox"><h3>Games – best scores</h3>${GAMES.map(g=>`<div class="mbar"><span>${g.t}</span><i><b style="width:${Math.min(100,(store.d.games[g.id]||0)/2)}%;background:${LBY[g.L].color}"></b></i><em>${store.d.games[g.id]??'–'}</em></div>`).join('')}</div>
+   <div class="pbox"><h3>Lessons studied</h3><div class="badges">${LESSONS.map(l=>`<span class="badge ${store.d.lessons[l.id]?'on':''}">${l.title}</span>`).join('')}</div><h3 style="margin-top:14px">Lab experiments explored</h3><div class="badges">${LABS.map(m=>`<span class="badge ${store.d.labs[m.id]?'on':''}">${m.title}</span>`).join('')}</div></div>
+   <div class="pbox"><h3>Start again</h3><p class="muted">Clear all saved answers, scores and badges on this device.</p><button class="btn" id="pg-reset">Reset my progress</button></div></div>`;
+  const s=$('#exchart'),draw=()=>{const W=s.clientWidth,H=s.clientHeight;if(!W)return;if(ex.length<1){s.innerHTML=`<text x="10" y="30" fill="currentColor" font-size="14">No exams yet.</text>`;return}
+   const X=i=>36+(W-56)*(ex.length===1?0.5:i/(ex.length-1)),Y=p=>H-26-(H-44)*p/100;
+   s.innerHTML=[0,50,100].map(p=>`<line x1="36" x2="${W-10}" y1="${Y(p)}" y2="${Y(p)}" stroke="currentColor" opacity=".25"/><text x="4" y="${Y(p)+4}" font-size="12" fill="currentColor">${p}%</text>`).join('')+
+    `<polyline points="${ex.map((e,i)=>X(i)+','+Y(e.p)).join(' ')}" fill="none" stroke="#f2711c" stroke-width="3"/>`+ex.map((e,i)=>`<circle cx="${X(i)}" cy="${Y(e.p)}" r="5" fill="#f2711c"><title>${esc(e.d)}: ${e.p}%</title></circle>${W>520||i===ex.length-1?`<text x="${X(i)}" y="${H-8}" font-size="11" text-anchor="middle" fill="currentColor">#${i+1}</text>`:''}`).join('')};
+  draw();this.ro&&this.ro.disconnect();this.ro=new ResizeObserver(draw);this.ro.observe(s);
+  $('#pg-reset').onclick=()=>dialog('<h3>Reset all progress?</h3><p>This clears every saved answer, exam score and game score on this device. It cannot be undone.</p>',[['Cancel',null],['Reset',()=>{store.d={items:{},games:{},labs:{},lessons:{},exams:[],draft:null};store.save();exam.P=null;exam.live=false;this.open()}]])}};
+
+/* ---------- DASHBOARD ---------- */
+const TILE_ICO=['<path d="M8 34 L20 10 L32 34Z" fill="#f2711c"/><circle cx="34" cy="14" r="6" fill="#1f78d1"/>','<circle cx="22" cy="22" r="14" fill="#2e8b57"/><ellipse cx="22" cy="22" rx="20" ry="7" fill="none" stroke="#0b5563" stroke-width="3"/>',
+ '<rect x="6" y="12" width="32" height="20" rx="8" fill="#d93a3a"/><circle cx="15" cy="22" r="3" fill="#fff"/><circle cx="29" cy="19" r="2.5" fill="#fff"/><circle cx="33" cy="25" r="2.5" fill="#fff"/>',
+ '<rect x="8" y="6" width="28" height="32" rx="5" fill="#c27c0e"/><path d="M14 16h16M14 22h16M14 28h10" stroke="#fff" stroke-width="3"/>','<circle cx="22" cy="22" r="16" fill="#0b5563"/><path d="M22 12v10l7 5" stroke="#fff" stroke-width="3" fill="none"/>',
+ '<rect x="8" y="24" width="6" height="14" fill="#1f78d1"/><rect x="19" y="14" width="6" height="24" fill="#2e8b57"/><rect x="30" y="6" width="6" height="32" fill="#f2711c"/>','<circle cx="22" cy="22" r="16" fill="#c62f2f"/><path d="M15 15l14 14M29 15L15 29" stroke="#fff" stroke-width="4"/>'];
+const home={open(){const ex=store.d.exams,ok=ITEMS.filter(x=>store.d.items[x.id]&&store.d.items[x.id].ok).length,mist=ITEMS.filter(x=>store.d.items[x.id]&&!store.d.items[x.id].ok).length;
+  $('#homeStats').innerHTML=`<div class="stat"><b>${ok}/${ITEMS.length}</b><span>questions correct</span></div><div class="stat"><b>${ex.length?ex.at(-1).p+'%':'–'}</b><span>last exam</span></div><div class="stat"><b>${Object.keys(store.d.labs).length}/5</b><span>labs explored</span></div>`;
+  const T=[['#learn','Start Learning','Five lessons with key ideas, animations and flip cards.',`${Object.keys(store.d.lessons).length}/5 lessons opened`],['#lab','Interactive Science Lab','3D models and simulations you can rotate and control.',`${Object.keys(store.d.labs).length}/5 labs explored`],
+   ['#games','Science Games','Sorting, matching, timed challenges and a class team battle.',`${Object.keys(store.d.games).length}/7 games played`],['#practice','Practice Questions','All 43 worksheet questions, one at a time, with instant feedback.',`${ok} correct so far`],
+   ['#exam','Final Exam Simulation','The full 52-mark exam with a timer and a results report.',ex.length?`Best: ${Math.max(...ex.map(e=>e.p))}%`:'Not taken yet'],['#progress','My Progress','Mastery by lesson, exam history and game scores.','Saved on this device'],['#mistakes','Review My Mistakes','Retry only the questions you got wrong.',mist?`${mist} to fix`:'Nothing to fix yet']];
+  $('#tiles').innerHTML=T.map((t,i)=>`<a class="tile" href="${t[0]}"><svg viewBox="0 0 44 44" aria-hidden="true">${TILE_ICO[i]}</svg><b>${t[1]}</b><em>${t[2]}</em><span class="meta">${t[3]}</span></a>`).join('');
+  $('#lstrip').innerHTML=LESSONS.map(l=>{const m=mastery(l.id);return `<a class="lcard" href="#learn" data-l="${l.id}" style="--c:${l.color}"><small>${l.unit}</small><b>${l.title}</b><div class="meter"><i style="width:${m.p}%"></i></div><small>${m.p}% mastered</small></a>`}).join('');
+  $$('#lstrip [data-l]').forEach(a=>a.onclick=()=>{learn.cur=a.dataset.l});hero.ensure()}};
+
+/* ---------- router + animation loop ---------- */
+const ROUTES={home,learn,lab,games,practice,exam,progress,mistakes};
+function route(){let r=(location.hash||'#home').slice(1),sub=null;const k=r.indexOf('-');if(k>0){sub=r.slice(k+1);r=r.slice(0,k)}if(!ROUTES[r])r='home';
+ if(sub&&r==='lab'&&LABS.some(m=>m.id===sub))lab.cur=sub;if(sub&&r==='learn'&&LBY[sub.toUpperCase()])learn.cur=sub.toUpperCase();if(sub&&r==='practice'&&/^(s[1-7]|L[1-5]|all)$/i.test(sub))practice.f=sub[0]==='s'||sub==='all'?sub.toLowerCase():sub.toUpperCase();
+ $$('.view').forEach(v=>v.classList.toggle('on',v.id==='v-'+r));$$('#nav a').forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+r));
+ app.view=r;ROUTES[r].open();window.scrollTo(0,0)}
+const app={view:'home',lab};
+addEventListener('hashchange',route);
+let lastT=performance.now(),lastRead=0;
+function loop(t){const dt=Math.min(0.05,(t-lastT)/1000);lastT=t;
+ try{if(app.view==='home'&&hero.v)hero.frame(dt);
+  if(app.view==='lab'&&lab.mod){lab.frame(dt);if(t-lastRead>150){lastRead=t;const r=$('#labread');if(r)r.innerHTML=lab.mod.readout()}}}catch(e){console.error(e)}
+ requestAnimationFrame(loop)}
+route();requestAnimationFrame(loop);
+
+
+}
+</script>
+</body></html>

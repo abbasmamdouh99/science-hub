@@ -1,0 +1,1215 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Grade 8 Science Revision Lab</title>
+<meta name="claude:search" content="An interactive Grade 8 science revision platform for the final exam: motion, speed, velocity and acceleration; Newton's laws; gravity, friction and potential energy; electric charge and fields; magnets and magnetic fields. Students explore rotatable 3D models and simulations, play sorting, matching and timed quiz games, practise all 52 marks of the revision worksheet, sit a timed exam simulation and track their progress. Looks like a bright learning app with a teal header, a spinning 3D Earth and colour-coded lessons.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: friendly, confident science classroom app – clear for 11-year-olds, polished for a big screen.
+   IDEA: a science lab bench: every lesson is an experiment you can pick up and turn around.
+   PICTURE: live 3D models (a spinning Earth on the dashboard, five working simulations in the Lab).
+   COLOUR and TYPE: deep lab teal header band, white benches, sun-orange action colour; one hue per lesson. Lexend throughout.
+   LAYOUT: sticky top bar with wrapping nav; each view is a full-width band; stage left, controls right, stacking under 900px. */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0e1519);--ink:light-dark(#13212b,#e6eef2);--mut:light-dark(#5b6b76,#9fb1bc);
+ --card:light-dark(#ffffff,#16212a);--soft:light-dark(#f1f6f7,#1b2830);--line:light-dark(#d7e2e6,#2a3a44);--teal:#0b5563;--teal2:light-dark(#0e6b7b,#4cc3d4);
+ --acc:#f2711c;--good:light-dark(#18804a,#4fd08c);--bad:light-dark(#c62f2f,#ff7a7a);--goodbg:light-dark(#e3f5ea,#123323);--badbg:light-dark(#fbe6e6,#3a1818);--sel:light-dark(#fff1e0,#3a2a14)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}html{scroll-padding-top:80px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Lexend,system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
+h1,h2,h3,h4{line-height:1.12;margin:0 0 .4em;text-wrap:balance;font-weight:600}h1{font-size:clamp(30px,4.2vw,48px)}h2{font-size:clamp(24px,2.8vw,32px)}h3{font-size:20px}h4{font-size:16px;margin-top:1em}
+button,input,select,textarea{font:inherit;color:inherit}button{cursor:pointer}:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.btn{display:inline-flex;align-items:center;justify-content:center;text-decoration:none;color:inherit;min-height:44px;padding:8px 18px;border-radius:12px;border:1.5px solid var(--line);background:var(--card);font-weight:600}.btn:hover{border-color:var(--teal2)}
+.btn.pri{background:var(--acc);border-color:var(--acc);color:#fff}.btn.big{min-height:54px;padding:10px 26px;font-size:18px}.btn:disabled{opacity:.45;cursor:not-allowed}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:10px 0}.muted{color:var(--mut)}.good{color:var(--good)}.bad{color:var(--bad)}
+.band{padding:clamp(22px,3.5vw,52px) max(4vw,16px)}.wrap{max-width:1240px;margin:0 auto}
+.chip{min-height:44px;padding:6px 14px;border-radius:999px;border:1.5px solid var(--line);background:var(--card);font-weight:500;touch-action:none;user-select:none}
+.chip.on{background:var(--c,var(--teal));border-color:var(--c,var(--teal));color:#fff}.chips{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+.view{display:none}.view.on{display:block;animation:fade .35s ease}@keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+
+<style>
+.top{position:sticky;top:0;z-index:20;background:var(--teal);color:#fff;box-shadow:0 2px 10px rgba(0,0,0,.18)}
+.top .wrap{display:flex;align-items:center;gap:16px;padding:8px max(3vw,12px);flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:10px;color:#fff;text-decoration:none;font-weight:700;font-size:18px}.brand small{display:block;font-weight:400;font-size:12px;opacity:.8}
+.nav{display:flex;gap:4px;flex-wrap:wrap;margin-left:auto}.nav a{color:#fff;text-decoration:none;padding:9px 12px;border-radius:10px;font-weight:500;font-size:15px;min-height:44px;display:flex;align-items:center}
+.nav a:hover{background:rgba(255,255,255,.12)}.nav a.on{background:#fff;color:var(--teal)}
+@media(max-width:760px){.top{position:static}.top .wrap{gap:6px;padding:8px 12px}.brand{font-size:16px}.nav{flex-wrap:nowrap;overflow-x:auto;width:100%;margin:0;scrollbar-width:none}.nav a{flex:none;font-size:14px;padding:8px 10px}
+ .exbar{top:0}.dots button{width:32px;height:32px;font-size:11px}}
+</style>
+<header class="top"><div class="wrap">
+ <a class="brand" href="#home"><svg width="38" height="38" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="7" fill="#f2711c"/><g fill="none" stroke="#fff" stroke-width="2"><ellipse cx="20" cy="20" rx="17" ry="7"/><ellipse cx="20" cy="20" rx="17" ry="7" transform="rotate(60 20 20)"/><ellipse cx="20" cy="20" rx="17" ry="7" transform="rotate(-60 20 20)"/></g></svg>
+  <span>Science Revision Lab<small>Grade 8 · Final exam · Te. Abbas Mamdouh</small></span></a>
+ <nav class="nav" id="nav"><a href="#home">Dashboard</a><a href="#learn">Learn</a><a href="#lab">Science Lab</a><a href="#games">Games</a><a href="#practice">Practice</a><a href="#exam">Final Exam</a><a href="#progress">My Progress</a><a href="#mistakes">My Mistakes</a><a href="#teacher">Teacher</a></nav>
+</div></header>
+
+<style>
+.hero{background:var(--teal);color:#fff;padding:clamp(20px,3vw,44px) max(4vw,16px) clamp(26px,3.5vw,50px)}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(16px,3vw,40px);align-items:center}
+.hero p{font-size:18px;max-width:52ch;opacity:.92}.hero .btn{border-color:rgba(255,255,255,.5);background:transparent;color:#fff}.hero .btn.pri{background:var(--acc);border-color:var(--acc)}
+.herofig{position:relative;height:clamp(300px,38vw,460px);border-radius:24px;background:radial-gradient(circle at 50% 45%,#13434d 0,#08313a 60%,#062830 100%);overflow:hidden}
+.herofig canvas{position:absolute;inset:0;width:100%;height:100%}.herofig .tip{position:absolute;left:14px;bottom:12px;font-size:13px;opacity:.85}
+.stats{display:flex;flex-wrap:wrap;gap:12px;margin-top:18px}.stat{background:rgba(255,255,255,.1);border-radius:14px;padding:10px 16px;min-width:120px}.stat b{display:block;font-size:26px}.stat span{font-size:13px;opacity:.85}
+.tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:16px}
+.tile{display:flex;flex-direction:column;gap:6px;text-decoration:none;color:inherit;background:var(--card);border:1.5px solid var(--line);border-radius:18px;padding:18px;transition:transform .15s,border-color .15s;min-height:150px}
+.tile:hover{transform:translateY(-3px);border-color:var(--teal2)}.tile svg{width:44px;height:44px}.tile b{font-size:18px}.tile em{font-style:normal;color:var(--mut);font-size:14px}.tile .meta{margin-top:auto;font-size:13px;color:var(--teal2);font-weight:600}
+.lstrip{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:12px;margin-top:8px}
+.lcard{border-radius:16px;padding:14px;background:var(--soft);border-left:6px solid var(--c);text-decoration:none;color:inherit}.lcard small{color:var(--mut)}.lcard b{display:block}
+.meter{height:8px;border-radius:9px;background:var(--line);overflow:hidden;margin-top:8px}.meter i{display:block;height:100%;background:var(--c,var(--teal2));border-radius:9px}
+@media(max-width:820px){.hero .wrap{grid-template-columns:1fr}}
+</style>
+<section class="view" id="v-home">
+ <div class="hero"><div class="wrap">
+  <div><h1>Get ready for the Grade 8 science final</h1>
+   <p>Five lessons, one lab bench: race cars and draw motion graphs, push carts and skaters, drop balls from shelves, charge balloons and map magnetic fields – then practise every question from the revision sheet and sit the full exam.</p>
+   <p style="font-size:16px;margin:-4px 0 6px;opacity:1"><b>Prepared by Te. Abbas Mamdouh</b></p>
+   <div class="row"><a class="btn pri big" href="#learn">Start learning</a><a class="btn big" href="#exam">Final exam simulation</a></div>
+   <div class="stats" id="homeStats"></div></div>
+  <div class="herofig"><canvas id="herocv" aria-label="3D bar magnet with its magnetic field lines and compasses. Drag to rotate, scroll or pinch to zoom, click a pole or a compass."></canvas><div class="tip" id="heroTip">Drag to turn the magnet · click a pole or a compass</div></div>
+ </div></div>
+ <div class="band"><div class="wrap"><h2>Your revision tools</h2><div class="tiles" id="tiles"></div>
+  <h2 style="margin-top:1.4em">Lessons on the exam</h2><div class="lstrip" id="lstrip"></div></div></div>
+</section>
+
+<style>
+.ltabs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px}.ltabs button{border:2px solid var(--c);background:var(--card);color:var(--ink);border-radius:14px;padding:8px 14px;min-height:44px;font-weight:600;text-align:left}
+.ltabs button small{display:block;font-weight:400;color:var(--mut);font-size:12px}.ltabs button.on{background:var(--c);color:#fff}.ltabs button.on small{color:#fff}
+.lhead{border-radius:22px;padding:clamp(18px,3vw,32px);color:#fff;background:var(--c);display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:20px;align-items:center}
+.lhead p{font-size:19px;margin:0}.lhead .anim{background:rgba(255,255,255,.95);border-radius:16px;min-height:230px;display:flex;align-items:center;justify-content:center;color:#13212b}
+.lhead .anim svg{width:100%;height:auto;max-height:260px}
+.ideas{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:24px;margin-top:22px}.ideas ul{padding-left:1.2em;margin:0}.ideas li{margin:.45em 0}
+.flips{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:12px}
+.flip{perspective:800px;height:130px;border:0;background:none;padding:0}.flip>span{position:relative;display:block;width:100%;height:100%;transition:transform .5s;transform-style:preserve-3d}
+.flip.on>span{transform:rotateY(180deg)}.flip i{position:absolute;inset:0;backface-visibility:hidden;border-radius:14px;display:flex;align-items:center;justify-content:center;padding:12px;font-style:normal;text-align:center}
+.flip i:first-child{background:var(--soft);border:2px solid var(--c);font-weight:600;font-size:17px}.flip i:last-child{background:var(--c);color:#fff;transform:rotateY(180deg);font-size:14px}
+.vid{display:flex;gap:12px;align-items:center;background:var(--soft);border-radius:14px;padding:12px 16px;margin-top:14px}.vid svg{flex:none}
+@media(max-width:820px){.lhead,.ideas{grid-template-columns:1fr}}
+</style>
+<section class="view" id="v-learn"><div class="band"><div class="wrap">
+ <h2>Learn: the five lessons</h2><p class="muted">Pick a lesson. Read the key ideas, watch the animation, flip the vocabulary cards, then try it in the Lab. The last tab holds the Key Notes and equations from Part 2 of the sheet.</p>
+ <div class="ltabs" id="ltabs"></div><div id="lesson"></div></div></div></section>
+
+<style>
+.labtabs{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;margin-bottom:14px}
+.labtabs button{border:1.5px solid var(--line);background:var(--card);border-radius:14px;padding:10px;min-height:56px;font-weight:600;border-top:5px solid var(--c)}
+.labtabs button.on{background:var(--c);color:#fff;border-color:var(--c)}
+.labgrid{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(300px,1fr);gap:16px}
+.stage{position:relative;border-radius:20px;overflow:hidden;background:linear-gradient(180deg,light-dark(#eaf4f7,#0f1d24),light-dark(#f8fbfc,#13222a));border:1.5px solid var(--line);min-height:420px;height:clamp(420px,58vh,640px)}
+.stage canvas{position:absolute;inset:0;width:100%;height:100%;cursor:grab}.stage canvas:active{cursor:grabbing}
+.hud{position:absolute;top:10px;right:10px;display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}.hud .btn{min-height:40px;padding:6px 12px;background:var(--card);font-size:14px}
+.hint{position:absolute;left:12px;bottom:10px;font-size:13px;color:var(--mut);background:var(--card);padding:4px 10px;border-radius:10px;opacity:.9}
+.panel{background:var(--card);border:1.5px solid var(--line);border-radius:20px;padding:18px}.panel h3{margin-bottom:.2em}
+.info{background:var(--sel);border-radius:14px;padding:12px 14px;margin-top:12px;min-height:56px}
+.sl{display:block;margin:12px 0}.sl span{display:flex;justify-content:space-between;font-size:14px}.sl input{width:100%;height:32px;accent-color:var(--acc)}
+.mbar{display:grid;grid-template-columns:minmax(0,9em) minmax(0,1fr) 5.2em;gap:8px;align-items:center;font-size:14px;margin:6px 0}.mbar i{height:14px;border-radius:8px;background:var(--soft);overflow:hidden;display:block}
+.mbar i b{display:block;height:100%;border-radius:8px;transition:width .15s}.mbar em{font-style:normal;text-align:right;white-space:nowrap}
+.note{font-size:14px;background:var(--soft);padding:10px 12px;border-radius:12px}.seg{display:flex;gap:6px;flex-wrap:wrap}.tg{display:flex;gap:8px;align-items:center;font-size:14px;min-height:44px}
+.tg input{width:22px;height:22px;accent-color:var(--acc)}.counts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;text-align:center}.counts div{background:var(--soft);border-radius:12px;padding:8px 4px}
+.counts b{display:block;font-size:22px}.counts span{font-size:12px;color:var(--mut)}.mini{width:100%;font-size:14px;border-collapse:collapse;margin:8px 0}.mini td{padding:4px 0;border-bottom:1px solid var(--line)}
+.fig.sm{position:relative;height:150px;margin-top:8px}.fig.sm svg{position:absolute;inset:0;width:100%;height:100%;color:var(--mut)}
+.flow{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:8px 0}.pill{background:var(--teal2);color:#fff;border-radius:999px;padding:5px 12px;font-size:14px}.arr{font-weight:700}
+.chain p{font-size:14px;margin:.3em 0}
+@media(max-width:900px){.labgrid{grid-template-columns:1fr}.labtabs{grid-template-columns:repeat(auto-fill,minmax(140px,1fr))}}
+</style>
+<section class="view" id="v-lab"><div class="band"><div class="wrap">
+ <h2>Interactive Science Lab</h2><p class="muted">Real 3D models you can turn around. Drag to rotate, scroll or pinch to zoom, click any part to learn about it. Keyboard: arrow keys rotate, + and − zoom, R resets.</p>
+ <div class="labtabs" id="labtabs"></div>
+ <div class="labgrid"><div class="stage"><canvas id="labcv" aria-label="Interactive 3D model"></canvas>
+   <div class="hud"><button class="btn" id="lb-reset">Reset view</button><button class="btn" id="lb-lab">Labels: on</button><button class="btn" id="lb-in" aria-label="Zoom in">+</button><button class="btn" id="lb-out" aria-label="Zoom out">−</button></div>
+   <div class="hint">Drag to rotate · pinch or scroll to zoom · click parts</div></div>
+  <aside class="panel"><h3 id="labtitle"></h3><p id="labintro" class="muted" style="font-size:15px"></p><div id="labctl"></div><div id="labread"></div><div class="info" id="labinfo">Click any part of the model to learn about it.</div></aside></div>
+</div></div></section>
+
+<style>
+.gpick{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:14px}
+.gcard{border:1.5px solid var(--line);border-radius:18px;padding:16px;background:var(--card);text-align:left;display:flex;flex-direction:column;gap:6px;min-height:150px;border-top:6px solid var(--c)}
+.gcard b{font-size:18px}.gcard em{font-style:normal;color:var(--mut);font-size:14px}.gcard .meta{margin-top:auto;font-size:13px;color:var(--teal2);font-weight:600}
+.gstage{margin-top:18px;border-radius:22px;background:var(--soft);padding:clamp(16px,3vw,30px);min-height:360px}
+.ghead{display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;align-items:center;margin-bottom:14px}.ghead .sc{display:flex;gap:10px;flex-wrap:wrap}
+.ghead .sc span{background:var(--card);border-radius:12px;padding:6px 12px;font-weight:600}
+.prompt{font-size:clamp(20px,2.4vw,28px);font-weight:600;margin:6px 0 16px}.opts{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:10px}
+.opt{min-height:56px;border-radius:14px;border:2px solid var(--line);background:var(--card);font-weight:600;font-size:17px;padding:8px 12px}
+.opt.ok{background:var(--goodbg);border-color:var(--good)}.opt.no{background:var(--badbg);border-color:var(--bad)}
+.fb{margin-top:14px;padding:12px 16px;border-radius:14px;background:var(--card);font-size:16px}
+.bins{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-top:14px}
+.bin{min-height:120px;border:2.5px dashed var(--line);border-radius:16px;background:var(--card);padding:10px;text-align:center;font-weight:600}.bin.hot{border-color:var(--acc);background:var(--sel)}
+.bin .chip{margin:4px;font-size:13px}.card1{display:inline-block;font-size:20px;font-weight:600;background:var(--card);border:2px solid var(--acc);border-radius:16px;padding:14px 20px;cursor:grab;touch-action:none;user-select:none}
+.thermo{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:12px;align-items:center;text-align:center;margin-bottom:14px}
+.thermo .obj{background:var(--card);border-radius:16px;padding:14px}.thermo .obj b{display:block;font-size:30px}.ends{text-align:center;padding:20px 0}.ends .big{font-size:56px;font-weight:700;color:var(--acc)}
+.team{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:12px}.team div{background:var(--card);border-radius:14px;padding:10px;text-align:center;border:3px solid transparent}.team div.turn{border-color:var(--acc)}
+.team b{font-size:30px;display:block}.ico{width:100%;height:84px}.opt.icon{padding:6px}
+</style>
+<section class="view" id="v-games"><div class="band"><div class="wrap">
+ <h2>Science Games</h2><p class="muted">At least one game for every lesson, plus a timed challenge and a team battle for the whole class. Points, streaks, stars and best scores are saved.</p>
+ <div class="chips" id="glevel"></div><div class="gpick" id="gpick"></div><div class="gstage" id="gstage" hidden></div></div></div></section>
+
+<style>
+.player{display:grid;gap:14px}.pl-top{display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;align-items:center}
+.pl-sec{font-weight:600}.pl-sec small{display:block;color:var(--mut);font-weight:400;font-size:13px}
+.pbar{height:10px;border-radius:9px;background:var(--soft);overflow:hidden}.pbar i{display:block;height:100%;background:var(--acc);border-radius:9px;transition:width .3s}
+.dots{display:flex;flex-wrap:wrap;gap:5px}.dots button{width:36px;height:36px;border-radius:10px;border:1.5px solid var(--line);background:var(--card);font-size:12px;font-weight:600;padding:0}
+.dots button.ans{background:var(--sel);border-color:var(--acc)}.dots button.ok{background:var(--goodbg);border-color:var(--good)}.dots button.no{background:var(--badbg);border-color:var(--bad)}
+.dots button.cur{outline:3px solid var(--teal2);outline-offset:1px}.dots .gap{width:8px}
+.qcard{position:relative;border-radius:24px;background:var(--card);border:1.5px solid var(--line);padding:clamp(18px,3vw,36px);min-height:360px;box-shadow:0 6px 24px rgba(10,40,50,.06)}
+.qcard .qn{display:inline-block;background:var(--acc);color:#fff;border-radius:10px;padding:2px 10px;font-weight:700;margin-right:8px}
+.qtext{font-size:clamp(20px,2.3vw,28px);font-weight:600;line-height:1.3;margin:10px 0 18px}.qtext .slot{font-size:inherit;min-width:170px}
+.ins{color:var(--mut);font-size:15px;margin:0}.mk{float:right;font-size:14px;color:var(--mut);font-weight:600}
+.ch{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.ch button{display:flex;gap:12px;align-items:center;text-align:left;min-height:60px;border-radius:14px;border:2px solid var(--line);background:var(--card);padding:8px 14px;font-size:18px}
+.ch button b{flex:none;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:var(--soft);font-size:15px}
+.ch button.pick{border-color:var(--acc);background:var(--sel)}.ch button.ok{border-color:var(--good);background:var(--goodbg)}.ch button.no{border-color:var(--bad);background:var(--badbg)}
+.tf{grid-template-columns:repeat(2,minmax(0,220px))}.tf button{justify-content:center;font-weight:700;font-size:22px;min-height:72px}
+.pl-foot{display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;align-items:center}
+.ex{margin-top:16px;padding:12px 14px;border-radius:14px;font-size:16px}.ex.ok{background:var(--goodbg)}.ex.no{background:var(--badbg)}.ex.info{background:var(--soft)}
+.bank{display:flex;flex-wrap:wrap;gap:8px;padding:12px;background:var(--sel);border:2px solid var(--acc);border-radius:16px;margin:8px 0}
+.bank .chip{background:var(--card);cursor:grab;font-size:17px}.bank .chip.used{opacity:.3;pointer-events:none;text-decoration:line-through}.chip.sel{outline:3px solid var(--acc);outline-offset:2px}
+.slot{display:inline-flex;align-items:center;justify-content:center;min-width:130px;min-height:44px;border-bottom:3px solid var(--mut);margin:0 4px;padding:2px 12px;border-radius:10px 10px 0 0;background:var(--soft);vertical-align:middle;font-weight:600;cursor:pointer}
+.slot.filled{background:var(--sel);border-color:var(--acc)}.slot.ok{background:var(--goodbg);border-color:var(--good)}.slot.no{background:var(--badbg);border-color:var(--bad)}.slot.hot{outline:3px dashed var(--acc)}
+.means{display:grid;gap:8px}.mean{display:flex;gap:12px;align-items:center;padding:10px 12px;border-radius:14px;background:var(--soft);border:2px solid transparent;cursor:grab;touch-action:none;user-select:none;text-align:left;min-height:52px;font-size:17px}
+.mean b{flex:none;width:34px;height:34px;border-radius:50%;background:var(--card);display:grid;place-items:center}.mean.used{opacity:.35;pointer-events:none}.mean.sel{border-color:var(--acc)}
+.mean.ok{background:var(--goodbg);border-color:var(--good)}.mean.no{background:var(--badbg);border-color:var(--bad)}
+.diag{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:18px;align-items:start}.diag svg{width:100%;height:auto;border-radius:14px}
+.lab4{display:grid;gap:10px}.lab4 div{display:flex;align-items:center;gap:8px}.lab4 .n{flex:none;width:34px;height:34px;border-radius:50%;background:#d4a247;color:#fff;font-weight:700;display:grid;place-items:center}
+.lab4 .slot{flex:1;min-width:0;margin:0}
+.bins{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:12px}.bin{min-height:150px;border:2.5px dashed var(--line);border-radius:18px;background:var(--soft);padding:12px;text-align:center;font-weight:700;font-size:18px;cursor:pointer}
+.bin.hot{border-color:var(--acc);background:var(--sel)}.bin .chip{margin:4px;font-size:15px}.bin .chip.ok{background:var(--goodbg);border-color:var(--good)}.bin .chip.no{background:var(--badbg);border-color:var(--bad)}
+textarea{width:100%;min-height:120px;border-radius:14px;border:1.5px solid var(--line);background:var(--card);padding:12px;font-size:18px}
+.crit{list-style:none;padding:0;margin:8px 0}.crit li{display:flex;gap:10px;align-items:flex-start;margin:8px 0;font-size:16px}.crit input{width:24px;height:24px;flex:none;accent-color:var(--good)}
+.preds{display:flex;flex-wrap:wrap;gap:10px;margin:10px 0 14px}.preds button{min-height:52px;border-radius:14px;border:2px solid var(--line);background:var(--card);padding:6px 16px;font-weight:600;font-size:17px}
+.preds button.pick{border-color:var(--acc);background:var(--sel)}.preds button.ok{border-color:var(--good);background:var(--goodbg)}.preds button.no{border-color:var(--bad);background:var(--badbg)}
+.qtabs{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}.qtabs button{min-height:44px;border-radius:12px;border:1.5px solid var(--line);background:var(--card);padding:6px 14px;font-weight:600}
+.qtabs button.on{background:var(--teal);color:#fff;border-color:var(--teal)}
+.ghost{position:fixed;z-index:100;pointer-events:none;transform:translate(-50%,-50%) scale(1.05);box-shadow:0 8px 24px rgba(0,0,0,.25);opacity:.95}
+@media(max-width:700px){.ch,.diag,.bins{grid-template-columns:1fr}.tf{grid-template-columns:1fr 1fr}.qtext .slot{min-width:110px}}
+</style>
+<section class="view" id="v-practice"><div class="band"><div class="wrap">
+ <h2>Practice questions</h2><p class="muted">Every question from the revision sheet. In practice mode you get feedback and an explanation as soon as you answer.</p>
+ <div class="qtabs" id="ptabs"></div><div class="chips" id="pfilter"></div><div id="ppaper"></div></div></div></section>
+
+<style>
+.exbar{position:sticky;top:62px;z-index:6;display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;background:var(--teal);color:#fff;border-radius:14px;padding:10px 16px;margin:12px 0}
+.exbar b{font-size:20px}.res{display:grid;grid-template-columns:minmax(0,320px) minmax(0,1fr);gap:24px;align-items:center}
+.ring{position:relative;width:min(280px,70vw);aspect-ratio:1;margin:auto}.ring svg{width:100%;height:100%}.ring div{position:absolute;inset:0;display:grid;place-items:center;text-align:center}
+.ring b{font-size:48px;line-height:1;color:var(--ink)}.ring span{color:var(--mut)}.kpis{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:10px}.kpis div{background:var(--soft);border-radius:14px;padding:12px}.kpis b{display:block;font-size:26px}
+.secbars .mbar{grid-template-columns:minmax(0,13em) minmax(0,1fr) 4.5em}.dlg{position:fixed;inset:0;background:rgba(0,0,0,.45);display:grid;place-items:center;z-index:50;padding:16px}
+.dlg>div{background:var(--card);border-radius:20px;padding:22px;max-width:440px;width:100%}.rev li{margin:6px 0}
+@media(max-width:760px){.res{grid-template-columns:1fr}}
+</style>
+<section class="view" id="v-exam"><div class="band"><div class="wrap" id="exam"></div></div></section>
+
+<style>
+.pgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:16px}.pbox{background:var(--card);border:1.5px solid var(--line);border-radius:18px;padding:16px}
+.fig.md{position:relative;height:220px}.fig.md svg{position:absolute;inset:0;width:100%;height:100%;color:var(--mut)}.badges{display:flex;flex-wrap:wrap;gap:8px}
+.badge{border-radius:999px;padding:6px 12px;background:var(--soft);font-size:14px}.badge.on{background:var(--teal2);color:#fff}
+</style>
+<section class="view" id="v-progress"><div class="band"><div class="wrap"><h2>My progress</h2><p class="muted">Saved in this browser on this device.</p><div id="prog"></div></div></div></section>
+<section class="view" id="v-mistakes"><div class="band"><div class="wrap"><h2>Review my mistakes</h2><p class="muted">Questions you got wrong last time. Answer them correctly to clear them from this list.</p><div id="mist"></div></div></div></section>
+<section class="view" id="v-teacher"><div class="band"><div class="wrap"><h2>Teacher tools</h2><p class="muted">Presentation mode for the classroom screen, the full answer key, and controls to reset the activities.</p><div id="teach"></div></div></div></section>
+<div id="pres" hidden></div>
+<div id="dlg"></div>
+<style>
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}.gsv{width:100%;height:auto;color:var(--mut);background:var(--soft);border-radius:12px}
+@media(max-width:1100px) and (min-width:901px){.g2{grid-template-columns:1fr}}
+.mini td{padding:5px 4px;vertical-align:top}.eq,.terms{width:100%;border-collapse:collapse}.eq th,.eq td,.terms td{padding:8px;border-bottom:1px solid #d7e2e6;text-align:left;vertical-align:top}.eq{color:#13212b;font-size:15px}
+.terms td:first-child{width:34%}.star{list-style:none;padding:0}.star li{position:relative;padding-left:1.7em}.star li::before{content:"★";position:absolute;left:0;color:var(--acc)}
+.calc{background:var(--soft);border-radius:16px;padding:14px;margin-top:16px}.calc input{width:5.5em;min-height:40px;border-radius:10px;border:1.5px solid var(--line);background:var(--card);padding:4px 8px}.calc label{font-size:15px}
+.gwrap{display:flex;justify-content:center;margin-bottom:10px}.mg{width:min(360px,100%);height:auto;background:var(--card);border-radius:14px;color:var(--mut)}
+.pairs{display:flex;gap:16px;justify-content:center;align-items:center;margin:4px 0 14px;flex-wrap:wrap}.pc{width:72px;height:72px;border-radius:50%;display:grid;place-items:center;color:#fff;font-size:34px}
+.pt{background:var(--card);border:2px solid #7B4FD6;border-radius:14px;padding:10px 14px;font-weight:600}
+.trophy{font-size:64px;animation:pop .6s ease}.stars{color:#e0a400;font-size:22px}.shake{animation:shake .4s}.pop{animation:pop .4s}
+@keyframes shake{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}@keyframes pop{0%{transform:scale(.8);opacity:.3}60%{transform:scale(1.06)}100%{transform:scale(1);opacity:1}}
+.ach{display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:8px}.ach div{background:var(--soft);border-radius:14px;padding:10px;text-align:center;opacity:.6}.ach div.on{opacity:1;background:var(--sel);border:2px solid var(--acc)}.ach b{display:block;font-size:28px}.ach span{font-size:13px}
+.akey{list-style:none;padding:0;margin:0}.akey li{margin:10px 0;line-height:1.45}.akey .qn{display:inline-block;background:var(--acc);color:#fff;border-radius:8px;padding:0 8px;font-weight:700;margin-right:4px}
+mark{background:var(--goodbg);color:var(--good);font-weight:700;padding:1px 6px;border-radius:6px}.hidekey mark{background:var(--soft);color:transparent;user-select:none}
+#pres{position:fixed;inset:0;z-index:60;background:var(--bg)}.slide{height:100%;display:grid;grid-template-rows:auto 1fr auto}
+.slide header{background:var(--c);color:#fff;padding:18px 4vw}.slide header h2{font-size:clamp(28px,4vw,52px);margin:0}.slide header small{font-size:16px;opacity:.9}
+.sbody{padding:2vh 4vw;overflow:auto;font-size:clamp(18px,1.9vw,28px)}.sbody .big{font-size:clamp(22px,2.4vw,36px)}.sbody li{margin:.4em 0}.sl2{display:grid;grid-template-columns:1.3fr 1fr;gap:3vw;align-items:center}
+.slanim{background:#fff;border-radius:18px;padding:10px}.slanim svg{width:100%;height:auto}.terms.big td{font-size:clamp(17px,1.7vw,26px);border-color:var(--line)}
+.pslot{display:inline-block;min-width:5em;border-bottom:4px solid var(--c);color:var(--good);text-align:center;margin:0 .2em}.wb{display:flex;flex-wrap:wrap;gap:10px}.wb span{border:2px solid var(--acc);border-radius:999px;padding:4px 16px;background:var(--sel)}
+.popts{list-style:none;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:12px}.popts li{border:2px solid var(--line);border-radius:16px;padding:12px 18px}.popts li b{margin-right:10px;color:var(--c)}.popts li.ok{border-color:var(--good);background:var(--goodbg)}
+.pans{margin-top:16px;background:var(--goodbg);border-radius:16px;padding:14px 18px}.slide footer{display:flex;gap:10px;align-items:center;padding:12px 4vw;border-top:1.5px solid var(--line);flex-wrap:wrap}
+.pdots{flex:1;height:10px;background:var(--soft);border-radius:9px;overflow:hidden;min-width:80px}.pdots i{display:block;height:100%;background:var(--acc)}
+@media(max-width:800px){.sl2,.popts{grid-template-columns:1fr}}
+</style>
+<script>
+{
+/* ================= CONTENT (from the Grade 8 Science Revision Sheet + answer key) ================= */
+const LESSONS = [
+ {id:'L1', unit:'Unit 3 · Lesson 2', title:'Mathematical Analysis of Motion', pages:'pp. 144–151', color:'#1F78D1', lab:'motion',
+  concept:'Speed tells how fast an object moves. Velocity adds direction. Acceleration is how quickly velocity changes.',
+  ideas:[
+   'Distance is the total length of the path an object travels. It has no direction.',
+   'Displacement is the straight-line change in position from start to finish, including direction.',
+   'Speed = distance ÷ time. Average speed = total distance ÷ total time for the whole trip.',
+   'Instantaneous speed is the speed at one single moment, like a speedometer reading.',
+   'Velocity is speed in a given direction.',
+   'Acceleration = (final velocity − initial velocity) ÷ time. It means speeding up, slowing down or changing direction.',
+   'Distance–time graph: straight line = constant speed; steeper = faster; flat = not moving; curving upward = speeding up. Slope = speed.',
+   'Speed–time graph: flat line = constant speed; rising line = speeding up. Slope = acceleration.'],
+  vocab:[['Distance','The total length of the path an object travels. It has no direction.'],['Displacement','The straight-line change in position from start to finish, including direction.'],
+   ['Speed','How fast an object moves (distance ÷ time).'],['Average speed','Total distance ÷ total time for the whole trip.'],
+   ['Instantaneous speed','The speed at one single moment (like a speedometer reading).'],['Velocity','Speed in a given direction.'],
+   ['Acceleration','The rate at which velocity changes over time (speeding up, slowing down or changing direction).']],
+  video:'distance displacement speed velocity acceleration middle school'},
+ {id:'L2', unit:'Unit 3 · Lesson 3', title:'Newton’s Laws and Collisions', pages:'pp. 154–159', color:'#E8590C', lab:'newton',
+  concept:'Objects resist changes in motion. A net force causes acceleration, and every push comes with an equal push back.',
+  ideas:[
+   'Inertia is the tendency of an object to resist any change in its motion. Mass measures how much inertia an object has.',
+   'Newton’s 1st law: an object stays at rest or keeps moving in a straight line unless a net force acts on it.',
+   'Newton’s 2nd law: a net force causes acceleration. Larger force → larger acceleration; larger mass → smaller acceleration.',
+   'Same force on two objects: the smaller mass gets the larger acceleration.',
+   'Newton’s 3rd law: when one object pushes on another, the second pushes back with an equal force in the opposite direction.',
+   'Action and reaction forces are equal in size, opposite in direction, and act on TWO DIFFERENT objects.',
+   'In a collision two objects hit and push on each other with an action–reaction pair.',
+   'Momentum combines mass and velocity. A heavy, fast object has large momentum and is hard to stop.'],
+  vocab:[['Inertia','The tendency of an object to resist any change in its motion.'],['Mass','The amount of matter in an object; it measures how much inertia an object has.'],
+   ['Newton’s 1st law','An object stays at rest or keeps moving in a straight line unless a net force acts on it.'],
+   ['Newton’s 2nd law','A net force causes acceleration. Larger force → larger acceleration; larger mass → smaller acceleration.'],
+   ['Newton’s 3rd law','When one object pushes on another, the second pushes back with an equal force in the opposite direction.'],
+   ['Action / reaction force','The pair of equal and opposite forces. They act on TWO DIFFERENT objects.'],
+   ['Collision','An interaction where two objects hit and push on each other with an action–reaction pair.'],
+   ['Momentum','Combines mass and velocity. A heavy, fast object has large momentum and is hard to stop.']],
+  video:'newton\'s three laws of motion middle school'},
+ {id:'L3', unit:'Unit 3 · Lesson 4', title:'Gravity, Friction, and Potential Energy', pages:'pp. 162–168', color:'#2E8B57', lab:'gravity',
+  concept:'Gravity pulls all masses together. Height stores potential energy, and friction turns motion energy into heat.',
+  ideas:[
+   'Gravity is an attractive force between all objects with mass. More mass → stronger pull.',
+   'Weight is the force of gravity acting on an object’s mass. Mass = amount of matter; weight = a force.',
+   'Friction is a contact force between surfaces. It acts opposite to the direction of motion and changes motion energy into heat.',
+   'Air resistance is a type of friction caused by air pushing against a moving object.',
+   'Kinetic energy is the energy of motion. Potential energy is stored energy that depends on position.',
+   'Gravitational potential energy is stored in the object–Earth system because of height. Higher → more energy stored.',
+   'When an object falls, potential energy changes into kinetic energy. Friction changes some of the energy into heat.'],
+  vocab:[['Gravity','An attractive force between all objects with mass. More mass → stronger pull.'],['Weight','The force of gravity acting on an object’s mass. (Mass = amount of matter; weight = a force.)'],
+   ['Friction','A contact force between surfaces that acts opposite to the direction of motion and changes motion energy into heat.'],
+   ['Air resistance','A type of friction caused by air pushing against a moving object.'],['Kinetic energy','The energy of motion.'],
+   ['Potential energy','Stored energy that depends on position.'],['Gravitational potential energy','Energy stored in the object–Earth system because of height. Higher → more energy stored.']],
+  video:'gravity friction potential and kinetic energy middle school'},
+ {id:'L4', unit:'Unit 4 · Lesson 1', title:'Electric Charge, Electric Force, and Fields', pages:'pp. 176–183', color:'#7B4FD6', lab:'electric',
+  concept:'Charges push and pull on each other without touching. Like charges repel; opposite charges attract.',
+  ideas:[
+   'Electric charge can be positive or negative. Most objects are neutral: they have equal amounts of each.',
+   'Electrons are tiny negative particles. Gain electrons → negative charge; lose electrons → positive charge.',
+   'Electric force is a push or pull between charges. Like charges repel; opposite charges attract.',
+   'Electric and magnetic forces are noncontact forces: they act across a gap without touching.',
+   'An electric field is the region of space around a charge where it can push or pull other charges.',
+   'Field lines show a field’s direction and strength. Lines close together = strong field.',
+   'The electric force is stronger with more charge and less distance.'],
+  vocab:[['Electric charge','Can be positive or negative. Most objects are neutral (equal amounts of each).'],['Electrons','Tiny negative particles. Gain electrons → negative; lose electrons → positive.'],
+   ['Electric force','Push or pull between charges. Like charges repel; opposite charges attract.'],['Noncontact force','A force that acts across a gap without touching (electric and magnetic forces).'],
+   ['Electric field','The region of space around a charge where it can push or pull other charges.'],['Field lines','Lines that show a field’s direction and strength. Lines close together = strong field.']],
+  video:'static electricity electric charge electric field middle school'},
+ {id:'L5', unit:'Unit 4 · Lesson 2', title:'Magnetic Force, Magnetic Fields, and Magnetic Materials', pages:'pp. 186–193', color:'#C62F2F', lab:'magnet',
+  concept:'Every magnet has a north and a south pole. Like poles repel, opposite poles attract, and magnets pull on iron and steel.',
+  ideas:[
+   'Magnetic poles are the two ends of a magnet (north and south), where the force is strongest.',
+   'A magnet cut in half still has both poles: each piece has a north and a south pole.',
+   'Magnetic force: like poles repel; opposite poles attract.',
+   'Magnetic materials are pulled by a magnet, such as iron and steel. Aluminum, copper, plastic and wood are not magnetic.',
+   'A magnetic field is the region around a magnet where its force acts. Field lines go from the north pole to the south pole.',
+   'The magnetic force is stronger with a stronger magnet (more magnets) and less distance.'],
+  vocab:[['Magnetic poles','The two ends of a magnet (north and south), where the force is strongest. A cut magnet still has both poles.'],
+   ['Magnetic force','Like poles repel; opposite poles attract.'],['Magnetic materials','Materials a magnet pulls, such as iron and steel. Aluminum, copper, plastic and wood are not magnetic.'],
+   ['Magnetic field','The region around a magnet where its force acts. Field lines go from the north pole to the south pole.']],
+  video:'magnetic poles magnetic field magnetic materials middle school'},
+];
+
+/* Question 1 – Fill in the blanks (6 marks) – word bank, four words extra */
+const Q1_BANK = ['velocity','60','larger','increases','negatively','iron','smaller','decreases','positively','aluminum'];
+const Q1 = [
+ {b:'Speed in a given direction is called ', w:'velocity', e:'.', L:'L1', why:'Velocity = speed + direction, for example 20 m/s north.'},
+ {b:'A car travels 180 km in 3 hours. Its average speed is ', w:'60', e:' km/h.', L:'L1', why:'Average speed = total distance ÷ total time = 180 km ÷ 3 h = 60 km/h.'},
+ {b:'The same force pushes an empty cart and a full cart. The empty cart has a ', w:'larger', e:' acceleration because it has less mass.', L:'L2', why:'Newton’s 2nd law: with the same force, the smaller mass gets the larger acceleration.'},
+ {b:'When a ball is moved from a low shelf to a higher shelf, its gravitational potential energy ', w:'increases', e:'.', L:'L3', why:'Higher position → more gravitational potential energy stored in the ball–Earth system.'},
+ {b:'A balloon that gains electrons when rubbed on hair becomes ', w:'negatively', e:' charged.', L:'L4', why:'Electrons are negative. Gaining electrons gives a negative charge (the hair loses electrons and becomes positive).'},
+ {b:'A magnet pulls on magnetic materials such as ', w:'iron', e:' and steel.', L:'L5', why:'Iron and steel are magnetic materials. Aluminum is NOT magnetic, so it is one of the extra words.'},
+];
+/* Question 2 – Complete the sentences (5 marks) – word bank, three words extra */
+const Q2_BANK = ['displacement','flat (horizontal)','two different','opposite','north','distance','rising','the same'];
+const Q2 = [
+ {b:'The straight-line change in an object’s position from start to finish, including direction, is called ', w:'displacement', e:'.', L:'L1', why:'Displacement is a straight line from start to finish with a direction. Distance is the whole path and has no direction.'},
+ {b:'On a speed–time graph, a ', w:'flat (horizontal)', e:' line means the object is moving at a constant speed.', L:'L1', why:'A flat line on a speed–time graph means the speed is not changing. A rising line would mean speeding up.'},
+ {b:'Action and reaction forces are equal in size and act on ', w:'two different', e:' objects.', L:'L2', why:'Newton’s 3rd law: the action acts on one object and the reaction acts on the other – never on the same object.'},
+ {b:'Friction always acts in the ', w:'opposite', e:' direction to the motion of an object.', L:'L3', why:'Friction opposes motion: if an object slides to the right, friction pushes to the left.'},
+ {b:'If a bar magnet is cut in half, each piece still has a ', w:'north', e:' pole and a south pole.', L:'L5', why:'You can never get a magnet with only one pole. Each piece becomes a new, smaller magnet with N and S.'},
+];
+/* Question 3 – Multiple choice (5 marks) */
+const Q3 = [
+ {q:'The rate at which an object’s velocity changes over time is called:', o:['speed','acceleration','displacement','inertia'], a:1, L:'L1',
+  why:'Acceleration is the change in velocity divided by time – speeding up, slowing down or changing direction.'},
+ {q:'The tendency of an object to resist any change in its motion is called:', o:['friction','weight','inertia','momentum'], a:2, L:'L2',
+  why:'Inertia is resistance to a change in motion. More mass means more inertia.'},
+ {q:'The force of gravity acting on the mass of an object is its:', o:['weight','mass','friction','energy'], a:0, L:'L3',
+  why:'Weight is a force – the pull of gravity on an object’s mass. Mass is only the amount of matter.'},
+ {q:'The energy an object has because it is moving is called:', o:['potential energy','gravitational potential energy','electric energy','kinetic energy'], a:3, L:'L3',
+  why:'Kinetic energy is the energy of motion. Potential energy is stored energy that depends on position.'},
+ {q:'The region of space around a charge where it can push or pull other charges is the:', o:['magnetic pole','electric field','field line','neutral zone'], a:1, L:'L4',
+  why:'That is the definition of an electric field. Field lines are only drawings that show the field.'},
+];
+/* Question 4 – Short answer (2 × 2 marks) */
+const Q4 = [
+ {tag:'Calculation', q:'A cyclist speeds up from 3 m/s to 15 m/s in 4 seconds. Calculate the acceleration of the cyclist. Show your work.', L:'L1',
+  model:'Acceleration = (final velocity − initial velocity) ÷ time = (15 m/s − 3 m/s) ÷ 4 s = 12 ÷ 4 = 3 m/s².',
+  crit:[['Uses the equation with the right numbers: (15 − 3) ÷ 4 = 12 ÷ 4', s=>/(15\s*[-−–]\s*3|12\s*(÷|\/|divided)\s*4)/.test(s)],
+        ['Correct answer with unit: 3 m/s²', s=>/(^|[^0-9.])3\s*(m\s*\/\s*s\s*(²|2|\^2|\/\s*s)|m\s*s-2|metres? per second (squared|per second)|meters? per second (squared|per second))/.test(s)]]},
+ {tag:'Explain with Newton’s third law', q:'A swimmer pushes backward on the pool wall with her feet and glides forward through the water. Use Newton’s third law to explain why she moves forward.', L:'L2',
+  model:'Her feet push backward on the wall (action force). The wall pushes back on her with an equal force in the opposite direction – forward (reaction force). This forward force makes her glide forward. The two forces act on different objects.',
+  crit:[['Action: her feet push backward on the wall', s=>/(push|force)/.test(s)&&/wall/.test(s)&&/(back|action)/.test(s)],
+        ['Reaction: the wall pushes her forward with an equal (and opposite) force', s=>/wall/.test(s)&&/(forward|reaction|opposite|equal)/.test(s)&&/(push|force)/.test(s)&&/(her|swimmer|she)/.test(s)]]},
+];
+
+/* Marks: the sheet prints no marks, so 1 mark per blank / choice and 2 per short answer = 20 */
+const SECTIONS = [
+ {n:1, title:'Fill in the Blanks', marks:6, skill:'Key vocabulary and calculations · word bank (4 extra)'},
+ {n:2, title:'Complete the Sentences', marks:5, skill:'Key vocabulary · word bank (3 extra)'},
+ {n:3, title:'Multiple Choice', marks:5, skill:'Concept check'},
+ {n:4, title:'Short Answer', marks:4, skill:'Calculation and scientific explanation'},
+];
+
+/* ================= KEY NOTES extras (Part 2 of the sheet) ================= */
+const EQUATIONS = [
+ ['Average speed','Speed = distance ÷ time','m/s (or km/h)','A runner covers 100 m in 20 s → 100 ÷ 20 = 5 m/s'],
+ ['Acceleration','Acceleration = (final velocity − initial velocity) ÷ time','m/s²','A car goes from 4 m/s to 16 m/s in 6 s → (16 − 4) ÷ 6 = 2 m/s²']];
+const REMEMBER = [
+ 'Distance–time graph: straight line = constant speed; steeper line = faster; flat line = not moving; curving upward = speeding up. Slope = speed.',
+ 'Speed–time graph: flat line = constant speed; rising line = speeding up. Slope = acceleration.',
+ 'Same force on two objects: the smaller mass gets the larger acceleration (Newton’s 2nd law).',
+ 'Action and reaction forces are equal in size, opposite in direction, and act on two different objects (Newton’s 3rd law).',
+ 'Lifting an object higher stores more gravitational potential energy; when it falls, potential energy changes into kinetic energy. Friction changes some of the energy into heat.',
+ 'The electric force is stronger with more charge and less distance. The magnetic force is stronger with a stronger magnet (more magnets) and less distance.'];
+
+/* ================= GAME BANKS ================= */
+/* motion graphs: [type 'dt'|'vt', shape, answer] */
+const G_GRAPH_OPTS = ['Not moving','Constant speed','Speeding up','Slowing down'];
+const G_GRAPHS = [
+ ['dt','flat','Not moving','On a distance–time graph a flat line means the distance is not changing: the object is not moving.'],
+ ['dt','line','Constant speed','A straight sloping line on a distance–time graph means constant speed.'],
+ ['dt','curveUp','Speeding up','A line that curves upward (gets steeper) means the object is speeding up.'],
+ ['dt','curveDown','Slowing down','A line that gets less steep means the object covers less distance each second: it is slowing down.'],
+ ['vt','flat','Constant speed','On a speed–time graph a flat line means the speed stays the same: constant speed.'],
+ ['vt','line','Speeding up','A rising line on a speed–time graph means the speed is increasing: speeding up.'],
+ ['vt','down','Slowing down','A falling line on a speed–time graph means the speed is decreasing.'],
+ ['vt','zero','Not moving','A flat line on zero speed means the object is not moving.']];
+const G_LAWS = [['1st law (inertia)','2nd law (F → a)','3rd law (action–reaction)'],[
+ ['Passengers lurch forward when a bus stops suddenly.','1st law (inertia)','Their bodies keep moving forward because of inertia.'],
+ ['A book stays on the table until someone pushes it.','1st law (inertia)','An object at rest stays at rest unless a net force acts on it.'],
+ ['A hockey puck keeps sliding across smooth ice.','1st law (inertia)','With almost no friction, the puck keeps moving in a straight line.'],
+ ['An empty shopping cart is easier to speed up than a full one.','2nd law (F → a)','Same force, smaller mass → larger acceleration.'],
+ ['Kicking a ball harder makes it speed up more.','2nd law (F → a)','Larger force → larger acceleration.'],
+ ['A truck needs a bigger engine force than a car to speed up the same amount.','2nd law (F → a)','Larger mass needs a larger force for the same acceleration.'],
+ ['A swimmer pushes back on the wall and glides forward.','3rd law (action–reaction)','The wall pushes back on the swimmer with an equal and opposite force.'],
+ ['A rocket pushes gas down and moves up.','3rd law (action–reaction)','The gas pushes the rocket up with an equal and opposite force.'],
+ ['When you jump off a small boat, the boat moves backward.','3rd law (action–reaction)','You push the boat back; the boat pushes you forward.'],
+ ['Your hand hurts when you punch a wall.','3rd law (action–reaction)','The wall pushes back on your hand with an equal force.']]];
+const G_FORCES = [['Gravity','Friction','Air resistance'],[
+ ['An apple falls from a tree.','Gravity'],['The Moon is pulled toward Earth.','Gravity'],['A ball thrown up comes back down.','Gravity'],['Your weight on a scale.','Gravity'],
+ ['A rolling ball slows down on carpet.','Friction'],['Rubbing your hands makes them warm.','Friction'],['Car brakes stop the wheels.','Friction'],['Shoes grip the floor when you walk.','Friction'],
+ ['A parachute slows a skydiver.','Air resistance'],['A flat sheet of paper falls slower than a crumpled one.','Air resistance'],['Cyclists crouch low to go faster.','Air resistance'],['A feather drifts slowly to the ground.','Air resistance']]];
+const G_MAGNETIC = [['Magnetic','Not magnetic'],[
+ ['Iron nail','Magnetic'],['Steel paper clip','Magnetic'],['Steel spoon','Magnetic'],['Iron filings','Magnetic'],['Steel scissors','Magnetic'],['Iron key','Magnetic'],
+ ['Aluminum can','Not magnetic'],['Copper wire','Not magnetic'],['Plastic ruler','Not magnetic'],['Wooden pencil','Not magnetic'],['Aluminum foil','Not magnetic'],['Copper coin','Not magnetic'],['Rubber eraser','Not magnetic'],['Glass marble','Not magnetic']]];
+/* attract or repel: [left, right, answer, why] */
+const G_PAIRS = [
+ ['+','+','Repel','Like charges repel.'],['−','−','Repel','Like charges repel.'],['+','−','Attract','Opposite charges attract.'],['−','+','Attract','Opposite charges attract.'],
+ ['N','N','Repel','Like poles repel.'],['S','S','Repel','Like poles repel.'],['N','S','Attract','Opposite poles attract.'],['S','N','Attract','Opposite poles attract.'],
+ ['Balloon that gained electrons','Hair that lost electrons','Attract','The balloon is negative and the hair is positive: opposite charges attract.'],
+ ['Two balloons both rubbed on hair','','Repel','Both balloons gained electrons, so both are negative: like charges repel.']];
+/* timed challenge / team battle: [question, options, answerIndex] */
+const G_BLITZ = [
+ ['Speed in a given direction is…',['acceleration','velocity','distance','inertia'],1],
+ ['A runner covers 100 m in 20 s. Speed?',['2 m/s','5 m/s','20 m/s','120 m/s'],1],
+ ['A car goes from 4 m/s to 16 m/s in 6 s. Acceleration?',['2 m/s²','3 m/s²','4 m/s²','12 m/s²'],0],
+ ['The total length of the path travelled is the…',['displacement','velocity','distance','momentum'],2],
+ ['A flat line on a distance–time graph means…',['constant speed','speeding up','not moving','slowing down'],2],
+ ['On a speed–time graph, a rising line means…',['speeding up','not moving','constant speed','slowing down'],0],
+ ['Resistance to a change in motion is…',['weight','inertia','friction','gravity'],1],
+ ['Same force, two carts. Which accelerates more?',['The full cart','The empty cart','Both the same','Neither'],1],
+ ['Action and reaction forces act on…',['the same object','two different objects','only moving objects','nothing'],1],
+ ['Mass and velocity together make…',['weight','friction','momentum','energy'],2],
+ ['The force of gravity on an object’s mass is its…',['weight','mass','inertia','speed'],0],
+ ['Friction acts…',['in the direction of motion','opposite to the motion','straight up','only in air'],1],
+ ['Friction changes motion energy into…',['heat','mass','light only','electric charge'],0],
+ ['Moving a ball to a higher shelf ______ its potential energy.',['decreases','does not change','increases','destroys'],2],
+ ['The energy of motion is…',['potential energy','kinetic energy','chemical energy','nuclear energy'],1],
+ ['An object that gains electrons becomes…',['positive','neutral','negative','magnetic'],2],
+ ['Like charges…',['attract','repel','do nothing','become neutral'],1],
+ ['Field lines close together show a…',['weak field','strong field','neutral object','north pole'],1],
+ ['Which force acts without touching?',['Friction','Air resistance','Magnetic force','A push by hand'],2],
+ ['Which material is magnetic?',['Aluminum','Copper','Steel','Plastic'],2],
+ ['Magnetic field lines go from…',['south to north','north to south','east to west','nowhere'],1],
+ ['A bar magnet cut in half gives…',['one N and one S piece','two magnets each with N and S','two north poles','no magnets'],1],
+ ['The electric force gets stronger with…',['less charge','more distance','more charge and less distance','less charge and more distance'],2],
+ ['Opposite poles…',['repel','attract','cancel out','spin'],1]];
+
+/* ================= Tiny 3D engine (Canvas 2D, no libraries) =================
+   orbit camera · mouse/touch drag rotate · wheel/pinch zoom · keyboard · reset · picking · labels */
+const V3 = {
+  add:(a,b)=>[a[0]+b[0],a[1]+b[1],a[2]+b[2]], sub:(a,b)=>[a[0]-b[0],a[1]-b[1],a[2]-b[2]],
+  mul:(a,s)=>[a[0]*s,a[1]*s,a[2]*s], dot:(a,b)=>a[0]*b[0]+a[1]*b[1]+a[2]*b[2],
+  cross:(a,b)=>[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]],
+  len:a=>Math.hypot(a[0],a[1],a[2]), norm:a=>{const l=Math.hypot(a[0],a[1],a[2])||1;return [a[0]/l,a[1]/l,a[2]/l]},
+  lerp:(a,b,t)=>[a[0]+(b[0]-a[0])*t,a[1]+(b[1]-a[1])*t,a[2]+(b[2]-a[2])*t]
+};
+function hexRgb(h){h=h.replace('#','');return [parseInt(h.slice(0,2),16),parseInt(h.slice(2,4),16),parseInt(h.slice(4,6),16)]}
+function mixRgb(a,b,t){return [a[0]+(b[0]-a[0])*t,a[1]+(b[1]-a[1])*t,a[2]+(b[2]-a[2])*t]}
+function rgbStr(c,a){return a==null||a>=1?`rgb(${c[0]|0},${c[1]|0},${c[2]|0})`:`rgba(${c[0]|0},${c[1]|0},${c[2]|0},${a})`}
+function heatColor(t){ // 0 cold blue -> 1 hot red
+  t=Math.max(0,Math.min(1,t));
+  const stops=[[40,110,230],[70,190,230],[250,215,70],[245,130,40],[220,40,40]];
+  const s=t*(stops.length-1),i=Math.min(stops.length-2,Math.floor(s));return mixRgb(stops[i],stops[i+1],s-i);
+}
+
+class View3D {
+  constructor(canvas, cam){
+    this.cv=canvas; this.ctx=canvas.getContext('2d');
+    this.home={yaw:cam.yaw??0.6,pitch:cam.pitch??0.35,dist:cam.dist??10,target:cam.target||[0,0,0]};
+    this.minD=cam.min??3; this.maxD=cam.max??30; this.reset();
+    this.prims=[]; this.labels=[]; this.showLabels=true; this.light=V3.norm([-0.5,0.8,0.6]);
+    this.onPick=null; this.selected=null; this.ptrs=new Map(); this.moved=0; this.autoRotate=0;
+    this.bg=null; this._bind(); this.resize();
+    this.ro=new ResizeObserver(()=>this.resize()); this.ro.observe(canvas);
+  }
+  reset(){const h=this.home;this.yaw=h.yaw;this.pitch=h.pitch;this.dist=h.dist;this.target=h.target.slice()}
+  resize(){
+    const r=this.cv.getBoundingClientRect(), d=Math.min(2,window.devicePixelRatio||1);
+    this.W=Math.max(1,r.width); this.H=Math.max(1,r.height);
+    this.cv.width=Math.round(this.W*d); this.cv.height=Math.round(this.H*d); this.ctx.setTransform(d,0,0,d,0,0);
+  }
+  _bind(){
+    const c=this.cv; c.tabIndex=0; c.style.touchAction='none';
+    c.addEventListener('pointerdown',e=>{try{c.setPointerCapture(e.pointerId)}catch(_){}this.ptrs.set(e.pointerId,{x:e.clientX,y:e.clientY});this.moved=0;
+      if(this.ptrs.size===2){const p=[...this.ptrs.values()];this.pinch=Math.hypot(p[0].x-p[1].x,p[0].y-p[1].y)}});
+    c.addEventListener('pointermove',e=>{const p=this.ptrs.get(e.pointerId);if(!p)return;
+      const dx=e.clientX-p.x, dy=e.clientY-p.y; p.x=e.clientX; p.y=e.clientY; this.moved+=Math.abs(dx)+Math.abs(dy);
+      if(this.ptrs.size===1){this.yaw-=dx*0.008;this.pitch=Math.max(-1.45,Math.min(1.45,this.pitch+dy*0.008))}
+      else if(this.ptrs.size===2){const q=[...this.ptrs.values()],d=Math.hypot(q[0].x-q[1].x,q[0].y-q[1].y);
+        if(this.pinch){this.zoom(this.pinch/d)} this.pinch=d}});
+    const up=e=>{const was=this.ptrs.has(e.pointerId);this.ptrs.delete(e.pointerId);if(this.ptrs.size<2)this.pinch=0;
+      if(was&&this.moved<6&&e.type==='pointerup'){const r=c.getBoundingClientRect();this.pick(e.clientX-r.left,e.clientY-r.top)}};
+    c.addEventListener('pointerup',up); c.addEventListener('pointercancel',up);
+    c.addEventListener('wheel',e=>{e.preventDefault();this.zoom(e.deltaY>0?1.1:0.9)},{passive:false});
+    c.addEventListener('keydown',e=>{const k=e.key;let h=1;
+      if(k==='ArrowLeft')this.yaw+=0.1;else if(k==='ArrowRight')this.yaw-=0.1;
+      else if(k==='ArrowUp')this.pitch=Math.min(1.45,this.pitch+0.08);else if(k==='ArrowDown')this.pitch=Math.max(-1.45,this.pitch-0.08);
+      else if(k==='+'||k==='=')this.zoom(0.9);else if(k==='-'||k==='_')this.zoom(1.1);else if(k==='r'||k==='R')this.reset();else h=0;
+      if(h)e.preventDefault()});
+  }
+  zoom(f){this.dist=Math.max(this.minD,Math.min(this.maxD,this.dist*f))}
+  _cam(){
+    const cp=Math.cos(this.pitch), eye=[this.target[0]+this.dist*cp*Math.sin(this.yaw),this.target[1]+this.dist*Math.sin(this.pitch),this.target[2]+this.dist*cp*Math.cos(this.yaw)];
+    const f=V3.norm(V3.sub(this.target,eye)), r=V3.norm(V3.cross(f,[0,1,0])), u=V3.cross(r,f);
+    this.eye=eye;this.f=f;this.r=r;this.u=u;this.F=this.H*0.5/Math.tan(0.45);
+  }
+  proj(p){const d=V3.sub(p,this.eye), z=V3.dot(d,this.f); if(z<0.05)return null;
+    return {x:this.W/2+V3.dot(d,this.r)*this.F/z, y:this.H/2-V3.dot(d,this.u)*this.F/z, z, s:this.F/z}}
+  /* ---- primitives (collected per frame, then depth-sorted) ---- */
+  begin(){this._cam();this.prims.length=0;this.labels.length=0}
+  sphere(c,r,col,o={}){const p=this.proj(c);if(!p)return;this.prims.push({k:'s',p,r:r*p.s,col,z:p.z,o})}
+  face(pts,col,o={}){
+    const n=V3.norm(V3.cross(V3.sub(pts[1],pts[0]),V3.sub(pts[2],pts[0])));
+    if(!o.ds && V3.dot(n,V3.sub(this.eye,pts[0]))<0) return;
+    const pp=[];let z=0;for(const q of pts){const p=this.proj(q);if(!p)return;pp.push(p);z+=p.z}
+    let lit=Math.abs(V3.dot(n,this.light)); lit=(o.flat?1:0.55+0.45*lit);
+    this.prims.push({k:'f',pp,col,lit,z:z/pts.length+(o.bias||0),o});
+  }
+  line(a,b,col,w=1.5,o={}){const p=this.proj(a),q=this.proj(b);if(!p||!q)return;this.prims.push({k:'l',p,q,col,w,z:(p.z+q.z)/2+(o.bias||0),o})}
+  label(pos,text,o={}){if(!this.showLabels&&!o.always)return;const p=this.proj(pos);if(p)this.labels.push({p,text,o})}
+  draw(){
+    const g=this.ctx; g.clearRect(0,0,this.W,this.H); if(this.bg)this.bg(g,this.W,this.H);
+    this.prims.sort((a,b)=>b.z-a.z);
+    for(const P of this.prims){
+      const a=P.o.alpha??1, sel=this.selected&&P.o.id&&P.o.id===this.selected;
+      if(P.k==='f'){
+        g.beginPath();g.moveTo(P.pp[0].x,P.pp[0].y);for(let i=1;i<P.pp.length;i++)g.lineTo(P.pp[i].x,P.pp[i].y);g.closePath();
+        const c=P.col.map(v=>v*P.lit); g.fillStyle=rgbStr(sel?mixRgb(c,[255,214,90],0.45):c,a); g.fill();
+        if(P.o.edge){g.strokeStyle=P.o.edge;g.lineWidth=P.o.ew||1;g.stroke()}else if(a>=1){g.strokeStyle=rgbStr(c,a);g.lineWidth=0.6;g.stroke()}
+      } else if(P.k==='s'){
+        const {x,y}=P.p, r=Math.max(0.6,P.r);
+        if(P.o.glow){const gr=g.createRadialGradient(x,y,0,x,y,r*2.4);gr.addColorStop(0,rgbStr(P.col,0.9*a));gr.addColorStop(0.4,rgbStr(P.col,0.35*a));gr.addColorStop(1,rgbStr(P.col,0));g.fillStyle=gr;g.beginPath();g.arc(x,y,r*2.4,0,7);g.fill()}
+        const gr=g.createRadialGradient(x-r*0.35,y-r*0.4,r*0.1,x,y,r); const c=P.col;
+        gr.addColorStop(0,rgbStr(mixRgb(c,[255,255,255],0.55),a));gr.addColorStop(0.7,rgbStr(c,a));gr.addColorStop(1,rgbStr(c.map(v=>v*0.55),a));
+        g.fillStyle=gr;g.beginPath();g.arc(x,y,r,0,7);g.fill();
+        if(sel){g.strokeStyle='#ffd65a';g.lineWidth=3;g.stroke()}
+      } else {g.strokeStyle=rgbStr(P.col,a);g.lineWidth=P.w*(P.o.scale?P.p.s*0.05:1);g.lineCap='round';g.beginPath();g.moveTo(P.p.x,P.p.y);g.lineTo(P.q.x,P.q.y);g.stroke()}
+    }
+    if(this.after)this.after(g);
+    g.font='600 13px Lexend, system-ui, sans-serif'; g.textBaseline='middle';
+    for(const L of this.labels){
+      const dx=L.o.dx??0, dy=L.o.dy??-26, x=L.p.x+dx, y=L.p.y+dy, w=g.measureText(L.text).width+16;
+      g.strokeStyle='rgba(20,30,40,.55)';g.lineWidth=1.2;g.beginPath();g.moveTo(L.p.x,L.p.y);g.lineTo(x,y);g.stroke();
+      g.fillStyle=L.o.bg||'rgba(255,255,255,.94)';g.beginPath();g.roundRect(x-w/2,y-12,w,24,12);g.fill();
+      g.strokeStyle=L.o.col||'#1b2a33';g.lineWidth=1.5;g.stroke();g.fillStyle=L.o.col||'#13212b';g.textAlign='center';g.fillText(L.text,x,y+1);
+    }
+    g.textAlign='start';
+  }
+  pick(x,y){
+    for(let i=this.prims.length-1;i>=0;i--){const P=this.prims[i];if(!P.o.id)continue;
+      if(P.k==='s'){if(Math.hypot(P.p.x-x,P.p.y-y)<=Math.max(P.r,8)){this._sel(P.o.id,{x,y});return}}
+      else if(P.k==='f'){if(inPoly(P.pp,x,y)){this._sel(P.o.id,{x,y});return}}}
+    if(this.pickFallback){const id=this.pickFallback(x,y);if(id){this._sel(id,{x,y});return}}
+    this.selected=null; this.onPick&&this.onPick(null);
+  }
+  _sel(id,pt){this.selected=id;this.onPick&&this.onPick(id,pt)}
+}
+function inPoly(pp,x,y){let c=false;for(let i=0,j=pp.length-1;i<pp.length;j=i++){const a=pp[i],b=pp[j];
+  if(((a.y>y)!==(b.y>y))&&(x<(b.x-a.x)*(y-a.y)/(b.y-a.y)+a.x))c=!c}return c}
+/* mesh helpers */
+function boxFaces(v,c,s,col,o){ // center, size [sx,sy,sz]
+  const [x,y,z]=c,[a,b,d]=s.map(t=>t/2), P=(i,j,k)=>[x+i*a,y+j*b,z+k*d];
+  const F=[[P(-1,-1,1),P(1,-1,1),P(1,1,1),P(-1,1,1)],[P(1,-1,-1),P(-1,-1,-1),P(-1,1,-1),P(1,1,-1)],[P(-1,1,1),P(1,1,1),P(1,1,-1),P(-1,1,-1)],
+           [P(-1,-1,-1),P(1,-1,-1),P(1,-1,1),P(-1,-1,1)],[P(1,-1,1),P(1,-1,-1),P(1,1,-1),P(1,1,1)],[P(-1,-1,-1),P(-1,-1,1),P(-1,1,1),P(-1,1,-1)]];
+  for(const f of F)v.face(f,col,o);
+}
+function boxEdges(v,c,s,col,w=1.5){const [x,y,z]=c,[a,b,d]=s.map(t=>t/2);
+  const C=[];for(const i of[-1,1])for(const j of[-1,1])for(const k of[-1,1])C.push([x+i*a,y+j*b,z+k*d]);
+  const E=[[0,1],[2,3],[4,5],[6,7],[0,2],[1,3],[4,6],[5,7],[0,4],[1,5],[2,6],[3,7]];for(const [i,j] of E)v.line(C[i],C[j],col,w,{bias:-0.01})}
+function cylFaces(v,c,r,h,n,col,o={},open=false){ // side faces (+ top unless open)
+  const [x,y,z]=c;for(let i=0;i<n;i++){const a1=i/n*6.2832,a2=(i+1)/n*6.2832;
+    const p1=[x+r*Math.cos(a1),y,z+r*Math.sin(a1)],p2=[x+r*Math.cos(a2),y,z+r*Math.sin(a2)];
+    v.face([p2,p1,[p1[0],y+h,p1[2]],[p2[0],y+h,p2[2]]],typeof col==='function'?col(i):col,o)}
+  if(!open){const top=[];for(let i=n-1;i>=0;i--){const a=i/n*6.2832;top.push([x+r*Math.cos(a),y+h,z+r*Math.sin(a)])}v.face(top,o.topCol||col,Object.assign({},o,{ds:true}))}
+}
+
+/* ================= LAB MODULES (Grade 8: motion, forces, energy, electricity, magnetism) ================= */
+const rnd=(a,b)=>a+Math.random()*(b-a);
+const clamp=(x,a,b)=>Math.max(a,Math.min(b,x));
+function sliderHTML(id,label,min,max,step,val,unit=''){return `<label class="sl"><span>${label} <b id="${id}-v">${val}${unit}</b></span><input id="${id}" type="range" min="${min}" max="${max}" step="${step}" value="${val}"></label>`}
+function bindSlider(root,id,unit,fn,fmt=v=>v){const el=root.querySelector('#'+id),o=root.querySelector('#'+id+'-v');const h=()=>{o.textContent=fmt(+el.value)+unit;fn(+el.value)};el.addEventListener('input',h);return el}
+function runBtns(start='Start'){return `<div class="row"><button class="btn pri" data-run="start">${start}</button><button class="btn" data-run="pause">Pause</button><button class="btn" data-run="reset">Reset</button></div>`}
+function bindRun(root,m){root.querySelectorAll('[data-run]').forEach(b=>b.onclick=()=>{const k=b.dataset.run;if(k==='start'){if(m.done)m.init();m.running=true}else if(k==='pause')m.running=false;else{m.init();m.running=false}})}
+const bar=(lab,val,max,col,unit='J')=>`<div class="mbar"><span>${lab}</span><i><b style="width:${clamp(val/max*100,0,100).toFixed(1)}%;background:${col}"></b></i><em>${val.toFixed(1)} ${unit}</em></div>`;
+function segHTML(m,opts){return `<div class="seg">${opts.map(([k,t])=>`<button class="chip ${m.mode===k?'on':''}" data-m="${k}">${t}</button>`).join('')}</div><div id="m-ctl"></div>`}
+function bindSeg(r,m){r.querySelectorAll('[data-m]').forEach(b=>b.onclick=()=>{m.mode=b.dataset.m;m.running=false;m.init();r.querySelectorAll('[data-m]').forEach(x=>x.classList.toggle('on',x===b));m.ctl(r.querySelector('#m-ctl'));lab.v&&lab.mod===m&&(lab.v.selected=null)});m.ctl(r.querySelector('#m-ctl'))}
+/* 3D arrow drawn with lines; head turned toward the camera */
+function arrow(v,a,dir,len,col,w=4,o={}){if(Math.abs(len)<0.02)return;const d=V3.norm(dir),b=V3.add(a,V3.mul(d,len));v.line(a,b,col,w,o);
+ let s=V3.cross(d,v.f||[0,0,1]);if(V3.len(s)<1e-3)s=[0,1,0];s=V3.norm(s);const hl=Math.min(0.35,Math.abs(len)*0.4),back=V3.sub(b,V3.mul(d,hl*Math.sign(len)));
+ v.line(b,V3.add(back,V3.mul(s,hl*0.6)),col,w,o);v.line(b,V3.sub(back,V3.mul(s,hl*0.6)),col,w,o);return b}
+function floorGrid(v,x0,x1,z0,z1,st=1,col=[205,214,219]){for(let x=x0;x<=x1+1e-6;x+=st)v.line([x,0,z0],[x,0,z1],col,1,{bias:60});for(let z=z0;z<=z1+1e-6;z+=st)v.line([x0,0,z],[x1,0,z],col,1,{bias:60})}
+function signsAfter(v,g,list){g.save();g.textAlign='center';g.textBaseline='middle';for(const s of list){const p=v.proj(s.p);if(!p)continue;g.font=`700 ${Math.max(10,Math.round((s.size||0.3)*p.s*1.3))}px Lexend,system-ui,sans-serif`;g.fillStyle=s.col||'#fff';g.fillText(s.t,p.x,p.y+1)}g.restore()}
+/* a simple graph as an SVG string: pts [[x,y]] */
+function graphSVG(pts,xmax,ymax,xl,yl,col,title){const W=300,H=140,L=38,B=26,X=x=>L+(W-L-8)*x/xmax,Y=y=>H-B-(H-B-14)*y/ymax;
+ const pl=pts.map(p=>X(p[0]).toFixed(1)+','+Y(p[1]).toFixed(1)).join(' ');
+ return `<svg viewBox="0 0 ${W} ${H}" class="gsv" role="img" aria-label="${title}"><text x="${L}" y="11" font-size="11" font-weight="600" fill="currentColor">${title}</text>
+ <line x1="${L}" y1="${H-B}" x2="${W-6}" y2="${H-B}" stroke="currentColor" opacity=".5"/><line x1="${L}" y1="14" x2="${L}" y2="${H-B}" stroke="currentColor" opacity=".5"/>
+ <text x="${L-4}" y="${Y(ymax)+4}" font-size="10" text-anchor="end" fill="currentColor">${+ymax.toFixed(0)}</text><text x="${L-4}" y="${H-B+4}" font-size="10" text-anchor="end" fill="currentColor">0</text>
+ <text x="${W-8}" y="${H-6}" font-size="10" text-anchor="end" fill="currentColor">${xl} →</text><text x="${L+4}" y="${H-6}" font-size="10" fill="currentColor">0</text><text x="4" y="${(H-B)/2+14}" font-size="10" fill="currentColor" transform="rotate(-90 9 ${(H-B)/2+10})">${yl}</text>
+ ${pts.length>1?`<polyline points="${pl}" fill="none" stroke="${col}" stroke-width="2.6" stroke-linejoin="round"/>`:''}</svg>`}
+
+/* ---------- field lines for point sources on the x-axis (axially symmetric) ---------- */
+function fieldAt(src,x,r){let ex=0,er=0;for(const [sx,q] of src){const dx=x-sx,d2=dx*dx+r*r+1e-4,d3=d2*Math.sqrt(d2);ex+=q*dx/d3;er+=q*r/d3}return [ex,er]}
+function traceField(src,per=6,box=7){const lines=[],pos=src.filter(s=>s[1]>0),neg=src.filter(s=>s[1]<0),sp=pos.reduce((a,s)=>a+s[1],0),sn=-neg.reduce((a,s)=>a+s[1],0);
+ const run=(s,dir)=>{const n=Math.max(2,Math.round(Math.abs(s[1])*per));for(let i=0;i<n;i++){const a=(i+0.5)/n*2*Math.PI;let x=s[0]+0.22*Math.cos(a),r=0.22*Math.sin(a);const pts=[[x,r]];let end=null;
+   for(let k=0;k<420;k++){let [ex,er]=fieldAt(src,x,r);const m=Math.hypot(ex,er)||1;x+=dir*0.05*ex/m;r+=dir*0.05*er/m;if(k%2)pts.push([x,r]);
+    if(Math.abs(x)>box||Math.abs(r)>box*0.75)break;let hit=false;for(const t of src)if(t!==s&&Math.hypot(x-t[0],r)<0.18){hit=t;break}if(hit){pts.push([hit[0],0]);end=hit;break}}
+   if(dir<0&&end&&end[1]>0)continue;lines.push({pts,dir})}};
+ pos.forEach(s=>run(s,1));if(sn>sp||!pos.length)neg.forEach(s=>run(s,-1));return lines}
+function drawField(v,lines,o){const ax=o.y||0,phis=o.phis||[0,Math.PI/3,2*Math.PI/3],col=o.col||[123,79,214];
+ for(const L of lines)for(const ph of phis){const c=Math.cos(ph),s=Math.sin(ph),P=p=>[p[0],ax+p[1]*c,p[1]*s];
+  for(let i=1;i<L.pts.length;i++)v.line(P(L.pts[i-1]),P(L.pts[i]),col,o.w||1.6,{alpha:o.alpha??0.75,bias:o.bias||0});
+  const m=L.pts.length>>1;if(m>2&&o.arrows!==false){const a=P(L.pts[m-1]),b=P(L.pts[m+1]),d=V3.sub(b,a);const dd=V3.norm(L.dir>0?d:V3.mul(d,-1));let sd=V3.norm(V3.cross(dd,v.f));v.line(P(L.pts[m]),V3.add(V3.sub(P(L.pts[m]),V3.mul(dd,0.2)),V3.mul(sd,0.12)),col,2,{alpha:0.9});v.line(P(L.pts[m]),V3.sub(V3.sub(P(L.pts[m]),V3.mul(dd,0.2)),V3.mul(sd,0.12)),col,2,{alpha:0.9})}}}
+
+/* ---------- models ---------- */
+function carModel(v,x,y,z,col,id,dir=1){boxFaces(v,[x,y+0.38,z],[1.6,0.42,0.8],col,{id});boxFaces(v,[x-0.12*dir,y+0.76,z],[0.8,0.36,0.7],mixRgb(col,[255,255,255],0.35),{id});
+ for(const dx of[-0.5,0.5])for(const dz of[-0.42,0.42])boxFaces(v,[x+dx,y+0.17,z+dz],[0.36,0.34,0.12],[40,44,50],{id})}
+function cartModel(v,x,z,col,id,cargo=0){boxFaces(v,[x,0.42,z],[1.4,0.22,0.9],col,{id});for(const dx of[-0.45,0.45])for(const dz of[-0.47,0.47])boxFaces(v,[x+dx,0.16,z+dz],[0.3,0.3,0.08],[40,44,50],{id});
+ for(let i=0;i<cargo;i++){const cx=x-0.35+(i%2)*0.7,cy=0.73+Math.floor(i/4)*0.4,cz=z+((i>>1)%2?0.22:-0.22);boxFaces(v,[cx,cy,cz],[0.6,0.38,0.4],[176,132,72],{id})}}
+function personModel(v,x,z,col,id,h=1){cylFaces(v,[x,0.1,z],0.28*h,1.0*h,10,col,{id});v.sphere([x,1.32*h,z],0.24*h,[238,196,160],{id});boxFaces(v,[x,0.05,z],[0.5,0.1,0.3],[60,60,70],{id})}
+
+/* ---------- A. MOTION: distance, displacement, speed, velocity, acceleration, graphs ---------- */
+const LabMotion={id:'motion',title:'Motion and graphs',L:'L1',cam:{yaw:0.22,pitch:0.5,dist:14.5,target:[0,0,0],min:6,max:34},
+ intro:'A car drives along a 100 m road. Choose how it moves and watch its distance–time and speed–time graphs being drawn live.',
+ mode:'const',vset:6,aset:1.5,
+ init(){this.t=0;this.pos=0;this.dist=0;this.dir=1;this.v=this.mode==='slow'?12:this.mode==='const'||this.mode==='trip'?(this.mode==='trip'?8:this.vset):0;this.hist=[[0,0,this.v]];this.done=false;this.phase=0},
+ step(dt){if(!this.running||this.done)return;const n=4,h=dt/n;
+  for(let i=0;i<n;i++){const m=this.mode;
+   if(m==='stop')this.v=0;else if(m==='const')this.v=this.vset;else if(m==='accel')this.v+=this.aset*h;else if(m==='slow')this.v=Math.max(0,this.v-1.2*h);
+   else if(m==='trip'){this.v=8;if(this.phase===0&&this.pos>=60){this.pos=60;this.phase=1;this.dir=-1}}
+   this.pos+=this.dir*this.v*h;this.dist+=this.v*h;this.t+=h;
+   if(m==='trip'&&this.phase===1&&this.pos<=40){this.pos=40;this.v=0;this.done=true}
+   if(this.pos>=100){this.pos=100;this.done=true}if(this.t>=20){this.done=true}if(m==='slow'&&this.v<=0){this.v=0}
+   if(this.done){this.running=false;break}}
+  const l=this.hist[this.hist.length-1];if(this.t-l[0]>=0.2||this.done)this.hist.push([this.t,this.dist,this.done&&this.mode!=='slow'?(this.mode==='trip'?0:this.v):this.v])},
+ X(p){return -10+p*0.2},
+ render(v){floorGrid(v,-12,12,-5,5,1);
+  v.face([[-10.6,0.01,1.1],[10.6,0.01,1.1],[10.6,0.01,-1.1],[-10.6,0.01,-1.1]],[70,76,84],{ds:true,id:'road',flat:true,bias:40});
+  for(let p=0;p<100;p+=5)v.line([this.X(p)+0.2,0.03,0],[this.X(p)+0.6,0.03,0],[250,250,250],3,{bias:-0.01});
+  for(let p=0;p<=100;p+=10){v.line([this.X(p),0,-1.25],[this.X(p),0.7,-1.25],[90,90,95],2);if(p%50===0)v.label([this.X(p),0.7,-1.25],p+' m',{dy:-16,col:'#0b3a66'})}
+  if(this.mode==='trip'){for(const [p,t,c] of[[0,'Start',[24,128,74]],[40,'Finish (40 m)',[198,47,47]]]){v.line([this.X(p),0,1.3],[this.X(p),1.6,1.3],[60,60,60],2);v.face([[this.X(p),1.6,1.3],[this.X(p)+0.7,1.4,1.3],[this.X(p),1.2,1.3]],c,{ds:true});}
+   v.label([this.X(40),1.6,1.3],'Finish',{dy:-18,col:'#a02020'});if(this.pos>0.5)arrow(v,[this.X(0),0.25,1.7],[1,0,0],this.pos*0.2,[24,128,74],5),v.label([this.X(this.pos/2),0.25,1.7],'displacement '+this.pos.toFixed(0)+' m east',{dy:24,col:'#14653a'})}
+  const x=this.X(this.pos);carModel(v,x,0,0,[31,120,209],'car',this.dir);
+  if(this.v>0.05){arrow(v,[x,1.25,0],[this.dir,0,0],0.25+this.v*0.12,[232,89,12],5);v.label([x+this.dir*(0.25+this.v*0.12),1.25,0],'velocity',{dy:-18,dx:this.dir*20,col:'#a03c00'})}},
+ ui(){return segHTML(this,[['stop','Stopped'],['const','Constant speed'],['accel','Speeding up'],['slow','Slowing down'],['trip','There and back']])},
+ bind(r){bindSeg(r,this)},
+ ctl(c){let s='';if(this.mode==='const')s=sliderHTML('mo-v','Speed',2,12,1,this.vset,' m/s');if(this.mode==='accel')s=sliderHTML('mo-a','Acceleration',0.5,3,0.5,this.aset,' m/s²');
+  if(this.mode==='trip')s='<p class="note">The car drives 60 m east, turns round and drives 20 m back west. Compare the <b>distance</b> with the <b>displacement</b>.</p>';
+  if(this.mode==='stop')s='<p class="note">A car that is not moving: watch the graphs stay flat.</p>';
+  c.innerHTML=s+runBtns()+'<div id="mo-g"></div>';
+  if(this.mode==='const')bindSlider(c,'mo-v',' m/s',v=>{this.vset=v;this.init();this.running=false});if(this.mode==='accel')bindSlider(c,'mo-a',' m/s²',v=>{this.aset=v;this.init();this.running=false});bindRun(c,this)},
+ readout(){const t=this.t,avg=t>0?this.dist/t:0,acc=this.mode==='accel'?this.aset:this.mode==='slow'&&this.v>0?-1.2:0;
+  const g=document.getElementById('mo-g');if(g){const tm=Math.max(10,Math.ceil(t/5)*5),dm=Math.max(20,Math.ceil(this.dist/20)*20),vm=Math.max(12,Math.ceil(Math.max(...this.hist.map(h=>h[2]))/4)*4);
+   g.innerHTML=`<div class="g2">${graphSVG(this.hist.map(h=>[h[0],h[1]]),tm,dm,'time (s)','distance (m)','#1F78D1','Distance–time graph')}${graphSVG(this.hist.map(h=>[h[0],h[2]]),tm,vm,'time (s)','speed (m/s)','#E8590C','Speed–time graph')}</div>`}
+  const tip={stop:'Flat line on both graphs: the car is not moving.',const:'Distance–time: a straight sloping line. Speed–time: a flat line. That means constant speed.',accel:'Distance–time: a line that curves upward. Speed–time: a rising line. The car is speeding up (accelerating).',
+   slow:'Distance–time: the line gets less steep. Speed–time: a falling line. The car is slowing down.',trip:this.done?`Distance travelled = <b>${this.dist.toFixed(0)} m</b>, but displacement = <b>${this.pos.toFixed(0)} m east</b> (start to finish in a straight line).`:'Distance counts every metre of the path. Displacement is only the straight line from start to finish, with a direction.'}[this.mode];
+  return `<table class="mini"><tr><td>Time</td><td><b>${t.toFixed(1)} s</b></td><td>Distance</td><td><b>${this.dist.toFixed(1)} m</b></td></tr>
+   <tr><td>Speed now (instantaneous)</td><td><b>${this.v.toFixed(1)} m/s</b></td><td>Average speed</td><td><b>${avg.toFixed(1)} m/s</b></td></tr>
+   <tr><td>Velocity</td><td><b>${this.v.toFixed(1)} m/s ${this.v>0.05?(this.dir>0?'east':'west'):''}</b></td><td>Acceleration</td><td><b>${acc} m/s²</b></td></tr></table>
+   <p class="note">${tip}${t>0?` Average speed = ${this.dist.toFixed(1)} m ÷ ${t.toFixed(1)} s = ${avg.toFixed(1)} m/s.`:''}</p>`},
+ pick(id){if(id==='car')return `<b>The car</b> has travelled ${this.dist.toFixed(1)} m in ${this.t.toFixed(1)} s. Its speedometer shows its instantaneous speed: ${this.v.toFixed(1)} m/s.`;
+  if(id==='road')return '<b>The road</b> is 100 m long with a post every 10 m. Distance = how far along the path the car has gone.';return ''}};
+
+/* ---------- B. NEWTON'S LAWS: inertia, F = m·a, action–reaction ---------- */
+const LabNewton={id:'newton',title:'Newton’s laws',L:'L2',cam:{yaw:0.3,pitch:0.45,dist:15,target:[0,0.4,0],min:5,max:30},
+ intro:'Push carts and skaters. See how force and mass change acceleration, why objects keep moving, and why every push has an equal push back.',
+ mode:'second',F:10,mA:2,mB:6,sF:200,sA:40,sB:80,v0:4,fric:false,
+ init(){this.t=0;this.done=false;if(this.mode==='second'){this.c=[{x:-7,v:0,m:this.mA},{x:-7,v:0,m:this.mB}]}
+  else if(this.mode==='third'){this.s=[{x:-0.55,v:0,m:this.sA},{x:0.55,v:0,m:this.sB}];this.pushT=0}
+  else{this.p={x:-8,v:this.v0};this.laps=0}},
+ step(dt){if(!this.running||this.done)return;this.t+=dt;
+  if(this.mode==='second'){for(const c of this.c){if(c.x<7){c.v+=this.F/c.m*dt;c.x=Math.min(7,c.x+c.v*dt)}}if(this.c.every(c=>c.x>=7)){this.done=true;this.running=false}}
+  else if(this.mode==='third'){if(this.pushT<0.4){this.pushT+=dt;for(const [i,s] of this.s.entries()){s.v+=(i?1:-1)*this.sF/s.m*dt}}
+   for(const s of this.s){s.v-=Math.sign(s.v)*Math.min(Math.abs(s.v),0.08*dt);s.x+=s.v*dt;if(Math.abs(s.x)>8){s.x=Math.sign(s.x)*8;s.v=0}}if(this.pushT>=0.4&&this.s.every(s=>Math.abs(s.v)<0.01||Math.abs(s.x)>=8)){this.done=true;this.running=false}}
+  else{const p=this.p;if(this.fric){p.v=Math.max(0,p.v-1.5*dt)}p.x+=p.v*dt;if(p.x>8){p.x=-8;this.laps++}if(p.v<=0){this.done=true;this.running=false}}},
+ render(v){floorGrid(v,-9,9,-4,4,1);
+  if(this.mode==='second'){for(const [i,c] of this.c.entries()){const z=i?1.3:-1.3;v.face([[-8,0.02,z+0.6],[8,0.02,z+0.6],[8,0.02,z-0.6],[-8,0.02,z-0.6]],[226,222,214],{ds:true,flat:true,bias:40});
+    v.line([7.7,0,z-0.7],[7.7,0,z+0.7],[198,47,47],4);cartModel(v,c.x,z,i?[232,89,12]:[31,120,209],'cart'+i,i?Math.round((c.m-1)/1):0);
+    arrow(v,[c.x-1.9,0.45,z],[1,0,0],0.6+this.F*0.05,[198,47,47],5);v.label([c.x-1.6,0.45,z],`${this.F} N`,{dy:-20,col:'#a02020'});
+    v.label([c.x,0.9+(i?0.8:0),z],`${i?'Full':'Empty'} cart: ${c.m} kg`,{dy:-22})}
+   v.label([7.7,0,0],'Finish',{dy:-14,col:'#a02020'})}
+  else if(this.mode==='third'){v.face([[-9,0.01,2],[9,0.01,2],[9,0.01,-2],[-9,0.01,-2]],[214,236,246],{ds:true,flat:true,id:'ice',bias:40});
+   const [A,B]=this.s;personModel(v,A.x-0.15,0,[31,120,209],'skA',0.85+A.m/400);personModel(v,B.x+0.15,0,[232,89,12],'skB',0.85+B.m/400);
+   v.label([A.x,1.9,0],`Skater A: ${A.m} kg`,{dy:-18,dx:-30});v.label([B.x,1.9,0],`Skater B: ${B.m} kg`,{dy:-18,dx:30});
+   if(this.running&&this.pushT<0.4||!this.running&&this.t===0){const L=0.5+this.sF/250;arrow(v,[B.x,0.9,0.4],[1,0,0],L,[198,47,47],5);arrow(v,[A.x,0.9,0.4],[-1,0,0],L,[123,79,214],5);
+    v.label([B.x+L,0.9,0.4],'A pushes B',{dy:-18,col:'#a02020',dx:20});v.label([A.x-L,0.9,0.4],'B pushes A',{dy:-18,col:'#5530a8',dx:-20})}
+   for(const [i,s] of this.s.entries())if(Math.abs(s.v)>0.02)arrow(v,[s.x,0.2,-0.8],[Math.sign(s.v),0,0],Math.abs(s.v)*0.6,[24,128,74],4)}
+  else{const surf=this.fric?[196,170,130]:[214,236,246];v.face([[-8.6,0.01,1.4],[8.6,0.01,1.4],[8.6,0.01,-1.4],[-8.6,0.01,-1.4]],surf,{ds:true,flat:true,id:'surf',bias:40});
+   cylFaces(v,[this.p.x,0.02,0],0.45,0.25,16,[30,34,40],{id:'puck'});if(this.p.v>0.02)arrow(v,[this.p.x+0.6,0.15,0],[1,0,0],0.3+this.p.v*0.15,[24,128,74],5);
+   if(this.fric&&this.p.v>0.02)arrow(v,[this.p.x-0.6,0.15,0],[-1,0,0],0.8,[198,47,47],4),v.label([this.p.x-1.2,0.15,0],'friction',{dy:24,col:'#a02020'})}},
+ ui(){return segHTML(this,[['second','2nd law: F and m'],['third','3rd law: push off'],['first','1st law: inertia']])},
+ bind(r){bindSeg(r,this)},
+ ctl(c){let s='';if(this.mode==='second')s=sliderHTML('nw-f','Same force on both carts',2,20,1,this.F,' N')+sliderHTML('nw-a','Empty cart mass',1,4,1,this.mA,' kg')+sliderHTML('nw-b','Full cart mass',4,9,1,this.mB,' kg');
+  if(this.mode==='third')s=sliderHTML('nw-sf','Push force',100,400,50,this.sF,' N')+sliderHTML('nw-sa','Skater A mass',30,90,5,this.sA,' kg')+sliderHTML('nw-sb','Skater B mass',30,90,5,this.sB,' kg');
+  if(this.mode==='first')s=sliderHTML('nw-v','Starting speed',1,8,1,this.v0,' m/s')+`<label class="tg"><input type="checkbox" id="nw-fr" ${this.fric?'checked':''}> Rough surface (friction acts)</label>`;
+  c.innerHTML=s+runBtns(this.mode==='third'?'Push!':this.mode==='first'?'Slide':'Push both');const re=()=>{this.init();this.running=false};
+  if(this.mode==='second'){bindSlider(c,'nw-f',' N',v=>{this.F=v;re()});bindSlider(c,'nw-a',' kg',v=>{this.mA=v;re()});bindSlider(c,'nw-b',' kg',v=>{this.mB=v;re()})}
+  if(this.mode==='third'){bindSlider(c,'nw-sf',' N',v=>{this.sF=v;re()});bindSlider(c,'nw-sa',' kg',v=>{this.sA=v;re()});bindSlider(c,'nw-sb',' kg',v=>{this.sB=v;re()})}
+  if(this.mode==='first'){bindSlider(c,'nw-v',' m/s',v=>{this.v0=v;re()});c.querySelector('#nw-fr').onchange=e=>{this.fric=e.target.checked;re()}}bindRun(c,this)},
+ readout(){if(this.mode==='second'){const [A,B]=this.c,aA=this.F/A.m,aB=this.F/B.m;
+   return `<table class="mini"><tr><td></td><td><b>Empty cart</b></td><td><b>Full cart</b></td></tr><tr><td>Mass</td><td>${A.m} kg</td><td>${B.m} kg</td></tr><tr><td>Acceleration = F ÷ m</td><td><b>${aA.toFixed(1)} m/s²</b></td><td><b>${aB.toFixed(1)} m/s²</b></td></tr>
+    <tr><td>Speed now</td><td>${A.v.toFixed(1)} m/s</td><td>${B.v.toFixed(1)} m/s</td></tr><tr><td>Momentum (mass × velocity)</td><td>${(A.m*A.v).toFixed(0)} kg·m/s</td><td>${(B.m*B.v).toFixed(0)} kg·m/s</td></tr></table>
+    <p class="note">Same force, ${A.m<B.m?'the <b>smaller mass</b> (empty cart) gets the <b>larger acceleration</b>':'equal masses get equal accelerations'}. A larger force gives a larger acceleration – try the force slider.</p>`}
+  if(this.mode==='third'){const [A,B]=this.s;return `<table class="mini"><tr><td></td><td><b>Skater A</b></td><td><b>Skater B</b></td></tr><tr><td>Force on the skater</td><td>${this.sF} N (backward)</td><td>${this.sF} N (forward)</td></tr>
+    <tr><td>Mass</td><td>${A.m} kg</td><td>${B.m} kg</td></tr><tr><td>Speed</td><td><b>${Math.abs(A.v).toFixed(2)} m/s</b></td><td><b>${Math.abs(B.v).toFixed(2)} m/s</b></td></tr></table>
+    <p class="note">The action and reaction forces are <b>equal in size</b>, <b>opposite in direction</b> and act on <b>two different objects</b>. ${A.m!==B.m?`The lighter skater (${A.m<B.m?'A':'B'}) moves away faster because a smaller mass gets a larger acceleration.`:'Equal masses move apart at equal speeds.'}</p>`}
+  return `<table class="mini"><tr><td>Speed</td><td><b>${this.p.v.toFixed(1)} m/s</b></td><td>Time</td><td>${this.t.toFixed(1)} s</td></tr></table><p class="note">${this.fric?'Friction is a net force acting against the motion, so the puck slows down and stops.':'No friction, no net force: the puck keeps moving in a straight line at the same speed – that is <b>inertia</b> (Newton’s 1st law).'+(this.laps?` It has crossed the ice ${this.laps} time${this.laps>1?'s':''}.`:'')}</p>`},
+ pick(id){if(id&&id.startsWith('cart')){const c=this.c[+id[4]];return `<b>${id==='cart0'?'Empty':'Full'} cart</b>: mass ${c.m} kg, so acceleration = ${this.F} N ÷ ${c.m} kg = ${(this.F/c.m).toFixed(1)} m/s². More mass also means more inertia.`}
+  if(id==='skA'||id==='skB')return '<b>A skater.</b> When A pushes B, B pushes A back just as hard. Each force acts on a different skater.';
+  if(id==='puck')return '<b>The puck</b> has inertia: it resists any change in its motion.';if(id==='ice')return '<b>Smooth ice</b> has very little friction.';return ''}};
+
+/* ---------- C. GRAVITY, FRICTION, POTENTIAL ENERGY ---------- */
+const SURF={ice:['Ice',0.05,[214,236,246]],wood:['Wood',0.3,[196,150,96]],sand:['Sandpaper',0.6,[150,128,98]]};
+const LabGravity={id:'gravity',title:'Gravity, friction and energy',L:'L3',cam:{yaw:0.5,pitch:0.32,dist:11,target:[0,1.4,0],min:4,max:24},
+ intro:'Lift a ball to a higher shelf to store more gravitational potential energy, then drop it. Slide a block across different surfaces and see friction turn motion energy into heat.',
+ mode:'drop',h:2,m:1,air:false,surf:'wood',bv:6,bm:2,g:9.8,
+ init(){this.done=false;this.t=0;this.sp=[];if(this.mode==='drop'){this.y=this.h;this.v=0;this.E0=this.m*this.g*this.h;this.heat=0;this.fall=false}else{this.x=-6;this.v=this.bv;this.E0=0.5*this.bm*this.bv*this.bv;this.heat=0}},
+ step(dt){if(this.mode==='drop'){if(!this.running||this.done)return;const n=6,h=dt/n;for(let i=0;i<n;i++){const drag=this.air?0.06*this.v*this.v/this.m:0;const a=this.g-drag;
+    this.heat+=drag*this.m*this.v*h;this.v+=a*h;this.y-=this.v*h;if(this.y<=0){this.y=0;this.heat=this.E0;this.v=0;this.done=true;this.running=false;for(let k=0;k<14;k++)this.sp.push({p:[0.9,0.05,0],d:[rnd(-1,1),rnd(0.5,1.5),rnd(-1,1)],t:0.7});break}}}
+  else{if(this.running&&!this.done){const mu=SURF[this.surf][1],dec=mu*this.g;const dv=Math.min(this.v,dec*dt);this.x+=(this.v-dv/2)*dt;this.v-=dv;this.heat=this.E0-0.5*this.bm*this.v*this.v;
+    if(Math.random()<this.v*dt*mu*12)this.sp.push({p:[this.x-0.4,0.05,rnd(-.3,.3)],d:[rnd(-.3,.3),rnd(.4,1),rnd(-.3,.3)],t:0.6});if(this.v<=0.001||this.x>7.5){this.v=this.x>7.5?this.v:0;this.done=true;this.running=false}}}
+  this.sp.forEach(s=>{s.t-=dt;s.p=V3.add(s.p,V3.mul(s.d,dt))});this.sp=this.sp.filter(s=>s.t>0)},
+ render(v){floorGrid(v,-8,8,-4,4,1);
+  if(this.mode==='drop'){const wood=[150,105,60];for(const x of[-1,1])for(const z of[-0.6,0.6])boxFaces(v,[x*0.0-0.6+x*0.6,1.6,z],[0.1,3.2,0.1],wood.map(c=>c*0.8),{id:'shelf'});
+    for(let k=1;k<=6;k++){const hh=k*0.5;boxFaces(v,[-0.6,hh-0.04,0],[1.3,0.08,1.3],Math.abs(hh-this.h)<0.01?[214,162,71]:wood,{id:'shelf'})}
+    boxFaces(v,[0.55,this.h-0.04,0],[1.0,0.08,0.5],[214,162,71],{id:'shelf'});
+    v.line([1.8,0,0.9],[1.8,this.h,0.9],[24,128,74],3);v.line([1.65,this.h,0.9],[1.95,this.h,0.9],[24,128,74],3);v.label([1.8,this.h/2,0.9],`h = ${this.h.toFixed(1)} m`,{dx:46,dy:0,col:'#14653a'});
+    const r=0.18+this.m*0.04;v.sphere([0.9,this.y+r,0],r,[46,139,87],{id:'ball'});v.label([0.9,this.y+r*2,0],`${this.m} kg ball`,{dy:-20,dx:30});
+    if(this.running&&this.v>0.1)arrow(v,[1.25,this.y+r,0],[0,-1,0],0.3+this.v*0.08,[232,89,12],4);
+    arrow(v,[0.3,this.y+r,0.5],[0,-1,0],0.4+this.m*0.12,[123,79,214],4);v.label([0.3,this.y,0.5],'weight (gravity)',{dx:-60,dy:10,col:'#5530a8'})}
+  else{const S=SURF[this.surf];v.face([[-7,0.01,1.2],[8,0.01,1.2],[8,0.01,-1.2],[-7,0.01,-1.2]],S[2],{ds:true,flat:true,id:'surf',bias:40});
+   const heat=clamp(this.heat/(this.E0||1),0,1);boxFaces(v,[this.x,0.35,0],[0.8,0.7,0.8],mixRgb([46,139,87],[220,60,40],heat*0.6),{id:'block'});
+   if(this.v>0.02){arrow(v,[this.x+0.5,0.4,0],[1,0,0],0.3+this.v*0.12,[24,128,74],5);v.label([this.x+0.9,0.4,0],'motion',{dy:-18,col:'#14653a'});
+    arrow(v,[this.x-0.45,0.12,0.5],[-1,0,0],0.3+S[1]*2.2,[198,47,47],5);v.label([this.x-0.8,0.12,0.5],'friction',{dy:22,col:'#a02020'})}}
+  for(const s of this.sp)v.sphere(s.p,0.05,[255,110,40],{glow:1,alpha:clamp(s.t*1.5,0,1)})},
+ ui(){return segHTML(this,[['drop','Lift and drop'],['friction','Friction slide']])},
+ bind(r){bindSeg(r,this)},
+ ctl(c){const re=()=>{this.init();this.running=false};
+  if(this.mode==='drop'){c.innerHTML=sliderHTML('gr-h','Shelf height',0.5,3,0.5,this.h,' m')+sliderHTML('gr-m','Mass of the ball',0.5,3,0.5,this.m,' kg')+`<label class="tg"><input type="checkbox" id="gr-air" ${this.air?'checked':''}> Air resistance</label>`+runBtns('Drop the ball');
+   bindSlider(c,'gr-h',' m',v=>{this.h=v;re()});bindSlider(c,'gr-m',' kg',v=>{this.m=v;re()});c.querySelector('#gr-air').onchange=e=>{this.air=e.target.checked;re()}}
+  else{c.innerHTML=`<div class="chips">${Object.entries(SURF).map(([k,s])=>`<button class="chip ${this.surf===k?'on':''}" data-sf="${k}">${s[0]}</button>`).join('')}</div>`+sliderHTML('gr-v','Starting speed',2,8,1,this.bv,' m/s')+sliderHTML('gr-bm','Block mass',1,5,1,this.bm,' kg')+runBtns('Slide');
+   c.querySelectorAll('[data-sf]').forEach(b=>b.onclick=()=>{this.surf=b.dataset.sf;c.querySelectorAll('[data-sf]').forEach(x=>x.classList.toggle('on',x===b));re()});
+   bindSlider(c,'gr-v',' m/s',v=>{this.bv=v;re()});bindSlider(c,'gr-bm',' kg',v=>{this.bm=v;re()})}bindRun(c,this)},
+ readout(){if(this.mode==='drop'){const pe=this.m*this.g*this.y,ke=0.5*this.m*this.v*this.v,th=Math.max(0,this.E0-pe-ke),M=Math.max(this.m*this.g*3,1);
+   return bar('Potential (height)',pe,M,'#1F78D1')+bar('Kinetic (motion)',ke,M,'#E8590C')+bar('Heat + sound',th,M,'#C62F2F')+
+    `<p class="note">Weight = ${this.m} kg × 9.8 N/kg = <b>${(this.m*9.8).toFixed(1)} N</b> (a force). Mass stays ${this.m} kg.<br>${this.done?'The ball hit the floor: its energy changed into heat and sound.':this.running?'Falling: potential energy is changing into kinetic energy.'+(this.air?' Air resistance changes a little into heat.':''):`On the ${this.h.toFixed(1)} m shelf it stores <b>${this.E0.toFixed(1)} J</b> of gravitational potential energy. Higher shelf → more energy stored.`}</p>`}
+  const S=SURF[this.surf],ke=0.5*this.bm*this.v*this.v,M=Math.max(this.E0,1);
+  return bar('Kinetic (motion)',ke,M,'#E8590C')+bar('Heat (from friction)',Math.max(0,this.heat),M,'#C62F2F')+`<table class="mini"><tr><td>Surface</td><td><b>${S[0]}</b></td><td>Speed</td><td><b>${this.v.toFixed(1)} m/s</b></td></tr><tr><td>Distance slid</td><td><b>${(this.x+6).toFixed(1)} m</b></td><td>Friction force</td><td><b>${(S[1]*this.bm*9.8).toFixed(1)} N</b></td></tr></table>
+   <p class="note">Friction acts <b>opposite</b> to the motion and changes motion energy into <b>heat</b>. Rougher surface → more friction → the block stops sooner.</p>`},
+ pick(id){if(id==='ball')return `<b>The ball</b>: mass ${this.m} kg, weight ${(this.m*9.8).toFixed(1)} N. Gravity pulls it toward Earth.`;if(id==='shelf')return '<b>The shelves.</b> Each shelf is 0.5 m higher. Lifting the ball higher stores more gravitational potential energy.';
+  if(id==='block')return '<b>The block</b> gets warmer as friction turns its kinetic energy into heat.';if(id==='surf')return `<b>${SURF[this.surf][0]}.</b> ${this.surf==='ice'?'Very smooth: little friction.':this.surf==='wood'?'Some friction.':'Very rough: lots of friction.'}`;return ''}};
+
+/* ---------- D. ELECTRIC CHARGE, FORCE AND FIELD ---------- */
+const LabElectric={id:'electric',title:'Electric charges and fields',L:'L4',cam:{yaw:0.0,pitch:0.55,dist:12,target:[0,1.2,0],min:5,max:24},
+ intro:'Set the charge on two spheres and the distance between them. Watch the force and the electric field lines. Then rub a balloon on hair to move electrons.',
+ mode:'charges',q1:2,q2:-2,d:4,
+ init(){this.done=false;this.key='';this.rubbed=0;this.moving=[];this.close=0;this.bx=2.2},
+ field(){const k=this.q1+'|'+this.q2+'|'+this.d;if(this.key!==k){this.key=k;const s=[];if(this.q1)s.push([-this.d/2,this.q1]);if(this.q2)s.push([this.d/2,this.q2]);this.lines=s.length?traceField(s,4,7):[]}return this.lines},
+ step(dt){if(this.mode!=='balloon')return;if(this.running&&this.rubbed<4){this.rt=(this.rt||0)+dt;if(this.rt>0.55){this.rt=0;this.moving.push({t:0});this.rubbed++}}
+  this.moving.forEach(m=>m.t+=dt*1.4);if(this.rubbed>=4&&this.moving.every(m=>m.t>=1)){this.running=false;this.done=true}
+  if(this.pull){this.close=Math.min(1,this.close+dt*0.8)}},
+ render(v){floorGrid(v,-7,7,-4,4,1);
+  if(this.mode==='charges'){const y=1.2,col=q=>q>0?[214,58,58]:q<0?[40,110,220]:[150,150,155];drawField(v,this.field(),{y,col:[123,79,214],alpha:0.6});
+   const S=[[-this.d/2,this.q1,'A'],[this.d/2,this.q2,'B']];for(const [x,q,n] of S){v.sphere([x,y,0],0.32+Math.abs(q)*0.05,col(q),{id:'ch'+n});v.line([x,0,0],[x,y-0.35,0],[120,120,125],2)}
+   const F=this.q1*this.q2/(this.d*this.d);if(this.q1&&this.q2){const L=clamp(Math.abs(F)*1.6,0.25,2.4),rep=F>0;arrow(v,[-this.d/2,y+0.75,0],[rep?-1:1,0,0],L,[24,24,24],4);arrow(v,[this.d/2,y+0.75,0],[rep?1:-1,0,0],L,[24,24,24],4);
+    v.label([0,y+0.9,0],rep?'Like charges repel':'Opposite charges attract',{dy:-26,col:rep?'#a02020':'#14653a',always:1})}
+   else v.label([0,y+0.9,0],'A neutral object: no electric force here',{dy:-26,always:1})}
+  else{const hx=-2.2,hy=1.4,bx=this.bx-this.close*1.4,by=2.0;v.sphere([hx,hy,0],0.75,[238,196,160],{id:'head'});boxFaces(v,[hx,0.35,0],[0.7,0.7,0.5],[90,90,110],{id:'head'});
+   const lean=this.done?0.25+this.close*0.5:0;for(let i=0;i<14;i++){const a=-1.3+i*0.2,b=[hx+0.72*Math.sin(a)*0.9,hy+0.72*Math.cos(a)*0.9,0.2*Math.cos(i)];const e=V3.add(b,[0.55*Math.sin(a)+lean,0.5*Math.cos(a)+lean*0.2,0.1*Math.sin(i)]);v.line(b,e,[90,55,30],2.5)}
+   v.sphere([bx,by,0],0.8,[232,89,12],{id:'balloon'});v.line([bx,by-0.8,0],[bx-0.1,0.2,0],[80,80,80],1.2);
+   this.sgn=[];const hairE=6-this.rubbed,ballE=6+this.moving.filter(m=>m.t>=1).length;
+   const ring=(c,R,k,n,t,cl)=>{for(let i=0;i<n;i++){const a=(i/n)*Math.PI*2+k;const p=[c[0]+R*Math.cos(a),c[1]+R*Math.sin(a),0.78];this.sgn.push({p,t,size:0.22,col:'#fff'});v.sphere(p,0.13,cl,{})}};
+   ring([hx,hy],0.45,0,6,'+',[214,58,58]);ring([hx,hy],0.25,0.5,hairE,'−',[40,110,220]);
+   ring([bx,by],0.5,0,6,'+',[214,58,58]);ring([bx,by],0.28,0.4,ballE,'−',[40,110,220]);
+   for(const m of this.moving)if(m.t<1){const p=V3.lerp([hx+0.5,hy,0.8],[bx-0.5,by,0.8],m.t);p[1]+=Math.sin(m.t*Math.PI)*0.8;v.sphere(p,0.14,[40,110,220],{glow:1});this.sgn.push({p,t:'−',size:0.22})}
+   v.label([hx,hy+0.8,0],`Hair: ${hairE<6?'+'+(6-hairE):'neutral'}`,{dy:-24,col:'#a02020'});v.label([bx,by+0.8,0],`Balloon: ${ballE>6?'−'+(ballE-6):'neutral'}`,{dy:-24,col:'#1d4fa0'})}},
+ after(v,g){if(this.mode==='charges'){signsAfter(v,g,[[-this.d/2,this.q1],[this.d/2,this.q2]].map(([x,q])=>({p:[x,1.2,0],t:q>0?'+'+q:q<0?'−'+(-q):'0',size:0.32})))}else if(this.sgn)signsAfter(v,g,this.sgn)},
+ ui(){return segHTML(this,[['charges','Two charges'],['balloon','Balloon and hair']])},
+ bind(r){bindSeg(r,this)},
+ ctl(c){if(this.mode==='charges'){const f=v=>v>0?'+'+v:v<0?'−'+(-v):'0 (neutral)';c.innerHTML=sliderHTML('el-1','Charge on A',-3,3,1,f(this.q1),'')+sliderHTML('el-2','Charge on B',-3,3,1,f(this.q2),'')+sliderHTML('el-d','Distance',2,8,0.5,this.d,' m');
+   c.querySelector('#el-1').value=this.q1;c.querySelector('#el-2').value=this.q2;bindSlider(c,'el-1','',v=>{this.q1=v},f);bindSlider(c,'el-2','',v=>{this.q2=v},f);bindSlider(c,'el-d',' m',v=>{this.d=v})}
+  else{c.innerHTML=`<div class="row"><button class="btn pri" id="el-rub">Rub the balloon on the hair</button><button class="btn" id="el-near">Bring the balloon near</button><button class="btn" id="el-rs">Reset</button></div>`;
+   c.querySelector('#el-rub').onclick=()=>{if(!this.done)this.running=true};c.querySelector('#el-near').onclick=()=>{if(this.done)this.pull=true};c.querySelector('#el-rs').onclick=()=>{this.pull=false;this.running=false;this.init()}}},
+ readout(){if(this.mode==='charges'){const F=this.q1*this.q2/(this.d*this.d),M=9/4;return bar('Force strength',Math.abs(F),M,'#7B4FD6','units')+
+   `<p class="note">${!this.q1||!this.q2?'A neutral object has equal positive and negative charge.':F>0?'<b>Like charges repel.</b>':'<b>Opposite charges attract.</b>'} The force is stronger with <b>more charge</b> and <b>less distance</b>. Field lines close together show a strong field; they point away from + and toward −.</p>`}
+  const n=this.moving.filter(m=>m.t>=1).length;return `<div class="counts"><div><b>${6-n}</b><span>electrons on hair</span></div><div><b>6</b><span>protons on hair</span></div><div><b>${6+n}</b><span>electrons on balloon</span></div><div><b>6</b><span>protons on balloon</span></div></div>
+   <p class="note">${n===0?'At first both are <b>neutral</b>: equal positive and negative charges.':n<4?'Rubbing moves electrons from the hair to the balloon…':'The balloon <b>gained electrons → negative</b>. The hair <b>lost electrons → positive</b>. Opposite charges attract, so the hair is pulled toward the balloon – without touching (a noncontact force).'}</p>`},
+ pick(id){if(id==='chA'||id==='chB'){const q=id==='chA'?this.q1:this.q2;return `<b>Sphere ${id[2]}</b>: charge ${q>0?'+'+q:q<0?'−'+(-q):'0 (neutral)'}. The space around it where it can push or pull other charges is its <b>electric field</b>.`}
+  if(id==='balloon')return '<b>The balloon.</b> Rubbing on hair makes it gain electrons, so it becomes negatively charged.';if(id==='head')return '<b>The hair</b> loses electrons when rubbed, so it becomes positively charged.';return ''}};
+
+/* ---------- E. MAGNETS: poles, field lines, materials ---------- */
+const MATS=[['Iron nail',true,[120,120,128]],['Steel paper clip',true,[170,175,185]],['Aluminum can',false,[200,205,212]],['Copper coin',false,[196,112,60]],['Plastic ruler',false,[60,170,220]],['Wooden pencil',false,[214,170,90]]];
+function magnetModel(v,x0,x1,y,nRight,id){const m=(x0+x1)/2,L=x1-x0;const R=[214,58,58],B=[40,110,220];boxFaces(v,[(m+x1)/2,y,0],[L/2,0.6,0.8],nRight?R:B,{id:id+(nRight?'N':'S')});boxFaces(v,[(x0+m)/2,y,0],[L/2,0.6,0.8],nRight?B:R,{id:id+(nRight?'S':'N')})}
+const LabMagnet={id:'magnet',title:'Magnets and magnetic fields',L:'L5',cam:{yaw:0.0,pitch:0.85,dist:12,target:[0,0.4,0],min:5,max:24},
+ intro:'Explore a bar magnet’s field with compasses, test which materials are magnetic, push two magnets together and cut a magnet in half.',
+ mode:'field',str:1,comp:true,gap:2,flip:false,mat:null,
+ init(){this.cut=0;this.cutOn=false;this.key='';this.mx=3.6;this.stuck=false},
+ sources(){const s=this.str,y=0.4;if(this.mode==='field')return [[1.3,s],[-1.3,-s]];if(this.mode==='two'){const g=this.gap/2;return [[-g-0.2,s],[-g-2.8,-s],[g+0.2,this.flip?-s:s],[g+2.8,this.flip?s:-s]]}
+  const c=this.cut*1.2;return [[1.3+c,1],[0.2+c,-1],[-0.2-c,1],[-1.3-c,-1]].filter((_,i)=>this.cut>0||i===0||i===3)},
+ lines(){const S=this.sources(),k=JSON.stringify(S);if(this.key!==k){this.key=k;this.L=traceField(S,this.mode==='field'?5:4,7.5)}return this.L},
+ step(dt){if(this.mode==='cut'&&this.cutOn&&this.cut<1)this.cut=Math.min(1,this.cut+dt*0.8);if(this.mode==='field'&&this.mat!=null&&MATS[this.mat][1]&&this.mx>1.85)this.mx=Math.max(1.85,this.mx-dt*(1.5+3/(this.mx*this.mx)));this.stuck=this.mx<=1.86},
+ render(v){floorGrid(v,-7,7,-5,5,1);const y=0.4;drawField(v,this.lines(),{y,col:[123,79,214],alpha:0.55,phis:this.mode==='field'?[0,Math.PI/3,2*Math.PI/3]:[Math.PI/2,0]});
+  if(this.mode==='field'){for(let k=0;k<this.str;k++)magnetModel(v,-1.5,1.5,y+k*0.62-(this.str-1)*0.31,true,'m');
+   if(this.comp){const S=this.sources();for(let x=-5;x<=5;x+=1.25)for(let z=-3.75;z<=3.75;z+=1.25){if(Math.abs(z)<0.8&&Math.abs(x)<2.2)continue;const [ex,ez]=fieldAt(S,x,z),m=Math.hypot(ex,ez)||1,d=[ex/m,0,ez/m],s=[-d[2],0,d[0]],c=[x,0.06,z];
+     v.face([V3.add(c,V3.mul(d,0.42)),V3.add(c,V3.mul(s,0.09)),c],[214,58,58],{ds:true,flat:true,id:'comp'});v.face([V3.add(c,V3.mul(s,0.09)),c,V3.add(c,V3.mul(s,-0.09))],[214,58,58],{ds:true,flat:true,id:'comp'});
+     v.face([V3.sub(c,V3.mul(d,0.42)),V3.add(c,V3.mul(s,-0.09)),c,V3.add(c,V3.mul(s,0.09))],[235,235,240],{ds:true,flat:true,id:'comp'})}}
+   if(this.mat!=null){const M=MATS[this.mat];boxFaces(v,[this.mx+0.3,y,0],[0.6,0.4,0.5],M[2],{id:'mat'});v.label([this.mx+0.3,y+0.3,0],M[0],{dy:-22,dx:30,col:M[1]?'#14653a':'#a02020'})}}
+  else if(this.mode==='two'){const g=this.gap/2;magnetModel(v,-g-3,-g,y,true,'a');magnetModel(v,g,g+3,y,!this.flip,'b');const rep=!this.flip,L=clamp(4/(this.gap*this.gap),0.3,2.4);
+   arrow(v,[-g-1.5,y+0.6,0],[rep?-1:1,0,0],L,[24,24,24],4);arrow(v,[g+1.5,y+0.6,0],[rep?1:-1,0,0],L,[24,24,24],4);v.label([0,y+0.6,0],rep?'Like poles repel':'Opposite poles attract',{dy:-30,always:1,col:rep?'#a02020':'#14653a'})}
+  else{const c=this.cut*1.2;if(this.cut===0)magnetModel(v,-1.5,1.5,y,true,'m');else{magnetModel(v,c,1.5+c,y,true,'r');magnetModel(v,-1.5-c,-c,y,true,'l')}
+   if(!this.cutOn){v.line([0,1.2,-0.8],[0,1.2,0.8],[60,60,60],2);v.label([0,1.2,0],'cut here',{dy:-18})}}},
+ after(v,g){const y=0.4,P=[];const add=(x,t)=>P.push({p:[x,y+0.31+(this.mode==='field'?(this.str-1)*0.31:0),0],t,size:0.42,col:'#fff'});
+  if(this.mode==='field'){add(0.75,'N');add(-0.75,'S')}else if(this.mode==='two'){const g=this.gap/2;add(-g-0.75,'N');add(-g-2.25,'S');add(g+0.75,this.flip?'S':'N');add(g+2.25,this.flip?'N':'S')}
+  else{const c=this.cut*1.2;if(this.cut===0){add(0.75,'N');add(-0.75,'S')}else{add(1.12+c,'N');add(0.38+c,'S');add(-0.38-c,'N');add(-1.12-c,'S')}}signsAfter(v,g,P)},
+ ui(){return segHTML(this,[['field','Field and materials'],['two','Two magnets'],['cut','Cut a magnet']])},
+ bind(r){bindSeg(r,this)},
+ ctl(c){if(this.mode==='field'){c.innerHTML=sliderHTML('mg-s','Magnet strength (number of magnets)',1,3,1,this.str,'')+`<label class="tg"><input type="checkbox" id="mg-c" ${this.comp?'checked':''}> Show compasses</label><h4>Test a material near the north pole</h4><div class="chips">${MATS.map((m,i)=>`<button class="chip ${this.mat===i?'on':''}" data-mt="${i}">${m[0]}</button>`).join('')}</div>`;
+   bindSlider(c,'mg-s','',v=>{this.str=v});c.querySelector('#mg-c').onchange=e=>this.comp=e.target.checked;c.querySelectorAll('[data-mt]').forEach(b=>b.onclick=()=>{this.mat=+b.dataset.mt;this.mx=3.6;c.querySelectorAll('[data-mt]').forEach(x=>x.classList.toggle('on',x===b))})}
+  else if(this.mode==='two'){c.innerHTML=sliderHTML('mg-g','Gap between the magnets',0.5,4,0.5,this.gap,' m')+sliderHTML('mg-s2','Magnet strength',1,3,1,this.str,'')+`<div class="row"><button class="btn pri" id="mg-f">Flip the right magnet</button></div>`;
+   bindSlider(c,'mg-g',' m',v=>{this.gap=v});bindSlider(c,'mg-s2','',v=>{this.str=v});c.querySelector('#mg-f').onclick=()=>{this.flip=!this.flip}}
+  else{c.innerHTML=`<div class="row"><button class="btn pri" id="mg-cut">Cut the magnet in half</button><button class="btn" id="mg-rs">Reset</button></div>`;c.querySelector('#mg-cut').onclick=()=>{this.cutOn=true};c.querySelector('#mg-rs').onclick=()=>this.init()}},
+ readout(){if(this.mode==='field'){const M=this.mat!=null?MATS[this.mat]:null;return `<p class="note">Field lines leave the <b>north pole</b> and go to the <b>south pole</b>. They are closest together at the poles, where the force is strongest. Each compass needle (red end) points along the field.</p>`+
+   (M?`<p class="note"><b>${M[0]}:</b> ${M[1]?(this.stuck?'pulled right onto the magnet – it is a <b>magnetic material</b>.':'is being pulled toward the magnet…'):'does not move – it is <b>not magnetic</b>.'} Iron and steel are magnetic; aluminum, copper, plastic and wood are not.</p>`:'<p class="muted" style="font-size:14px">Choose a material to test it.</p>')}
+  if(this.mode==='two'){const F=this.str*this.str*4/(this.gap*this.gap);return bar('Force strength',F,64,'#C62F2F','units')+`<p class="note">${this.flip?'North faces south: <b>opposite poles attract</b>.':'North faces north: <b>like poles repel</b>.'} The force is stronger with a <b>stronger magnet</b> and <b>less distance</b>.</p>`}
+  return `<p class="note">${this.cut<1?'What happens if you cut a bar magnet in half? Press the button.':'Each half is a new magnet with <b>both a north and a south pole</b>. You can never get a magnet with only one pole.'}</p>`},
+ pick(id){if(!id)return '';if(id==='comp')return '<b>A compass.</b> Its needle is a small magnet; the red north end points along the field, toward the magnet’s south pole.';
+  if(id==='mat'){const M=MATS[this.mat];return `<b>${M[0]}</b> – ${M[1]?'magnetic.':'not magnetic.'}`}
+  const p=id.slice(-1);return p==='N'?'<b>North pole.</b> Field lines leave here. The force is strongest at the poles.':p==='S'?'<b>South pole.</b> Field lines come back in here.':''}};
+
+const LABS=[LabMotion,LabNewton,LabGravity,LabElectric,LabMagnet];
+
+/* ================= APP ================= */
+const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>[...r.querySelectorAll(s)];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+const LBY=Object.fromEntries(LESSONS.map(l=>[l.id,l]));
+const fmtM=m=>(Math.round(m*2)/2).toString();
+
+/* ---------- saved progress (this browser only) ---------- */
+const KEY='g8SciRevision.v1';
+const store={d:{items:{},games:{},labs:{},lessons:{},exams:[],draft:null},
+ load(){try{const s=JSON.parse(localStorage.getItem(KEY)||'null');if(s)this.d=Object.assign(this.d,s)}catch(e){}},
+ save(){try{localStorage.setItem(KEY,JSON.stringify(this.d))}catch(e){}},
+ rec(id,ok,ans){const r=this.d.items[id]||(this.d.items[id]={n:0,ok:false,c:0});r.n++;r.ok=ok;if(ok)r.c++;r.ans=ans;this.save()}};
+store.load();
+
+/* ---------- the 18 question screens (20 marks) ---------- */
+const ITEMS=[];
+Q1.forEach((x,i)=>ITEMS.push({id:'q1-'+(i+1),sec:1,n:'1.'+(i+1),type:'fib',marks:1,bank:Q1_BANK,...x}));
+Q2.forEach((x,i)=>ITEMS.push({id:'q2-'+(i+1),sec:2,n:'2.'+(i+1),type:'fib',marks:1,bank:Q2_BANK,...x}));
+Q3.forEach((x,i)=>ITEMS.push({id:'q3-'+(i+1),sec:3,n:'3.'+(i+1),type:'mcq',marks:1,...x}));
+Q4.forEach((x,i)=>ITEMS.push({id:'q4-'+(i+1),sec:4,n:'4.'+(i+1),type:'sa',marks:2,...x}));
+const TOTAL=ITEMS.reduce((s,i)=>s+i.marks,0); // 20
+const INS={1:'Complete the sentence: drag the correct word from the word bank into the blank, or tap a word. Four words are extra.',
+ 2:'Complete the sentence: drag the correct word from the word bank into the blank, or tap a word. Three words are extra.',
+ 3:'Choose the letter of the correct answer.',4:'Answer the question. Show your work for calculations.'};
+
+function autoTicks(it,text){const s=(text||'').toLowerCase();return it.crit.map(c=>c[1]?!!c[1](s):false)}
+function score(it,r){if(r==null)return 0;
+ switch(it.type){case 'mcq':case 'tf':return r===it.a?1:0;case 'fib':return r===it.w?1:0;
+  case 'sa':return (r.ticks||[]).filter(Boolean).length;
+  case 'reason':return (r.pred===it.a?1:0)+(r.ticks||[]).slice(1).filter(Boolean).length}}
+function answered(it,r){if(r==null)return false;if(it.type==='sa')return (r.text||'').trim().length>0;if(it.type==='reason')return r.pred!=null||(r.text||'').trim().length>0;return true}
+const words=s=>(s||'').trim().split(/\s+/).filter(Boolean).length;
+
+/* ---------- drag & drop / tap-to-place (mouse, pen, touch) ---------- */
+function dnd(root,{onDrop,onTap}){
+ root.addEventListener('pointerdown',e=>{const el=e.target.closest('[data-drag]');if(!el||!root.contains(el)||el.classList.contains('used'))return;
+  const sx=e.clientX,sy=e.clientY;let ghost=null,hot=null;
+  const mv=ev=>{if(!ghost&&Math.hypot(ev.clientX-sx,ev.clientY-sy)>8){ghost=el.cloneNode(true);ghost.classList.add('ghost');ghost.style.width=el.offsetWidth+'px';document.body.appendChild(ghost)}
+   if(ghost){ghost.style.left=ev.clientX+'px';ghost.style.top=ev.clientY+'px';const t=document.elementFromPoint(ev.clientX,ev.clientY);const d=t&&t.closest('[data-drop]');
+    if(d!==hot){hot&&hot.classList.remove('hot');hot=d&&root.contains(d)?d:null;hot&&hot.classList.add('hot')}}};
+  const up=ev=>{removeEventListener('pointermove',mv);removeEventListener('pointerup',up);removeEventListener('pointercancel',up);
+   if(ghost){ghost.remove();hot&&hot.classList.remove('hot');if(hot&&ev.type==='pointerup')onDrop(el.dataset.drag,hot)}else if(ev.type==='pointerup')onTap(el)};
+  addEventListener('pointermove',mv);addEventListener('pointerup',up);addEventListener('pointercancel',up)});
+ root.addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.target.closest('[data-drag]')){e.preventDefault();onTap(e.target.closest('[data-drag]'))}});
+}
+/* ---------- the question-by-question player ---------- */
+/* mode: practice (instant feedback) | exam (no feedback) | review (answers shown) */
+function Player(host,items,mode,o={}){
+ const P={items,mode,i:o.start||0,resp:o.resp||{},checked:new Set(o.checked||[]),sel:null};
+ const it=()=>P.items[P.i];
+ const shown=x=>mode==='review'||P.checked.has(x.id);
+ P.render=()=>{const x=it(),r=P.resp[x.id],S=SECTIONS[x.sec-1],done=P.items.filter(y=>answered(y,P.resp[y.id])).length;
+  host.innerHTML=`<div class="player">
+   <div class="pl-top"><div class="pl-sec">Question ${S.n}: ${S.title}<small>${S.skill} · screen ${P.i+1} of ${P.items.length} · ${done} answered</small></div>${o.topRight?o.topRight(P):''}</div>
+   <div class="pbar"><i style="width:${(P.i+1)/P.items.length*100}%"></i></div>
+   <div class="dots">${P.items.map((y,k)=>{const prev=P.items[k-1];let c='';if(shown(y)&&answered(y,P.resp[y.id]))c=score(y,P.resp[y.id])>=y.marks?'ok':'no';else if(answered(y,P.resp[y.id]))c='ans';
+     return (prev&&prev.sec!==y.sec?'<span class="gap"></span>':'')+`<button class="${c} ${k===P.i?'cur':''}" data-go="${k}" aria-label="Question ${y.n}">${y.n}</button>`}).join('')}</div>
+   <article class="qcard" id="qc"></article>
+   <div class="pl-foot"><button class="btn" data-nav="-1" ${P.i?'':'disabled'}>← Previous</button><span id="pl-mid" class="row"></span>
+    ${P.i<P.items.length-1?'<button class="btn pri" data-nav="1">Next →</button>':(o.lastBtn||'<span></span>')}</div></div>`;
+  card(x,r);
+  $$('[data-go]',host).forEach(b=>b.onclick=()=>{P.i=+b.dataset.go;P.sel=null;P.render()});
+  $$('[data-nav]',host).forEach(b=>b.onclick=()=>{P.i=clamp(P.i+ +b.dataset.nav,0,P.items.length-1);P.sel=null;P.render();host.scrollIntoView({block:'start',behavior:'smooth'})});
+  o.after&&o.after(P)};
+ P.set=(id,v)=>{P.resp[id]=v;o.onChange&&o.onChange(P)};
+ P.check=x=>{const r=P.resp[x.id];if(x.type==='sa'||x.type==='reason'){r.ticks=autoTicks(x,r.text)}
+  P.checked.add(x.id);if(mode==='practice')store.rec(x.id,score(x,r)>=x.marks,r);P.render()};
+ function mid(x,canCheck,label='Check answer'){const m=$('#pl-mid',host);if(mode!=='practice')return;
+  if(P.checked.has(x.id))m.innerHTML=`<b>${fmtM(score(x,P.resp[x.id]))} / ${x.marks} mark${x.marks>1?'s':''}</b><button class="btn" id="retry">Try again</button>`;
+  else m.innerHTML=canCheck===null?'':`<button class="btn pri" id="chk" ${canCheck?'':'disabled'}>${label}</button>`;
+  const c=$('#chk',host);if(c)c.onclick=()=>P.check(x);const t=$('#retry',host);if(t)t.onclick=()=>{P.checked.delete(x.id);delete P.resp[x.id];P.render()}}
+ function card(x,r){const qc=$('#qc',host),sh=shown(x),lock=sh||mode==='review';
+  const head=`<span class="mk">${x.marks} mark${x.marks>1?'s':''}</span><p class="ins">${INS[x.sec]}</p>`;
+  const exp=(ok,txt)=>sh?`<div class="ex ${ok?'ok':'no'}"><b>${ok?'Correct!':'Not quite.'}</b> ${txt}</div>`:'';
+  if(x.type==='mcq'||x.type==='tf'){const opts=x.type==='tf'?['True','False']:x.o,val=k=>x.type==='tf'?k===0:k;
+   qc.innerHTML=head+`<div class="qtext"><span class="qn">${x.n}</span>${esc(x.q)}</div><div class="ch ${x.type==='tf'?'tf':''}">${opts.map((t,k)=>{let c='';
+     if(sh){if(val(k)===x.a)c='ok';else if(r===val(k))c='no'}else if(r===val(k))c='pick';
+     return `<button class="${c}" data-k="${k}" ${lock?'disabled':''}>${x.type==='tf'?'':`<b>${'ABCD'[k]}</b>`}${esc(t)}</button>`}).join('')}</div>`+
+     (sh?exp(r===x.a,(x.type==='tf'?'':`The answer is <b>${'ABCD'[x.a]}: ${esc(x.o[x.a])}</b>. `)+x.why):'');
+   $$('.ch button',qc).forEach(b=>b.onclick=()=>{P.set(x.id,val(+b.dataset.k));if(mode==='practice')P.check(x);else P.render()});mid(x,null);return}
+  if(x.type==='fib'){const used=new Set(P.items.filter(y=>y.type==='fib'&&y.sec===x.sec&&y.id!==x.id).map(y=>P.resp[y.id]).filter(Boolean));
+   const cls=r?(sh?(r===x.w?'ok':'no'):'filled'):'';
+   qc.innerHTML=head+`<div class="bank" aria-label="Word bank">${x.bank.map(w=>`<button class="chip ${used.has(w)?'used':''} ${P.sel===w?'sel':''}" data-drag="${w}" ${lock?'disabled':''}>${w}</button>`).join('')}</div>
+    <div class="qtext"><span class="qn">${x.n}</span>${esc(x.b)}<span class="slot ${cls}" data-drop="s" tabindex="0" role="button" aria-label="blank">${r?esc(r):' '}</span>${esc(x.e)}</div>`+
+    (sh?exp(r===x.w,`The missing word is <b>${x.w}</b>. ${x.why}`):'');
+   if(!lock){dnd(qc,{onDrop:w=>{P.set(x.id,w);P.render()},onTap:el=>{P.set(x.id,el.dataset.drag);P.render()}});
+    $('.slot',qc).onclick=()=>{if(r){delete P.resp[x.id];o.onChange&&o.onChange(P);P.render()}}}
+   mid(x,!!r);return}
+  if(x.type==='sa'||x.type==='reason'){const a=r||{text:''},isR=x.type==='reason';
+   const crit=sh?`<div class="ex info"><b>Model answer:</b> ${esc(x.model)}<p style="margin:.6em 0 .2em"><b>Marking criteria</b> ${mode==='practice'?'(ticks suggested from your words – check them honestly)':'(suggested from the answer – the teacher can adjust)'}:</p>
+     <ul class="crit">${x.crit.map((c,k)=>isR&&k===0?`<li><input type="checkbox" disabled ${a.pred===x.a?'checked':''}> ${c[0]} (1 mark)</li>`:
+      `<li><label style="display:flex;gap:10px"><input type="checkbox" data-t="${k}" ${(a.ticks||[])[k]?'checked':''}> ${c[0]} (1 mark)</label></li>`).join('')}</ul>
+     <b>Your mark: <span id="smk">${fmtM(score(x,a))}</span> / ${x.marks}</b></div>`:'';
+   qc.innerHTML=head+`<div class="qtext"><span class="qn">${x.n}</span>${x.tag?`<small style="display:block;font-size:15px;color:var(--acc)">${x.tag}</small>`:''}${esc(x.q)}</div>`+
+    (isR?`<div class="preds">${x.options.map((t,k)=>`<button data-p="${k}" class="${sh?(k===x.a?'ok':(a.pred===k?'no':'')):(a.pred===k?'pick':'')}" ${lock?'disabled':''}>${t}</button>`).join('')}</div>`:'')+
+    `<textarea id="ta" placeholder="${isR?'Explain why…':'Type your answer…'}" ${lock?'readonly':''}>${esc(a.text||'')}</textarea>`+crit;
+   const ta=$('#ta',qc);if(!lock)ta.oninput=()=>{const n=Object.assign({},P.resp[x.id]||{},{text:ta.value});P.resp[x.id]=n;o.onChange&&o.onChange(P);const c=$('#chk',host);if(c)c.disabled=!(words(ta.value)>=3&&(!isR||n.pred!=null))};
+   $$('[data-p]',qc).forEach(b=>b.onclick=()=>{P.set(x.id,Object.assign({},P.resp[x.id]||{text:ta.value},{pred:+b.dataset.p,text:ta.value}));P.render()});
+   $$('[data-t]',qc).forEach(c=>c.onchange=()=>{const t=(a.ticks||[]).slice();t[+c.dataset.t]=c.checked;a.ticks=t;P.resp[x.id]=a;$('#smk',qc).textContent=fmtM(score(x,a));
+    if(mode==='practice')store.rec(x.id,score(x,a)>=x.marks,a);o.onTicks&&o.onTicks(P)});
+   mid(x,words(a.text)>=3&&(!isR||a.pred!=null),'Show model answer');return}
+ }
+ P.render();return P;
+}
+/* ---------- PRACTICE ---------- */
+const practice={f:'all',P:null,
+ open(){const fs=[['all','All '+ITEMS.length+' questions'],...SECTIONS.map(s=>['s'+s.n,'Q'+s.n+' '+s.title]),...LESSONS.map(l=>[l.id,l.unit.replace(' · ',' ')])];
+  $('#ptabs').innerHTML=fs.map(([k,t])=>`<button class="${this.f===k?'on':''}" data-f="${k}">${t}</button>`).join('');
+  $$('#ptabs button').forEach(b=>b.onclick=()=>{this.f=b.dataset.f;this.open()});
+  const list=ITEMS.filter(x=>this.f==='all'||(this.f[0]==='s'?x.sec==this.f.slice(1):x.L===this.f));
+  $('#pfilter').innerHTML='';this.P=Player($('#ppaper'),list,'practice',{topRight:P=>{const ch=P.items.filter(y=>P.checked.has(y.id));return `<span class="badge on">Score: ${fmtM(ch.reduce((s,y)=>s+score(y,P.resp[y.id]),0))} / ${fmtM(ch.reduce((s,y)=>s+y.marks,0))}</span>`},
+   lastBtn:'<a class="btn pri" href="#exam">Try the full exam →</a>'})}};
+
+/* ---------- EXAM (20 marks) ---------- */
+const exam={P:null,timer:null,
+ open(){if(this.P&&this.live)return;const d=store.d.draft,last=store.d.exams.at(-1);
+  $('#exam').innerHTML=`<h2>Final exam simulation</h2><div class="pgrid"><div class="pbox"><h3>How it works</h3><ul>
+   <li><b>${ITEMS.length} questions, ${TOTAL} marks</b> – all four questions of the revision sheet, one question per screen.</li><li>No answers or feedback until you submit.</li>
+   <li>Use the numbered buttons to jump between questions. You can change answers before you submit.</li><li>Short answers are marked from the marking criteria; you can review the marks afterwards.</li></ul>
+   <label class="tg"><input type="checkbox" id="ex-t" checked> Use a countdown timer of <select id="ex-min" style="min-height:40px;border-radius:10px;border:1.5px solid var(--line);background:var(--card);padding:4px 8px"><option>15</option><option selected>30</option><option>45</option><option>60</option></select> minutes</label>
+   <div class="row"><button class="btn pri big" id="ex-go">Start the exam</button>${d?'<button class="btn big" id="ex-cont">Continue my unfinished exam</button>':''}</div></div>
+   <div class="pbox"><h3>Mark scheme</h3><div class="secbars">${SECTIONS.map(s=>`<div class="mbar"><span>Q${s.n} ${s.title}</span><i><b style="width:${s.marks/6*100}%;background:var(--teal2)"></b></i><em>${s.marks} marks</em></div>`).join('')}</div><p><b>Total: ${TOTAL} marks</b></p>
+   ${last?`<p class="muted">Last attempt: ${fmtM(last.s)} / ${TOTAL} (${last.p}%) on ${last.d}. <a href="#" id="ex-rev">Review that attempt</a></p>`:''}</div></div>`;
+  $('#ex-go').onclick=()=>this.start({resp:{},t0:Date.now(),timed:$('#ex-t').checked,mins:+$('#ex-min').value});
+  if(d)$('#ex-cont').onclick=()=>this.start(d);const rv=$('#ex-rev');if(rv)rv.onclick=e=>{e.preventDefault();this.review(last.resp||{})}},
+ start(d){this.d=d;this.live=true;store.d.draft=d;store.save();
+  $('#exam').innerHTML=`<div class="exbar"><span>Exam mode – answers stay hidden until you submit</span><span><b id="ex-clock"></b></span><span id="ex-cnt"></span><button class="btn pri" id="ex-sub">Submit exam</button></div><div id="ex-pl"></div>`;
+  const sync=P=>{d.resp=P.resp;store.d.draft=d;store.save();const n=ITEMS.filter(x=>answered(x,P.resp[x.id])).length;$('#ex-cnt').textContent=`${n} / ${ITEMS.length} answered`};
+  this.P=Player($('#ex-pl'),ITEMS,'exam',{resp:d.resp,onChange:sync,after:P=>{sync(P);const b=$('#ex-sub2');if(b)b.onclick=()=>this.ask()},lastBtn:'<button class="btn pri" id="ex-sub2">Finish and submit</button>'});
+  $('#ex-sub').onclick=()=>this.ask();
+  clearInterval(this.timer);const tick=()=>{const el=(Date.now()-d.t0)/1000,c=$('#ex-clock');if(!c){clearInterval(this.timer);return}
+   if(d.timed){const left=Math.max(0,(d.mins||30)*60-el);c.textContent=`${Math.floor(left/60)}:${String(Math.floor(left%60)).padStart(2,'0')} left`;if(left<=0){clearInterval(this.timer);this.submit()}}
+   else c.textContent=`${Math.floor(el/60)} min ${String(Math.floor(el%60)).padStart(2,'0')} s`};tick();this.timer=setInterval(tick,1000)},
+ ask(){const n=ITEMS.filter(x=>!answered(x,this.P.resp[x.id])).length;
+  dialog(`<h3>Submit your exam?</h3><p>${n?`You have <b>${n} unanswered question${n>1?'s':''}</b>. They will score 0.`:'All questions are answered.'}</p>`,[['Keep working',null],['Submit now',()=>this.submit()]])},
+ submit(){clearInterval(this.timer);const resp=this.P.resp;
+  for(const x of ITEMS){const r=resp[x.id];if((x.type==='sa'||x.type==='reason')&&r)r.ticks=autoTicks(x,r.text);store.rec(x.id,answered(x,r)&&score(x,r)>=x.marks,r)}
+  const res=this.result(resp);const now=new Date();res.d=now.toLocaleDateString();res.resp=resp;res.time=Math.round((Date.now()-this.d.t0)/60000);
+  store.d.exams.push({d:res.d,s:res.s,p:res.p,sec:res.sec,resp,time:res.time});store.d.draft=null;store.save();this.live=false;this.show(res)},
+ result(resp){const sec=SECTIONS.map(s=>ITEMS.filter(x=>x.sec===s.n).reduce((t,x)=>t+score(x,resp[x.id]),0));const s=sec.reduce((a,b)=>a+b,0);
+  const ok=ITEMS.filter(x=>score(x,resp[x.id])>=x.marks),un=ITEMS.filter(x=>!answered(x,resp[x.id])),bad=ITEMS.filter(x=>score(x,resp[x.id])<x.marks);
+  return {s,p:Math.round(s/TOTAL*100),sec,ok,un,bad}},
+ show(res){const pc=res.p,fb=pc>=90?['Outstanding!','You are ready for the final exam. Keep your knowledge fresh with a game or two.']:pc>=75?['Very good work!','A few gaps left – review your mistakes below and try again.']:pc>=60?['Good effort.','Revise the lessons listed below, then retake the exam.']:pc>=50?['You passed – but keep revising.','Focus on the lessons below, use the Lab, then try again.']:['More revision needed.','Start with the lessons listed below, practise question by question, then try again.'];
+  const byL={};res.bad.forEach(x=>{(byL[x.L]=byL[x.L]||[]).push(x)});const weak=Object.keys(byL).sort((a,b)=>byL[b].length-byL[a].length);
+  const C=2*Math.PI*54;
+  $('#exam').innerHTML=`<h2>Your exam results</h2><div class="res"><div class="ring"><svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="54" fill="none" stroke="var(--soft)" stroke-width="12"/><circle cx="60" cy="60" r="54" fill="none" stroke="${pc>=50?'var(--good)':'var(--bad)'}" stroke-width="12" stroke-linecap="round" stroke-dasharray="${C*pc/100} ${C}" transform="rotate(-90 60 60)"/></svg><div><span><b>${pc}%</b><br>${fmtM(res.s)} / ${TOTAL} marks</span></div></div>
+   <div><h3>${fb[0]}</h3><p>${fb[1]}${weak.length?' Your weakest lesson: <b>'+LBY[weak[0]].title+'</b>.':''}</p>
+   <div class="kpis"><div><b>${TOTAL}</b>total marks</div><div><b>${fmtM(res.s)}</b>marks obtained</div><div><b>${pc}%</b>percentage</div><div><b class="good">${res.ok.length}</b>questions fully correct</div><div><b class="bad">${res.bad.length}</b>questions not fully correct</div><div><b>${res.un.length}</b>unanswered</div></div>
+   <div class="row"><button class="btn pri big" id="r-again">Try again</button><button class="btn big" id="r-rev">Review my answers</button><a class="btn big" href="#mistakes">Practise my mistakes</a></div></div></div>
+   <div class="pgrid" style="margin-top:20px"><div class="pbox"><h3>Marks by section</h3><div class="secbars">${SECTIONS.map((s,k)=>`<div class="mbar"><span>Q${s.n} ${s.title}</span><i><b style="width:${res.sec[k]/s.marks*100}%;background:${res.sec[k]/s.marks>=0.7?'var(--good)':'var(--acc)'}"></b></i><em>${fmtM(res.sec[k])} / ${s.marks}</em></div>`).join('')}</div></div>
+   <div class="pbox"><h3>Questions requiring further revision</h3>${weak.length?weak.map(l=>`<p style="margin:.6em 0 .2em"><b style="color:${LBY[l].color}">${LBY[l].unit}: ${LBY[l].title}</b> – <a href="#learn" data-lesson="${l}">revise this lesson</a></p><ul class="rev">${byL[l].map(x=>`<li>${x.n} ${esc(qShort(x))}</li>`).join('')}</ul>`).join(''):'<p>None – full marks!</p>'}</div></div>`;
+  $('#r-again').onclick=()=>{this.P=null;this.open()};$('#r-rev').onclick=()=>this.review(res.resp);
+  $$('[data-lesson]').forEach(a=>a.onclick=()=>{learn.cur=a.dataset.lesson})},
+ review(resp){$('#exam').innerHTML=`<div class="exbar"><span>Answer review – correct answers and explanations are shown</span><button class="btn pri" id="rv-back">Back to results</button></div><div id="rv-pl"></div>`;
+  Player($('#rv-pl'),ITEMS,'review',{resp,onTicks:P=>{const last=store.d.exams.at(-1);if(last&&last.resp===resp){const r=this.result(P.resp);last.s=r.s;last.p=r.p;last.sec=r.sec;store.save()}}});
+  $('#rv-back').onclick=()=>this.show(Object.assign(this.result(resp),{resp}))}};
+function qShort(x){return x.q||x.term&&('Meaning of “'+x.term+'”')||x.title||(x.b+'____'+x.e)}
+
+function dialog(html,btns){const d=$('#dlg');d.innerHTML=`<div class="dlg" role="dialog" aria-modal="true"><div>${html}<div class="row">${btns.map((b,i)=>`<button class="btn ${i===btns.length-1?'pri':''}" data-i="${i}">${b[0]}</button>`).join('')}</div></div></div>`;
+ $$('[data-i]',d).forEach(b=>b.onclick=()=>{d.innerHTML='';const f=btns[+b.dataset.i][1];f&&f()});$('[data-i]',d).focus()}
+
+/* ---------- MISTAKES ---------- */
+const mistakes={open(){const list=ITEMS.filter(x=>store.d.items[x.id]&&!store.d.items[x.id].ok);
+  if(!list.length){$('#mist').innerHTML=`<div class="pbox" style="text-align:center;padding:40px"><h3>No mistakes to review</h3><p class="muted">${Object.keys(store.d.items).length?'Great – every question you tried is now correct.':'Answer some practice questions or sit the exam first.'}</p><div class="row" style="justify-content:center"><a class="btn pri" href="#practice">Practice questions</a><a class="btn" href="#exam">Final exam</a></div></div>`;return}
+  $('#mist').innerHTML=`<p><b>${list.length}</b> question${list.length>1?'s':''} to fix.</p><div id="mi-pl"></div>`;
+  Player($('#mi-pl'),list,'practice',{lastBtn:'<button class="btn pri" id="mi-done">Refresh my list</button>',after:()=>{const b=$('#mi-done');if(b)b.onclick=()=>this.open()}})}};
+/* ---------- LEARN ---------- */
+const ANIM={
+ L1:`<svg viewBox="0 0 320 220"><style>.cr{animation:cr 4s cubic-bezier(.5,0,1,1) infinite}@keyframes cr{from{transform:translateX(0)}to{transform:translateX(220px)}}.gl{stroke-dasharray:260;animation:gl 4s cubic-bezier(.5,0,1,1) infinite}@keyframes gl{from{stroke-dashoffset:260}to{stroke-dashoffset:0}}</style>
+  <rect x="0" y="78" width="320" height="26" fill="#4a4f57"/><path d="M0 91h320" stroke="#fff" stroke-dasharray="14 12" stroke-width="2"/>
+  <g class="cr"><rect x="10" y="60" width="54" height="18" rx="5" fill="#1F78D1"/><rect x="22" y="48" width="28" height="14" rx="4" fill="#7fb2ea"/><circle cx="22" cy="80" r="6" fill="#222"/><circle cx="52" cy="80" r="6" fill="#222"/><path d="M68 66h22m-6-5 6 5-6 5" stroke="#E8590C" stroke-width="3" fill="none"/></g>
+  <line x1="40" y1="200" x2="300" y2="200" stroke="#333"/><line x1="40" y1="118" x2="40" y2="200" stroke="#333"/><text x="250" y="215" font-size="12">time →</text><text x="2" y="128" font-size="12">distance</text>
+  <path class="gl" d="M40 200 Q170 198 290 122" fill="none" stroke="#1F78D1" stroke-width="3.5"/><text x="150" y="150" font-size="12" fill="#1F78D1">curving up = speeding up</text></svg>`,
+ L2:`<svg viewBox="0 0 320 220"><style>.sa{animation:sa 3s ease-out infinite}@keyframes sa{0%,20%{transform:translateX(0)}100%{transform:translateX(-90px)}}.sb{animation:sb 3s ease-out infinite}@keyframes sb{0%,20%{transform:translateX(0)}100%{transform:translateX(50px)}}.pf{animation:pf 3s infinite}@keyframes pf{0%,25%{opacity:1}35%,100%{opacity:0}}</style>
+  <rect x="0" y="170" width="320" height="50" fill="#dceef7"/>
+  <g class="sa"><circle cx="140" cy="70" r="14" fill="#eec4a0"/><rect x="128" y="86" width="24" height="70" rx="10" fill="#1F78D1"/><rect x="150" y="100" width="18" height="8" rx="4" fill="#1F78D1"/><text x="116" y="62" font-size="12">40 kg</text></g>
+  <g class="sb"><circle cx="190" cy="66" r="17" fill="#eec4a0"/><rect x="175" y="86" width="30" height="80" rx="12" fill="#E8590C"/><rect x="160" y="100" width="18" height="8" rx="4" fill="#E8590C"/><text x="180" y="44" font-size="12">80 kg</text></g>
+  <g class="pf" stroke-width="4" fill="none"><path d="M168 130h50m-8-6 8 6-8 6" stroke="#c62f2f"/><path d="M152 130h-50m8-6-8 6 8 6" stroke="#7B4FD6"/></g>
+  <text x="196" y="150" font-size="12" fill="#c62f2f" class="pf">action</text><text x="70" y="150" font-size="12" fill="#7B4FD6" class="pf">reaction</text><text x="40" y="205" font-size="13">Equal forces · opposite directions · two objects</text></svg>`,
+ L3:`<svg viewBox="0 0 320 220"><style>.bf{animation:bf 2.4s cubic-bezier(.55,0,1,.45) infinite}@keyframes bf{0%,15%{transform:translateY(0)}85%,100%{transform:translateY(122px)}}.pe{animation:pe 2.4s cubic-bezier(.55,0,1,.45) infinite}@keyframes pe{0%,15%{width:110px}85%,100%{width:4px}}.ke{animation:ke 2.4s cubic-bezier(.55,0,1,.45) infinite}@keyframes ke{0%,15%{width:4px}85%,100%{width:110px}}</style>
+  <rect x="30" y="20" width="8" height="160" fill="#8a5a2a"/><rect x="30" y="40" width="80" height="8" fill="#b07c45"/><rect x="30" y="100" width="80" height="8" fill="#b07c45"/><rect x="0" y="180" width="320" height="6" fill="#999"/>
+  <circle class="bf" cx="100" cy="28" r="12" fill="#2E8B57"/><path d="M128 40v120" stroke="#7B4FD6" stroke-width="3"/><path d="M122 150l6 12 6-12" fill="#7B4FD6"/><text x="134" y="110" font-size="12" fill="#7B4FD6">gravity</text>
+  <text x="180" y="60" font-size="13">Potential</text><rect x="180" y="66" width="110" height="12" rx="6" fill="#e5e5e5"/><rect class="pe" x="180" y="66" height="12" rx="6" fill="#1F78D1"/>
+  <text x="180" y="104" font-size="13">Kinetic</text><rect x="180" y="110" width="110" height="12" rx="6" fill="#e5e5e5"/><rect class="ke" x="180" y="110" height="12" rx="6" fill="#E8590C"/><text x="180" y="150" font-size="12">Higher shelf = more stored energy</text></svg>`,
+ L4:`<svg viewBox="0 0 320 220"><style>.bl{animation:bl 3s ease-in-out infinite alternate}@keyframes bl{from{transform:translateX(40px)}to{transform:translateX(0)}}.hr{animation:hr 3s ease-in-out infinite alternate;transform-origin:90px 110px}@keyframes hr{from{transform:skewX(0)}to{transform:skewX(-18deg)}}</style>
+  <circle cx="80" cy="110" r="40" fill="#eec4a0"/><g class="hr" stroke="#5a3820" stroke-width="3">${[...Array(9)].map((_,i)=>`<path d="M${50+i*8} ${80-Math.sin(i/8*3.14)*10} l${10+i} -20"/>`).join('')}</g>
+  ${[[64,104],[84,122],[96,98]].map(p=>`<circle cx="${p[0]}" cy="${p[1]}" r="8" fill="#d63a3a"/><text x="${p[0]}" y="${p[1]+4}" font-size="12" text-anchor="middle" fill="#fff">+</text>`).join('')}
+  <g class="bl"><ellipse cx="220" cy="90" rx="42" ry="50" fill="#E8590C"/><path d="M220 140 q-6 30 4 70" stroke="#666" fill="none"/>${[[205,80],[232,72],[214,106],[238,100]].map(p=>`<circle cx="${p[0]}" cy="${p[1]}" r="8" fill="#286edc"/><text x="${p[0]}" y="${p[1]+4}" font-size="13" text-anchor="middle" fill="#fff">−</text>`).join('')}</g>
+  <text x="80" y="200" font-size="13">Opposite charges attract – without touching</text></svg>`,
+ L5:`<svg viewBox="0 0 320 220"><style>.fl{stroke-dasharray:6 6;animation:fl 1.2s linear infinite}@keyframes fl{to{stroke-dashoffset:-12}}.cp{animation:cp 4s ease-in-out infinite alternate;transform-origin:270px 60px}@keyframes cp{from{transform:rotate(-20deg)}to{transform:rotate(20deg)}}</style>
+  <g fill="none" stroke="#7B4FD6" stroke-width="2" class="fl"><path d="M200 110 C230 30 90 30 120 110"/><path d="M200 110 C250 0 70 0 120 110"/><path d="M200 110 C230 190 90 190 120 110"/><path d="M200 110 C250 220 70 220 120 110"/></g>
+  <rect x="160" y="96" width="60" height="28" fill="#d63a3a"/><rect x="100" y="96" width="60" height="28" fill="#286edc"/><text x="190" y="115" font-size="16" font-weight="700" fill="#fff" text-anchor="middle">N</text><text x="130" y="115" font-size="16" font-weight="700" fill="#fff" text-anchor="middle">S</text>
+  <circle cx="270" cy="60" r="22" fill="#fff" stroke="#333"/><g class="cp"><path d="M270 44 l5 16 h-10z" fill="#d63a3a"/><path d="M270 76 l5 -16 h-10z" fill="#bbb"/></g>
+  <text x="30" y="212" font-size="12">Field lines: north → south · strongest at the poles</text></svg>`};
+function keyNotesHTML(){return `<div class="lhead" style="--c:#0b5563"><div><small>Part 2 of the revision sheet</small><h2>Key notes – definitions and equations</h2><p>Everything on the final exam, in one place.</p></div>
+  <div class="anim" style="padding:14px;flex-direction:column;align-items:stretch"><table class="eq"><tr><th>Quantity</th><th>Equation</th><th>Unit</th></tr>${EQUATIONS.map(e=>`<tr><td>${e[0]}</td><td><b>${e[1]}</b></td><td>${e[2]}</td></tr>`).join('')}</table></div></div>
+  <div class="ideas"><div><h3>Worked examples</h3><ul>${EQUATIONS.map(e=>`<li><b>${e[0]}:</b> ${e[3]}</li>`).join('')}</ul>
+   <h3 style="margin-top:1em">Remember</h3><ul class="star">${REMEMBER.map(r=>`<li>${r}</li>`).join('')}</ul>
+   <div class="calc"><h3>Try the equations</h3><div class="row"><label>Distance <input id="kc-d" type="number" value="100" min="0"> m</label><label>Time <input id="kc-t" type="number" value="20" min="0.1"> s</label></div><p id="kc-s"></p>
+    <div class="row"><label>Initial velocity <input id="kc-u" type="number" value="4"> m/s</label><label>Final velocity <input id="kc-v" type="number" value="16"> m/s</label><label>Time <input id="kc-t2" type="number" value="6" min="0.1"> s</label></div><p id="kc-a"></p></div></div>
+  <div>${LESSONS.map(l=>`<h3 style="color:${l.color};margin-top:.6em">${l.unit}: ${l.title} <small class="muted" style="font-weight:400">(${l.pages})</small></h3><table class="terms">${l.vocab.map(v=>`<tr><td><b>${v[0]}</b></td><td>${v[1]}</td></tr>`).join('')}</table>`).join('')}</div></div>`}
+function bindKeyCalc(){const n=id=>+$('#'+id).value,f=x=>+x.toFixed(2);const up=()=>{const d=n('kc-d'),t=n('kc-t'),u=n('kc-u'),v=n('kc-v'),t2=n('kc-t2');
+  $('#kc-s').innerHTML=t>0?`Speed = ${d} m ÷ ${t} s = <b>${f(d/t)} m/s</b>`:'Time must be more than 0.';$('#kc-a').innerHTML=t2>0?`Acceleration = (${v} − ${u}) ÷ ${t2} = ${f(v-u)} ÷ ${t2} = <b>${f((v-u)/t2)} m/s²</b>${v<u?' (negative: slowing down)':''}`:'Time must be more than 0.'};
+ $$('.calc input').forEach(i=>i.oninput=up);up()}
+const learn={cur:'L1',open(){
+  $('#ltabs').innerHTML=LESSONS.map(l=>`<button style="--c:${l.color}" class="${l.id===this.cur?'on':''}" data-l="${l.id}"><small>${l.unit}</small>${l.title}</button>`).join('')+`<button style="--c:#0b5563" class="${this.cur==='KN'?'on':''}" data-l="KN"><small>Part 2</small>Key notes &amp; equations</button>`;
+  $$('#ltabs button').forEach(b=>b.onclick=()=>{this.cur=b.dataset.l;this.open()});
+  if(this.cur==='KN'){$('#lesson').innerHTML=keyNotesHTML();bindKeyCalc();return}
+  const l=LBY[this.cur];store.d.lessons[l.id]=true;store.save();
+  $('#lesson').innerHTML=`<div class="lhead" style="--c:${l.color}"><div><small>${l.unit} · ${l.pages}</small><h2>${l.title}</h2><p>${l.concept}</p>
+    <div class="row"><a class="btn" style="background:#fff;color:#13212b" href="#lab-${l.lab}">Try it in the 3D lab</a><a class="btn" style="background:transparent;color:#fff;border-color:#fff" href="#practice-${l.id}">Practise this lesson</a></div></div>
+    <div class="anim">${ANIM[l.id]}</div></div>
+   <div class="ideas"><div><h3>Key ideas</h3><ul>${l.ideas.map(i=>`<li>${i}</li>`).join('')}</ul>
+    <div class="vid"><svg width="40" height="40" viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="10" fill="#d93a3a"/><path d="M16 12l12 8-12 8z" fill="#fff"/></svg>
+     <div><b>Watch short videos</b><br><a href="https://www.youtube.com/results?search_query=${encodeURIComponent(l.video)}" target="_blank" rel="noopener">Search YouTube for “${esc(l.video)}”</a><br><small class="muted">Opens YouTube in a new tab (needs internet). The animation above and the 3D lab explain the idea here, even offline.</small></div></div></div>
+    <div><h3>Vocabulary cards</h3><p class="muted" style="margin-top:0">Tap a card to flip it.</p><div class="flips" style="--c:${l.color}">${l.vocab.map(v=>`<button class="flip"><span><i>${v[0]}</i><i>${v[1]}</i></span></button>`).join('')}</div></div></div>`;
+  $$('.flip').forEach(f=>f.onclick=()=>f.classList.toggle('on'))}};
+/* ---------- LAB controller ---------- */
+const lab={cur:'motion',v:null,mod:null,
+ ensure(){if(this.v)return;this.v=new View3D($('#labcv'),{});
+  $('#labtabs').innerHTML=LABS.map(m=>`<button style="--c:${LBY[m.L].color}" data-m="${m.id}">${m.title}</button>`).join('');
+  $$('#labtabs button').forEach(b=>b.onclick=()=>{this.cur=b.dataset.m;this.open()});
+  $('#lb-reset').onclick=()=>this.v.reset();$('#lb-in').onclick=()=>this.v.zoom(0.85);$('#lb-out').onclick=()=>this.v.zoom(1.18);
+  $('#lb-lab').onclick=e=>{this.v.showLabels=!this.v.showLabels;e.target.textContent='Labels: '+(this.v.showLabels?'on':'off')};
+  this.v.onPick=id=>{$('#labinfo').innerHTML=id?(this.mod.pick(id)||'Click any part of the model to learn about it.'):'Click any part of the model to learn about it.'}},
+ open(){this.ensure();const m=LABS.find(x=>x.id===this.cur)||LABS[0];this.mod=m;
+  $$('#labtabs button').forEach(b=>b.classList.toggle('on',b.dataset.m===m.id));
+  this.v.home=Object.assign({yaw:0.6,pitch:0.35,dist:10,target:[0,0,0]},m.cam);this.v.minD=m.cam.min||3;this.v.maxD=m.cam.max||30;this.v.reset();this.v.selected=null;
+  this.v.after=m.after?g=>m.after(this.v,g):null;this.v.pickFallback=m.fall?(x,y)=>m.fall(x,y):null;
+  $('#labtitle').textContent=m.title;$('#labintro').textContent=m.intro;m.init();m.running=false;
+  $('#labctl').innerHTML=m.ui();m.bind($('#labctl'));$('#labinfo').textContent='Click any part of the model to learn about it.';
+  store.d.labs[m.id]=true;store.save();requestAnimationFrame(()=>this.v.resize())},
+ frame(dt){if(!this.mod)return;this.mod.step(dt);this.v.begin();this.mod.render(this.v);this.v.draw()}};/* ---------- dashboard hero: a 3D bar magnet with its field ---------- */
+const hero={v:null,ensure(){if(this.v)return;this.v=new View3D($('#herocv'),{yaw:0.5,pitch:0.6,dist:11,min:6,max:20,target:[0,0.3,0]});this.S=[[1.3,1],[-1.3,-1]];this.L=traceField(this.S,5,6.5);
+  this.v.after=g=>signsAfter(this.v,g,[{p:[0.75,0.71,0],t:'N',size:0.42},{p:[-0.75,0.71,0],t:'S',size:0.42}]);
+  this.v.onPick=id=>{$('#heroTip').innerHTML=id==='hN'?'<b>North pole:</b> field lines leave here.':id==='hS'?'<b>South pole:</b> field lines return here.':id==='hc'?'<b>Compass:</b> the red end points along the field.':'Drag to turn the magnet · click a pole or a compass'}},
+ frame(dt){const v=this.v;if(!v.ptrs.size)v.yaw+=dt*0.12;v.begin();drawField(v,this.L,{y:0.4,col:[190,160,255],alpha:0.7});magnetModel(v,-1.5,1.5,0.4,true,'h');
+  for(let x=-4;x<=4;x+=1.33)for(let z=-3;z<=3;z+=1.5){if(Math.abs(z)<0.8&&Math.abs(x)<2.2)continue;const [ex,ez]=fieldAt(this.S,x,z),m=Math.hypot(ex,ez)||1,d=[ex/m,0,ez/m],s=[-d[2],0,d[0]],c=[x,0.02,z];
+   v.face([V3.add(c,V3.mul(d,0.4)),V3.add(c,V3.mul(s,0.1)),V3.sub(c,V3.mul(d,0.0)),V3.add(c,V3.mul(s,-0.1))],[230,70,70],{ds:true,flat:true,id:'hc'});v.face([V3.sub(c,V3.mul(d,0.4)),V3.add(c,V3.mul(s,-0.1)),c,V3.add(c,V3.mul(s,0.1))],[235,235,240],{ds:true,flat:true,id:'hc'})}
+  v.draw()}};
+
+/* ---------- GAMES ---------- */
+const GAMES=[
+ {id:'graphs',L:'L1',t:'Motion graph match',d:'Read distance–time and speed–time graphs: is it stopped, steady, speeding up or slowing down?'},
+ {id:'calc',L:'L1',t:'Speed and acceleration calculator',d:'Solve quick speed and acceleration problems with the two key equations.'},
+ {id:'laws',L:'L2',t:'Newton’s law detective',d:'Which of Newton’s three laws explains each everyday situation?'},
+ {id:'forces',L:'L3',t:'Gravity, friction or air resistance?',d:'Sort situations by the force that causes them.'},
+ {id:'charges',L:'L4',t:'Attract or repel?',d:'Predict what happens between charges and magnetic poles.'},
+ {id:'magnetic',L:'L5',t:'Magnetic or not?',d:'Sort everyday objects: does a magnet pull on them?'},
+ {id:'blitz',L:'L3',t:'60-second challenge',d:'Quick questions from all five lessons against the clock.'},
+ {id:'team',L:'L2',t:'Class team battle',d:'Team A vs Team B on the classroom screen. Take turns!'}];
+function miniGraph(type,shape){const P={flat:type==='vt'?'M20 60 L180 60':'M20 70 L180 70',line:'M20 110 L180 20',curveUp:'M20 110 Q130 108 180 20',curveDown:'M20 110 Q60 22 180 20',down:'M20 25 L180 105',zero:'M20 110 L180 110'}[shape];
+ return `<svg viewBox="0 0 200 130" class="mg"><line x1="20" y1="110" x2="195" y2="110" stroke="currentColor"/><line x1="20" y1="8" x2="20" y2="110" stroke="currentColor"/><text x="150" y="126" font-size="11" fill="currentColor">time →</text><text x="24" y="16" font-size="11" fill="currentColor">${type==='dt'?'distance':'speed'}</text><path d="${P}" stroke="${type==='dt'?'#1F78D1':'#E8590C'}" stroke-width="4" fill="none"/></svg>`}
+function calcRound(){if(Math.random()<0.5){const t=[2,4,5,10,20][Math.random()*5|0],s=[3,4,5,6,8,10,12,15][Math.random()*8|0],d=s*t;
+  const o=[...new Set([s,d*t,d+t,Math.max(1,d-t),s*2])].slice(0,4);return [`A runner covers <b>${d} m</b> in <b>${t} s</b>. What is the average speed?`,shuffle(o).map(x=>x+' m/s'),null,`Speed = distance ÷ time = ${d} ÷ ${t} = ${s} m/s.`,s+' m/s']}
+ const t=[2,3,4,5,6][Math.random()*5|0],a=[1,2,3,4][Math.random()*4|0],u=[0,2,3,4,5][Math.random()*5|0],v=u+a*t;
+ const o=[...new Set([a,v-u,(v+u)/t,v/t,a+1])].filter(x=>Number.isFinite(x)).map(x=>+x.toFixed(1)).filter((x,i,A)=>A.indexOf(x)===i).slice(0,4);
+ return [`A bike speeds up from <b>${u} m/s</b> to <b>${v} m/s</b> in <b>${t} s</b>. What is its acceleration?`,shuffle(o).map(x=>x+' m/s²'),null,`Acceleration = (${v} − ${u}) ÷ ${t} = ${v-u} ÷ ${t} = ${a} m/s².`,a+' m/s²']}
+const pairCard=(a,b)=>{const c=x=>x==='+'?'#d63a3a':x==='−'?'#286edc':x==='N'?'#d63a3a':x==='S'?'#286edc':'#7B4FD6';const one=x=>x.length<=1?`<b class="pc" style="background:${c(x)}">${x}</b>`:`<span class="pt">${esc(x)}</span>`;
+ return `<div class="pairs">${one(a)}${b?'<span style="font-size:26px">↔</span>'+one(b):''}</div>`};
+const games={cur:null,level:'easy',
+ open(){const N=k=>this.level==='easy'?k[0]:k[1];
+  $('#glevel').innerHTML=`<span class="muted">Difficulty:</span><button class="chip ${this.level==='easy'?'on':''}" data-lv="easy">Easy (short rounds)</button><button class="chip ${this.level==='hard'?'on':''}" data-lv="hard">Challenge (more rounds, less time)</button>`;
+  $$('#glevel [data-lv]').forEach(b=>b.onclick=()=>{this.level=b.dataset.lv;this.open()});
+  $('#gpick').innerHTML=GAMES.map(g=>`<button class="gcard" style="--c:${LBY[g.L].color}" data-g="${g.id}"><small style="color:${LBY[g.L].color};font-weight:600">${LBY[g.L].unit}</small><b>${g.t}</b><em>${g.d}</em><span class="meta">${store.d.games[g.id]!=null?'Best: '+store.d.games[g.id]+' points':'Not played yet'}</span></button>`).join('');
+  $$('#gpick [data-g]').forEach(b=>b.onclick=()=>this.start(b.dataset.g))},
+ start(id){this.cur=id;this.tok=null;const st=$('#gstage');st.hidden=false;st.scrollIntoView({behavior:'smooth',block:'start'});const hard=this.level==='hard',NR=hard?10:6;
+  const g=GAMES.find(x=>x.id===id);const S={score:0,streak:0,i:0};this.S=S;
+  const head=(r,n,extra='')=>`<div class="ghead"><h3 style="margin:0">${g.t}</h3><div class="sc"><span>Round ${Math.min(r+1,n)} / ${n}</span><span>Score ${S.score}</span><span>Streak ${S.streak}${S.streak>=3?' 🔥':''}</span>${extra}</div></div>`;
+  const finish=(max)=>{const best=store.d.games[id];const nb=best==null||S.score>best;if(nb){store.d.games[id]=S.score;store.save()}
+   const stars=S.score>=max*0.85?3:S.score>=max*0.6?2:S.score>=max*0.3?1:0;const all=GAMES.every(x=>store.d.games[x.id]!=null);
+   st.innerHTML=`<div class="ends"><div class="trophy">${stars===3?'🏆':stars===2?'🥈':stars===1?'🥉':'🎯'}</div><div class="big">${S.score}</div><p>points out of ${max} · <span class="stars">${'★'.repeat(stars)}${'☆'.repeat(3-stars)}</span>${nb?' · <b>new best!</b>':''}</p><p>${stars===3?'Brilliant – physics champion!':stars===2?'Great job! Play again to beat your best.':'Good try! Revise the lesson and play again.'}</p>
+    ${all?'<p class="note" style="display:inline-block">🎓 <b>Achievement unlocked:</b> you have played every game!</p>':''}
+    <div class="row" style="justify-content:center"><button class="btn pri big" id="g-again">Play again</button><button class="btn big" id="g-back">All games</button><a class="btn big" href="#learn-${g.L}">Revise the lesson</a></div></div>`;
+   $('#g-again').onclick=()=>this.start(id);$('#g-back').onclick=()=>{st.hidden=true;this.open()};this.open()};
+  const award=ok=>{if(ok){S.streak++;S.score+=10+Math.min(5,S.streak-1)*2}else S.streak=0};
+  const ask=(rounds,render,max)=>{const step=()=>{if(S.i>=rounds.length)return finish(max);render(rounds[S.i],ok=>{award(ok)},()=>{S.i++;step()})};step()};
+  const mc=(rounds,max,build)=>ask(rounds,(r,ok,next)=>{const [prompt,opts,ans0,why,extra,ansText]=build(r);const ans=ans0==null?opts.indexOf(ansText):ans0;
+   st.innerHTML=head(S.i,rounds.length)+(extra||'')+`<div class="prompt">${prompt}</div><div class="opts">${opts.map((o,k)=>`<button class="opt" data-k="${k}">${esc(o)}</button>`).join('')}</div><div id="gfb"></div>`;
+   $$('.opt',st).forEach(b=>b.onclick=()=>{const k=+b.dataset.k,good=k===ans;ok(good);$$('.opt',st).forEach(x=>{x.disabled=true;if(+x.dataset.k===ans)x.classList.add('ok');else if(x===b)x.classList.add('no','shake')});
+    $('#gfb').innerHTML=`<div class="fb ${good?'pop':''}"><b class="${good?'good':'bad'}">${good?'Correct! +'+(10+Math.min(5,S.streak-1)*2):'Not this time.'}</b> ${why}</div><div class="row"><button class="btn pri" id="gnext">${S.i+1<rounds.length?'Next →':'See my score'}</button></div>`;$('#gnext').onclick=next;$('#gnext').focus()})},max);
+  const sorter=(bins,cards,max)=>ask(cards,(c,ok,next)=>{st.innerHTML=`<div class="gr">`+head(S.i,cards.length)+`<p class="muted">Drag the card into the right box, or tap a box.</p><div style="text-align:center"><span class="card1" data-drag="c" tabindex="0">${esc(c[0])}</span></div>
+    <div class="bins">${bins.map(b=>`<div class="bin" data-drop="${b}" role="button" tabindex="0">${b}</div>`).join('')}</div><div id="gfb"></div></div>`;
+   let done=false;const go=b=>{if(done)return;done=true;const good=b===c[1];ok(good);$$('.bin',st).forEach(x=>{if(x.dataset.drop===c[1])x.style.borderColor='var(--good)';if(x.dataset.drop===b&&!good)x.style.borderColor='var(--bad)'});
+    $('#gfb').innerHTML=`<div class="fb ${good?'pop':''}"><b class="${good?'good':'bad'}">${good?'Correct!':'Not quite.'}</b> “${esc(c[0])}” → <b>${c[1]}</b>.${c[2]?' '+c[2]:''}</div><div class="row"><button class="btn pri" id="gnext">${S.i+1<cards.length?'Next card →':'See my score'}</button></div>`;$('#gnext').onclick=next};
+   dnd($('.gr',st),{onDrop:(v,el)=>go(el.dataset.drop),onTap:()=>{}});$$('.bin',st).forEach(b=>{b.onclick=()=>go(b.dataset.drop);b.onkeydown=e=>{if(e.key==='Enter')go(b.dataset.drop)}})},max);
+  if(id==='graphs'){const R=shuffle(G_GRAPHS).slice(0,Math.min(NR,8));mc(R,R.length*20,r=>[`What does this ${r[0]==='dt'?'distance–time':'speed–time'} graph show?`,G_GRAPH_OPTS,G_GRAPH_OPTS.indexOf(r[2]),r[3],`<div class="gwrap">${miniGraph(r[0],r[1])}</div>`])}
+  if(id==='calc'){const R=[...Array(NR)].map(calcRound);mc(R,R.length*20,r=>[r[0],r[1],null,r[3],'',r[4]])}
+  if(id==='laws'){const R=shuffle(G_LAWS[1]).slice(0,NR);mc(R,R.length*20,r=>[esc(r[0]),G_LAWS[0],G_LAWS[0].indexOf(r[1]),r[2]])}
+  if(id==='forces'){const C=shuffle(G_FORCES[1]).slice(0,hard?12:8);sorter(G_FORCES[0],C,C.length*20)}
+  if(id==='charges'){const R=shuffle(G_PAIRS).slice(0,NR);mc(R,R.length*20,r=>['Attract or repel?',['Attract','Repel'],r[2]==='Attract'?0:1,r[3],pairCard(r[0],r[1])])}
+  if(id==='magnetic'){const C=shuffle(G_MAGNETIC[1]).slice(0,hard?14:8);sorter(G_MAGNETIC[0],C,C.length*20)}
+  if(id==='blitz'){let left=hard?60:90,qs=shuffle(G_BLITZ),k=0;S.n=0;const tok={};this.tok=tok;const tick=setInterval(()=>{left--;const t=$('#bt');if(!t||this.tok!==tok){clearInterval(tick);return}t.textContent=left+' s';if(left<=0){clearInterval(tick);finish(qs.length*10)}},1000);
+   const show=()=>{const q=qs[k%qs.length];st.innerHTML=`<div class="ghead"><h3 style="margin:0">${hard?'60':'90'}-second challenge</h3><div class="sc"><span id="bt">${left} s</span><span>Score ${S.score}</span><span>Answered ${S.n}</span></div></div>
+    <div class="prompt">${esc(q[0])}</div><div class="opts">${q[1].map((o,j)=>`<button class="opt" data-k="${j}">${esc(o)}</button>`).join('')}</div>`;
+    $$('.opt',st).forEach(b=>b.onclick=()=>{const good=+b.dataset.k===q[2];b.classList.add(good?'ok':'no');S.n++;if(good)S.score+=10;else S.score=Math.max(0,S.score-3);k++;setTimeout(()=>{if(left>0&&this.tok===tok)show()},350)})};show()}
+  if(id==='team'){const qs=shuffle(G_BLITZ).slice(0,hard?16:10),T=[0,0];let k=0;const show=()=>{if(k>=qs.length){const w=T[0]===T[1]?'It’s a draw!':`Team ${T[0]>T[1]?'A':'B'} wins!`;S.score=Math.max(...T);if(store.d.games.team==null||S.score>store.d.games.team){store.d.games.team=S.score;store.save()}
+     st.innerHTML=`<div class="ends"><div class="trophy">🏆</div><div class="big">${w}</div><p>Team A: ${T[0]} · Team B: ${T[1]}</p><div class="row" style="justify-content:center"><button class="btn pri big" id="g-again">Play again</button><button class="btn big" id="g-back">All games</button></div></div>`;
+     $('#g-again').onclick=()=>this.start('team');$('#g-back').onclick=()=>{st.hidden=true;this.open()};return}
+    const q=qs[k],t=k%2;st.innerHTML=`<div class="team"><div class="${t===0?'turn':''}">Team A<b>${T[0]}</b></div><div class="${t===1?'turn':''}">Team B<b>${T[1]}</b></div></div><p><b>Team ${t?'B':'A'}</b>, it’s your turn – question ${k+1} of ${qs.length}.</p>
+     <div class="prompt">${esc(q[0])}</div><div class="opts">${q[1].map((o,j)=>`<button class="opt" data-k="${j}">${esc(o)}</button>`).join('')}</div><div id="gfb"></div>`;
+    $$('.opt',st).forEach(b=>b.onclick=()=>{const good=+b.dataset.k===q[2];if(good)T[t]++;$$('.opt',st).forEach(x=>{x.disabled=true;if(+x.dataset.k===q[2])x.classList.add('ok');else if(x===b)x.classList.add('no')});
+     $('#gfb').innerHTML=`<div class="fb"><b class="${good?'good':'bad'}">${good?'Point to Team '+(t?'B':'A')+'!':'No point.'}</b> The answer is <b>${esc(q[1][q[2]])}</b>.</div><div class="row"><button class="btn pri" id="gnext">Next team →</button></div>`;$('#gnext').onclick=()=>{k++;show()}})};show()}
+ }};
+
+/* ---------- TEACHER ---------- */
+function keyAnswer(x){return x.type==='fib'?`${esc(x.b)}<mark>${esc(x.w)}</mark>${esc(x.e)}`:x.type==='mcq'?`${esc(x.q)} <mark>${'ABCD'[x.a]}: ${esc(x.o[x.a])}</mark>`:`${esc(x.q)}<br><mark>${esc(x.model)}</mark>`}
+const SLIDES=()=>{const S=[{h:'Grade 8 Science – Final Exam Revision',b:`<p class="big">Five lessons · Units 3 and 4</p><ul>${LESSONS.map(l=>`<li style="color:${l.color}"><b>${l.unit}:</b> ${l.title}</li>`).join('')}</ul><p>Prepared by Te. Abbas Mamdouh</p>`}];
+ for(const l of LESSONS){S.push({h:l.title,sub:l.unit+' · '+l.pages,c:l.color,b:`<p class="big">${l.concept}</p><div class="sl2"><ul>${l.ideas.slice(0,5).map(i=>`<li>${i}</li>`).join('')}</ul><div class="slanim">${ANIM[l.id]}</div></div>`});
+  S.push({h:l.title+': key terms',sub:l.unit,c:l.color,b:`<table class="terms big">${l.vocab.map(v=>`<tr><td><b>${v[0]}</b></td><td>${v[1]}</td></tr>`).join('')}</table>`})}
+ S.push({h:'Important equations',c:'#0b5563',b:`<table class="terms big">${EQUATIONS.map(e=>`<tr><td><b>${e[0]}</b></td><td>${e[1]}<br><small>Unit: ${e[2]} · ${e[3]}</small></td></tr>`).join('')}</table>`});
+ S.push({h:'Remember',c:'#0b5563',b:`<ul class="star big">${REMEMBER.map(r=>`<li>${r}</li>`).join('')}</ul>`});
+ for(const x of ITEMS)S.push({h:`Question ${x.n}`,sub:SECTIONS[x.sec-1].title,c:LBY[x.L].color,q:x});return S};
+const teacher={show:true,open(){const secs=SECTIONS.map(s=>`<div class="pbox"><h3>Question ${s.n}: ${s.title} <small class="muted">(${s.marks} marks)</small></h3>${s.n<=2?`<p class="muted" style="font-size:14px">Word bank: ${(s.n===1?Q1_BANK:Q2_BANK).join(' · ')}</p>`:''}
+   <ol class="akey">${ITEMS.filter(x=>x.sec===s.n).map(x=>`<li><span class="qn">${x.n}</span> ${keyAnswer(x)}${x.type==='sa'?`<div class="muted" style="font-size:14px">Marking: ${x.crit.map(c=>c[0]).join(' (1) · ')} (1)</div>`:''} <small class="muted">· ${LBY[x.L].unit}</small></li>`).join('')}</ol></div>`).join('');
+  $('#teach').innerHTML=`<div class="row"><button class="btn pri big" id="t-pres">▶ Start presentation mode</button><button class="btn big" id="t-fs">⛶ Full screen</button><button class="btn big" id="t-show">${this.show?'Hide':'Show'} answers</button><button class="btn big" id="t-reset">Reset all activities</button></div>
+   <div class="pbox" style="margin:12px 0"><h3>Go directly to a lesson</h3><div class="chips">${LESSONS.map(l=>`<a class="chip" style="text-decoration:none;display:inline-flex;align-items:center;border-color:${l.color}" href="#learn-${l.id}">${l.unit}: ${l.title}</a>`).join('')}<a class="chip" style="text-decoration:none;display:inline-flex;align-items:center" href="#learn-KN">Key notes</a></div>
+   <div class="chips">${LABS.map(m=>`<a class="chip" style="text-decoration:none;display:inline-flex;align-items:center" href="#lab-${m.id}">Lab: ${m.title}</a>`).join('')}</div></div>
+   <h3>Answer key (${TOTAL} marks)</h3><p class="muted" style="font-size:14px">The revision sheet prints no marks, so this app gives 1 mark per blank or choice and 2 marks per short answer (one per marking point).</p><div class="pgrid ${this.show?'':'hidekey'}" id="t-key">${secs}</div>`;
+  $('#t-show').onclick=()=>{this.show=!this.show;this.open()};$('#t-fs').onclick=toggleFS;$('#t-pres').onclick=()=>pres.start();
+  $('#t-reset').onclick=()=>dialog('<h3>Reset all activities?</h3><p>This clears every saved answer, exam, game score and badge in this browser.</p>',[['Cancel',null],['Reset',()=>{store.d={items:{},games:{},labs:{},lessons:{},exams:[],draft:null};store.save();exam.P=null;exam.live=false;LABS.forEach(m=>{m.running=false;m.init&&m.init()});this.open()}]])}};
+function toggleFS(){try{if(document.fullscreenElement)document.exitFullscreen();else document.documentElement.requestFullscreen()}catch(e){}}
+const pres={i:0,start(){this.S=SLIDES();this.i=0;this.rev=false;const d=$('#pres');d.hidden=false;this.draw();try{d.requestFullscreen&&d.requestFullscreen().catch(()=>{})}catch(e){}
+  this.kh=e=>{if(e.key==='ArrowRight'||e.key===' '||e.key==='PageDown'){e.preventDefault();this.go(1)}else if(e.key==='ArrowLeft'||e.key==='PageUp')this.go(-1);else if(e.key==='Escape')this.end();else if(e.key==='a'||e.key==='A'){this.rev=!this.rev;this.draw()}};addEventListener('keydown',this.kh)},
+ go(k){this.i=clamp(this.i+k,0,this.S.length-1);this.rev=false;this.draw()},
+ end(){$('#pres').hidden=true;removeEventListener('keydown',this.kh);if(document.fullscreenElement)document.exitFullscreen().catch(()=>{})},
+ draw(){const s=this.S[this.i],x=s.q;let body=s.b||'';
+  if(x){body=`<p class="big qline">${x.type==='fib'?esc(x.b)+`<span class="pslot">${this.rev?esc(x.w):'________'}</span>`+esc(x.e):esc(x.q)}</p>`+
+   (x.type==='fib'?`<p class="wb">${x.bank.map(w=>`<span>${esc(w)}</span>`).join('')}</p>`:'')+(x.type==='mcq'?`<ol class="popts">${x.o.map((o,k)=>`<li class="${this.rev&&k===x.a?'ok':''}"><b>${'ABCD'[k]}</b> ${esc(o)}</li>`).join('')}</ol>`:'')+
+   (this.rev?`<div class="pans">${x.type==='sa'?'<b>Model answer:</b> '+esc(x.model):'<b>Why:</b> '+x.why}</div>`:'')}
+  $('#pres').innerHTML=`<div class="slide" style="--c:${s.c||'#0b5563'}"><header><small>${s.sub||'Grade 8 Science · Final revision'}</small><h2>${s.h}</h2></header><div class="sbody">${body}</div>
+   <footer><button class="btn" data-p="-1">← Back</button>${x?`<button class="btn pri" id="p-rev">${this.rev?'Hide':'Reveal'} answer (A)</button>`:''}<span class="pdots"><i style="width:${(this.i+1)/this.S.length*100}%"></i></span><span>${this.i+1} / ${this.S.length}</span><button class="btn" data-p="1">Next →</button><button class="btn" id="p-x">Exit (Esc)</button></footer></div>`;
+  $$('#pres [data-p]').forEach(b=>b.onclick=()=>this.go(+b.dataset.p));$('#p-x').onclick=()=>this.end();const r=$('#p-rev');if(r)r.onclick=()=>{this.rev=!this.rev;this.draw()}}};
+/* ---------- PROGRESS ---------- */
+function mastery(L){const it=ITEMS.filter(x=>x.L===L),m=it.reduce((s,x)=>s+x.marks,0),got=it.reduce((s,x)=>s+(store.d.items[x.id]&&store.d.items[x.id].ok?x.marks:0),0),tried=it.filter(x=>store.d.items[x.id]).length;return {p:Math.round(got/m*100),tried,n:it.length}}
+const progress={open(){const ex=store.d.exams,last=ex.at(-1),tried=Object.keys(store.d.items).length,ok=ITEMS.filter(x=>store.d.items[x.id]&&store.d.items[x.id].ok).length;
+  $('#prog').innerHTML=`<div class="kpis" style="margin-bottom:16px"><div><b>${ok} / ${ITEMS.length}</b>questions correct</div><div><b>${tried}</b>questions tried</div><div><b>${ex.length}</b>exams taken</div><div><b>${last?last.p+'%':'–'}</b>last exam</div><div><b>${ex.length?Math.max(...ex.map(e=>e.p))+'%':'–'}</b>best exam</div></div>
+  <div class="pgrid"><div class="pbox"><h3>Lesson mastery</h3>${LESSONS.map(l=>{const m=mastery(l.id);return `<div class="mbar"><span style="color:${l.color};font-weight:600">${l.unit.split(' · ')[0]}, ${l.unit.split(' · ')[1]}</span><i><b style="width:${m.p}%;background:${l.color}"></b></i><em>${m.p}%</em></div>`}).join('')}<p class="muted" style="font-size:13px">Share of each lesson’s marks you have answered correctly.</p></div>
+   <div class="pbox"><h3>Exam scores over time</h3><div class="fig md"><svg id="exchart" role="img" aria-label="Exam scores over time"></svg></div></div>
+   <div class="pbox"><h3>Last exam by section</h3>${last?`<div class="secbars">${SECTIONS.map((s,k)=>`<div class="mbar"><span>Q${s.n} ${s.title}</span><i><b style="width:${last.sec[k]/s.marks*100}%;background:var(--teal2)"></b></i><em>${fmtM(last.sec[k])} / ${s.marks}</em></div>`).join('')}</div>`:'<p class="muted">Take the final exam simulation to see this.</p>'}</div>
+   <div class="pbox"><h3>Games – best scores</h3>${GAMES.map(g=>`<div class="mbar"><span>${g.t}</span><i><b style="width:${Math.min(100,(store.d.games[g.id]||0)/2)}%;background:${LBY[g.L].color}"></b></i><em>${store.d.games[g.id]??'–'}</em></div>`).join('')}</div>
+   <div class="pbox"><h3>Lessons studied</h3><div class="badges">${LESSONS.map(l=>`<span class="badge ${store.d.lessons[l.id]?'on':''}">${l.title}</span>`).join('')}</div><h3 style="margin-top:14px">Lab experiments explored</h3><div class="badges">${LABS.map(m=>`<span class="badge ${store.d.labs[m.id]?'on':''}">${m.title}</span>`).join('')}</div></div>
+   <div class="pbox"><h3>Achievements</h3><div class="ach">${achievements().map(a=>`<div class="${a[2]?'on':''}"><b>${a[2]?a[0]:'🔒'}</b><span>${a[1]}</span></div>`).join('')}</div></div>
+   <div class="pbox"><h3>Start again</h3><p class="muted">Clear all saved answers, scores and badges on this device.</p><button class="btn" id="pg-reset">Reset my progress</button></div></div>`;
+  const s=$('#exchart'),draw=()=>{const W=s.clientWidth,H=s.clientHeight;if(!W)return;if(ex.length<1){s.innerHTML=`<text x="10" y="30" fill="currentColor" font-size="14">No exams yet.</text>`;return}
+   const X=i=>36+(W-56)*(ex.length===1?0.5:i/(ex.length-1)),Y=p=>H-26-(H-44)*p/100;
+   s.innerHTML=[0,50,100].map(p=>`<line x1="36" x2="${W-10}" y1="${Y(p)}" y2="${Y(p)}" stroke="currentColor" opacity=".25"/><text x="4" y="${Y(p)+4}" font-size="12" fill="currentColor">${p}%</text>`).join('')+
+    `<polyline points="${ex.map((e,i)=>X(i)+','+Y(e.p)).join(' ')}" fill="none" stroke="#f2711c" stroke-width="3"/>`+ex.map((e,i)=>`<circle cx="${X(i)}" cy="${Y(e.p)}" r="5" fill="#f2711c"><title>${esc(e.d)}: ${e.p}%</title></circle>${W>520||i===ex.length-1?`<text x="${X(i)}" y="${H-8}" font-size="11" text-anchor="middle" fill="currentColor">#${i+1}</text>`:''}`).join('')};
+  draw();this.ro&&this.ro.disconnect();this.ro=new ResizeObserver(draw);this.ro.observe(s);
+  $('#pg-reset').onclick=()=>dialog('<h3>Reset all progress?</h3><p>This clears every saved answer, exam score and game score on this device. It cannot be undone.</p>',[['Cancel',null],['Reset',()=>{store.d={items:{},games:{},labs:{},lessons:{},exams:[],draft:null};store.save();exam.P=null;exam.live=false;this.open()}]])}};
+
+/* ---------- DASHBOARD ---------- */
+const TILE_ICO=['<path d="M8 34 L20 10 L32 34Z" fill="#f2711c"/><circle cx="34" cy="14" r="6" fill="#1f78d1"/>','<circle cx="22" cy="22" r="14" fill="#2e8b57"/><ellipse cx="22" cy="22" rx="20" ry="7" fill="none" stroke="#0b5563" stroke-width="3"/>',
+ '<rect x="6" y="12" width="32" height="20" rx="8" fill="#d93a3a"/><circle cx="15" cy="22" r="3" fill="#fff"/><circle cx="29" cy="19" r="2.5" fill="#fff"/><circle cx="33" cy="25" r="2.5" fill="#fff"/>',
+ '<rect x="8" y="6" width="28" height="32" rx="5" fill="#c27c0e"/><path d="M14 16h16M14 22h16M14 28h10" stroke="#fff" stroke-width="3"/>','<circle cx="22" cy="22" r="16" fill="#0b5563"/><path d="M22 12v10l7 5" stroke="#fff" stroke-width="3" fill="none"/>',
+ '<rect x="8" y="24" width="6" height="14" fill="#1f78d1"/><rect x="19" y="14" width="6" height="24" fill="#2e8b57"/><rect x="30" y="6" width="6" height="32" fill="#f2711c"/>','<circle cx="22" cy="22" r="16" fill="#c62f2f"/><path d="M15 15l14 14M29 15L15 29" stroke="#fff" stroke-width="4"/>'];
+const home={open(){const ex=store.d.exams,ok=ITEMS.filter(x=>store.d.items[x.id]&&store.d.items[x.id].ok).length,mist=ITEMS.filter(x=>store.d.items[x.id]&&!store.d.items[x.id].ok).length;
+  $('#homeStats').innerHTML=`<div class="stat"><b>${ok}/${ITEMS.length}</b><span>questions correct</span></div><div class="stat"><b>${ex.length?ex.at(-1).p+'%':'–'}</b><span>last exam</span></div><div class="stat"><b>${Object.keys(store.d.labs).length}/5</b><span>labs explored</span></div>`;
+  const T=[['#learn','Start Learning','Five lessons and the key notes, with animations, flip cards and an equation calculator.',`${Object.keys(store.d.lessons).length}/5 lessons opened`],['#lab','Interactive Science Lab','3D models and simulations you can rotate and control.',`${Object.keys(store.d.labs).length}/5 labs explored`],
+   ['#games','Science Games','Graphs, calculations, sorting, a timed challenge and a class team battle.',`${Object.keys(store.d.games).length}/${GAMES.length} games played`],['#practice','Practice Questions',`All ${ITEMS.length} revision-sheet questions, one at a time, with instant feedback.`,`${ok} correct so far`],
+   ['#exam','Final Exam Simulation',`The full ${TOTAL}-mark exam with a countdown timer and a results report.`,ex.length?`Best: ${Math.max(...ex.map(e=>e.p))}%`:'Not taken yet'],['#progress','My Progress','Mastery by lesson, exam history and game scores.','Saved on this device'],['#mistakes','Review My Mistakes','Retry only the questions you got wrong.',mist?`${mist} to fix`:'Nothing to fix yet']];
+  $('#tiles').innerHTML=T.map((t,i)=>`<a class="tile" href="${t[0]}"><svg viewBox="0 0 44 44" aria-hidden="true">${TILE_ICO[i]}</svg><b>${t[1]}</b><em>${t[2]}</em><span class="meta">${t[3]}</span></a>`).join('');
+  $('#lstrip').innerHTML=LESSONS.map(l=>{const m=mastery(l.id);return `<a class="lcard" href="#learn" data-l="${l.id}" style="--c:${l.color}"><small>${l.unit}</small><b>${l.title}</b><div class="meter"><i style="width:${m.p}%"></i></div><small>${m.p}% mastered</small></a>`}).join('');
+  $$('#lstrip [data-l]').forEach(a=>a.onclick=()=>{learn.cur=a.dataset.l});hero.ensure()}};
+function achievements(){const ex=store.d.exams,ok=ITEMS.filter(x=>store.d.items[x.id]&&store.d.items[x.id].ok).length;return [
+ ['📘','Opened all five lessons',Object.keys(store.d.lessons).length>=5],['🔬','Explored all five labs',Object.keys(store.d.labs).length>=5],['🎮','Played every game',GAMES.every(g=>store.d.games[g.id]!=null)],
+ ['✅','Answered every practice question correctly',ok===ITEMS.length],['📝','Finished an exam',ex.length>0],['🏅','Scored 80% or more in an exam',ex.some(e=>e.p>=80)],['🏆','Full marks in an exam',ex.some(e=>e.p>=100)]]}
+/* ---------- router + animation loop ---------- */
+const ROUTES={home,learn,lab,games,practice,exam,progress,mistakes,teacher};
+function route(){let r=(location.hash||'#home').slice(1),sub=null;const k=r.indexOf('-');if(k>0){sub=r.slice(k+1);r=r.slice(0,k)}if(!ROUTES[r])r='home';
+ if(sub&&r==='lab'&&LABS.some(m=>m.id===sub))lab.cur=sub;if(sub&&r==='learn'&&(LBY[sub.toUpperCase()]||sub.toUpperCase()==='KN'))learn.cur=sub.toUpperCase();if(sub&&r==='practice'&&/^(s[1-4]|L[1-5]|all)$/i.test(sub))practice.f=sub[0]==='s'||sub==='all'?sub.toLowerCase():sub.toUpperCase();
+ $$('.view').forEach(v=>v.classList.toggle('on',v.id==='v-'+r));$$('#nav a').forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+r));
+ app.view=r;ROUTES[r].open();window.scrollTo(0,0)}
+const app={view:'home',lab};
+addEventListener('hashchange',route);
+let lastT=performance.now(),lastRead=0;
+function loop(t){const dt=Math.min(0.05,(t-lastT)/1000);lastT=t;
+ try{if(app.view==='home'&&hero.v)hero.frame(dt);
+  if(app.view==='lab'&&lab.mod){lab.frame(dt);if(t-lastRead>150){lastRead=t;const r=$('#labread');if(r)r.innerHTML=lab.mod.readout()}}}catch(e){console.error(e)}
+ requestAnimationFrame(loop)}
+route();requestAnimationFrame(loop);
+
+
+}
+</script>
+</body></html>
