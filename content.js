@@ -1,7 +1,7 @@
 /* =====================================================================
    SCIENCE HUB CONTENT FILE
    Edit this file with the Teacher panel (teacher.html), not by hand.
-   Saved 27/12/2026 (Semester 1 / Semester 2 added by Claude)
+   Saved 01/01/2027 (Semester 2 prepared for Grades 4-8 by Claude)
    ===================================================================== */
 window.SITE = {
   "settings": {
@@ -16,13 +16,101 @@ window.SITE = {
       "id": "g4",
       "name": "Grade 4",
       "color": "#c4471f",
-      "units": []
+      "units": [
+        {
+          "id": "t4",
+          "name": "Topic 4",
+          "semester": "s2",
+          "volume": "Volume 2",
+          "lessons": [
+            {
+              "id": "t4l3",
+              "name": "Lesson 3: Rocks, Minerals, and Soil"
+            },
+            {
+              "id": "t4l4",
+              "name": "Lesson 4: Weathering and Erosion"
+            }
+          ]
+        },
+        {
+          "id": "t5",
+          "name": "Topic 5",
+          "semester": "s2",
+          "volume": "Volume 2",
+          "lessons": [
+            {
+              "id": "t5l1",
+              "name": "Lesson 1: Tectonic Hazards"
+            }
+          ]
+        }
+      ],
+      "semesters": [
+        {
+          "id": "s1",
+          "name": "Semester 1"
+        },
+        {
+          "id": "s2",
+          "name": "Semester 2",
+          "layout": "volumes"
+        }
+      ]
     },
     {
       "id": "g5",
       "name": "Grade 5",
       "color": "#1d6a94",
-      "units": []
+      "units": [
+        {
+          "id": "t6",
+          "name": "Topic 6",
+          "semester": "s2",
+          "volume": "Volume 2",
+          "lessons": [
+            {
+              "id": "t6l1",
+              "name": "Lesson 1"
+            },
+            {
+              "id": "t6l2",
+              "name": "Lesson 2: Inner Solar System"
+            },
+            {
+              "id": "t6l3",
+              "name": "Lesson 3: Outer Solar System"
+            }
+          ]
+        },
+        {
+          "id": "t7",
+          "name": "Topic 7",
+          "semester": "s2",
+          "volume": "Volume 2",
+          "lessons": [
+            {
+              "id": "t7l1",
+              "name": "Lesson 1"
+            },
+            {
+              "id": "t7l2",
+              "name": "Lesson 2"
+            }
+          ]
+        }
+      ],
+      "semesters": [
+        {
+          "id": "s1",
+          "name": "Semester 1"
+        },
+        {
+          "id": "s2",
+          "name": "Semester 2",
+          "layout": "volumes"
+        }
+      ]
     },
     {
       "id": "g6",
@@ -67,6 +155,18 @@ window.SITE = {
             {
               "id": "u5l2",
               "name": "Lesson 2: The Water Cycle and Energy Flow"
+            }
+          ]
+        },
+        {
+          "id": "u6",
+          "name": "Unit 6",
+          "semester": "s2",
+          "volume": "Volume 2",
+          "lessons": [
+            {
+              "id": "u6l1",
+              "name": "Lesson 1"
             }
           ]
         }
@@ -132,6 +232,62 @@ window.SITE = {
               "name": "Lesson 3: Resource Availability and Population Change"
             }
           ]
+        },
+        {
+          "id": "u6",
+          "name": "Unit 6",
+          "semester": "s2",
+          "volume": "Volume 2",
+          "lessons": [
+            {
+              "id": "u6l1",
+              "name": "Lesson 1"
+            },
+            {
+              "id": "u6l2",
+              "name": "Lesson 2: Disturbances and Ecosystem Responses"
+            }
+          ]
+        },
+        {
+          "id": "u7",
+          "name": "Unit 7",
+          "semester": "s2",
+          "volume": "Volume 2",
+          "lessons": [
+            {
+              "id": "u7l1",
+              "name": "Lesson 1"
+            },
+            {
+              "id": "u7l2",
+              "name": "Lesson 2"
+            },
+            {
+              "id": "u7l3",
+              "name": "Lesson 3"
+            },
+            {
+              "id": "u7l4",
+              "name": "Lesson 4"
+            },
+            {
+              "id": "u7l5",
+              "name": "Lesson 5"
+            }
+          ]
+        },
+        {
+          "id": "u8",
+          "name": "Unit 8",
+          "semester": "s2",
+          "volume": "Volume 2",
+          "lessons": [
+            {
+              "id": "u8l1",
+              "name": "Lesson 1"
+            }
+          ]
         }
       ],
       "semesters": [
@@ -182,6 +338,26 @@ window.SITE = {
             {
               "id": "u4l2",
               "name": "Lesson 2: Magnetic Force, Magnetic Fields, and Magnetic Materials"
+            }
+          ]
+        },
+        {
+          "id": "u5s2",
+          "name": "Unit 5",
+          "semester": "s2",
+          "volume": "Volume 2",
+          "lessons": [
+            {
+              "id": "u5l1",
+              "name": "Lesson 1"
+            },
+            {
+              "id": "u5l2",
+              "name": "Lesson 2: Earth's Motion in Space"
+            },
+            {
+              "id": "u5l3",
+              "name": "Lesson 3: The Phases of the Moon"
             }
           ]
         }
@@ -1062,6 +1238,55 @@ window.SITE = {
       "t": 1798372937560,
       "action": "Organised into Semester 1 / Semester 2",
       "item": "Grade 8: all units, lessons and materials moved under Semester 1; empty Semester 2 added",
+      "grade": "g8",
+      "details": "added by Claude"
+    },
+    {
+      "t": 1798836969357,
+      "action": "Organised into Semester 1 / Semester 2",
+      "item": "Grade 4: Semester 1 and Semester 2 (volumes) added",
+      "grade": "g4",
+      "details": "added by Claude"
+    },
+    {
+      "t": 1798836969358,
+      "action": "Prepared Semester 2",
+      "item": "Grade 4: Volume 2 Topic 4 (2 lessons), Topic 5 (1 lessons) added, empty",
+      "grade": "g4",
+      "details": "added by Claude"
+    },
+    {
+      "t": 1798836969359,
+      "action": "Organised into Semester 1 / Semester 2",
+      "item": "Grade 5: Semester 1 and Semester 2 (volumes) added",
+      "grade": "g5",
+      "details": "added by Claude"
+    },
+    {
+      "t": 1798836969360,
+      "action": "Prepared Semester 2",
+      "item": "Grade 5: Volume 2 Topic 6 (3 lessons), Topic 7 (2 lessons) added, empty",
+      "grade": "g5",
+      "details": "added by Claude"
+    },
+    {
+      "t": 1798836969361,
+      "action": "Prepared Semester 2",
+      "item": "Grade 6: Volume 2 Unit 6 (1 lessons) added, empty",
+      "grade": "g6",
+      "details": "added by Claude"
+    },
+    {
+      "t": 1798836969362,
+      "action": "Prepared Semester 2",
+      "item": "Grade 7: Volume 2 Unit 6 (2 lessons), Unit 7 (5 lessons), Unit 8 (1 lessons) added, empty",
+      "grade": "g7",
+      "details": "added by Claude"
+    },
+    {
+      "t": 1798836969363,
+      "action": "Prepared Semester 2",
+      "item": "Grade 8: Volume 2 Unit 5 (3 lessons) added, empty",
       "grade": "g8",
       "details": "added by Claude"
     }
