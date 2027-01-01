@@ -228,7 +228,7 @@ window.SITE = {
       "type": "worksheet",
       "title": "Final Revision Worksheet (Word file)",
       "desc": "Printable student copy of the revision worksheet.",
-      "src": "materials/grade7/G7_Final_Revision_Worksheet.docx",
+      "src": "G7_Final_Revision_Worksheet.docx",
       "added": "2026-12-11",
       "semester": "s1"
     },
@@ -431,7 +431,7 @@ window.SITE = {
       "type": "worksheet",
       "title": "Final Revision Worksheet (Word file)",
       "desc": "Printable student copy of the revision worksheet.",
-      "src": "materials/grade6/G6_Final_Revision_Worksheet.docx",
+      "src": "G6_Final_Revision_Worksheet.docx",
       "added": "2026-12-12",
       "semester": "s1"
     },
@@ -464,7 +464,7 @@ window.SITE = {
       "type": "worksheet",
       "title": "Lesson worksheet (Word file)",
       "desc": "Printable lesson worksheet.",
-      "src": "materials/grade6/G6_WS_Unit3_Lesson4_Energy.docx",
+      "src": "G6_WS_Unit3_Lesson4_Energy.docx",
       "added": "2026-12-12"
     },
     {
@@ -496,7 +496,7 @@ window.SITE = {
       "type": "worksheet",
       "title": "Lesson worksheet (Word file)",
       "desc": "Printable lesson worksheet.",
-      "src": "materials/grade6/G6_WS_Unit4_Lesson1_Thermal_Energy.docx",
+      "src": "G6_WS_Unit4_Lesson1_Thermal_Energy.docx",
       "added": "2026-12-12"
     },
     {
@@ -528,7 +528,7 @@ window.SITE = {
       "type": "worksheet",
       "title": "Lesson worksheet (Word file)",
       "desc": "Printable lesson worksheet.",
-      "src": "materials/grade6/G6_WS_Unit4_Lesson2_Heat_Transfer.docx",
+      "src": "G6_WS_Unit4_Lesson2_Heat_Transfer.docx",
       "added": "2026-12-12"
     },
     {
