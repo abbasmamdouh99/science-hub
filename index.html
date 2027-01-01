@@ -27,6 +27,9 @@
 .semtabs{display:flex;flex-wrap:wrap;gap:10px;margin:14px 0 4px}.semtabs button{display:flex;flex-direction:column;align-items:flex-start;min-width:170px;min-height:56px;padding:8px 18px;border-radius:14px;border:2px solid var(--line);background:var(--panel);color:var(--ink);font:inherit;cursor:pointer;text-align:left}
 .semtabs button b{font-size:17px}.semtabs button small{color:var(--mute);font-size:13px}.semtabs button[aria-selected=true]{background:var(--gc);border-color:var(--gc);color:#fff}.semtabs button[aria-selected=true] small{color:rgb(255 255 255/.85)}
 .semh{margin-top:18px;font-size:clamp(22px,2.6vw,28px)}
+.volh{margin:26px 0 0;padding:10px 16px;border-radius:14px;background:color-mix(in srgb,var(--gc) 14%,transparent);color:var(--gc);font-size:clamp(20px,2.4vw,26px)}
+.secs{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px}.sec{border:1.5px solid var(--line);border-radius:14px;padding:12px}.sec h4{margin:0 0 8px;font-size:16px;display:flex;align-items:center;gap:8px}.sec h4 .dot{width:10px;height:10px;border-radius:50%;background:var(--gc)}.sec .grid{grid-template-columns:1fr!important}.sec .soon{color:var(--mute);font-size:14px;font-style:italic}
+.plan{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:12px}.plan span{border:1.5px solid var(--line);border-radius:999px;padding:4px 12px;font-size:14px}
 .news li{margin:6px 0}
 @media(max-width:900px){.shelf{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-width:560px){.shelf{grid-template-columns:repeat(2,minmax(0,1fr))}.spine{min-height:150px}.spine .n{font-size:56px}}
@@ -89,6 +92,15 @@ function grade(gid) { const g = site.grades.find(x => x.id === gid); if (!g || !
   const semCount = sid => all.filter(m => HUB.matSem(site, m) === sid).length;
   const draw = () => { const f = m => filt === 'all' || m.type === filt, inSem = x => !useSem || HUB.semOf(x) === sem;
     const units = g.units.filter(inSem), gen = all.filter(m => !m.lesson && inSem(m) && f(m)), sName = useSem ? HUB.semName(g, sem) : '';
+    if (useSem && HUB.volLayout(g, sem)) { const vols = []; units.forEach(u => { const v = (u.volume || '').trim(); let b = vols.find(x => x.v === v); if (!b) vols.push(b = { v, us: [] }); b.us.push(u); });
+      const lessonBox = l => { const ms = all.filter(m => m.lesson === l.id && f(m));
+        return `<div class="lesson card"><h3>${esc(l.name)}</h3><div class="secs">${HUB.SECTIONS.map(s => { const sm = ms.filter(m => HUB.secOf(m) === s.id);
+          return `<div class="sec"><h4><span class="dot"></span>${esc(s.name)}</h4>${sm.length ? `<div class="grid">${sm.map(card).join('')}</div>` : '<div class="soon">Coming soon</div>'}</div>`; }).join('')}</div></div>`; };
+      $('#gb').innerHTML = `<h2 class="semh">${esc(sName)}</h2>` +
+        (gen.length ? `<section class="unit"><h2>For the whole grade · ${esc(sName)}</h2><div class="grid g3" style="margin-top:12px">${gen.map(card).join('')}</div></section>` : '') +
+        (vols.length ? vols.map(b => (b.v ? `<h2 class="volh">${esc(b.v)}</h2>` : '') + b.us.map(u => `<section class="unit"><h2>${esc(u.name)}</h2>${u.lessons.map(lessonBox).join('') || '<div class="empty">Lessons are coming soon.</div>'}</section>`).join('')).join('')
+          : `<div class="empty" style="margin-top:20px"><b>${esc(sName)} is coming soon.</b><br>Your teacher will add each volume, unit and lesson here. Every lesson will have:<div class="plan">${HUB.SECTIONS.map(s => `<span>${esc(s.name)}</span>`).join('')}</div></div>`);
+      bindCards($('#gb')); return; }
     $('#gb').innerHTML = (useSem ? `<h2 class="semh">${esc(sName)}</h2>` : '') +
       (gen.length ? `<section class="unit"><h2>For the whole grade${useSem ? ' · ' + esc(sName) : ''}</h2><div class="grid g3" style="margin-top:12px">${gen.map(card).join('')}</div></section>` : '') +
       (units.length ? units.map(u => `<section class="unit"><h2>${esc(u.name)}</h2>${u.lessons.map(l => { const ms = all.filter(m => m.lesson === l.id && f(m));
