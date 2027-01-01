@@ -60,7 +60,8 @@ const gradeSel = (id, sel) => `<select id="${id}">${site().grades.map(g => `<opt
 const gObj = id => site().grades.find(x => x.id === id);
 const semSel = (id, gid, sel, all) => `<select id="${id}">${all ? `<option value="">All semesters</option>` : ''}${HUB.sems(gObj(gid)).map(s => `<option value="${esc(s.id)}" ${s.id === sel ? 'selected' : ''}>${esc(s.name)}</option>`).join('')}</select>`;
 const useSem = (g, sid) => { if (g && sid && sid !== 's1' && !(Array.isArray(g.semesters) && g.semesters.length)) g.semesters = clone(HUB.SEMS); };
-const TYPEHINT = { presentation: 'Presentation (PowerPoint)', simulation: 'Simulation / HTML app', worksheet: 'Worksheet (Word or PDF)', lesson: 'Lesson (PDF or notes)' };
+const TYPEHINT = { presentation: 'Presentation (PowerPoint)', simulation: 'Simulation / HTML app', worksheet: 'Worksheet (Word or PDF)', lesson: 'Lesson (PDF or notes)', homework: 'Homework (Word, PDF or link)' };
+const secSel = (id, sel) => `<select id="${id}">${HUB.SECTIONS.map(s => `<option value="${s.id}" ${s.id === sel ? 'selected' : ''}>${esc(s.name)}</option>`).join('')}</select>`;
 let curSem = '';
 const lessonOpts = (gid, sel, sem) => { const g = gObj(gid); sem = sem || 's1'; return `<option value="">The whole grade · ${esc(HUB.semName(g, sem))} (not one lesson)</option>` + (g ? g.units.filter(u => HUB.semOf(u) === sem).map(u => `<optgroup label="${esc(u.name)}">${u.lessons.map(l => `<option value="${esc(l.id)}" ${l.id === sel ? 'selected' : ''}>${esc(l.name)}</option>`).join('')}</optgroup>`).join('') : ''); };
 
@@ -85,7 +86,7 @@ function form(m) {
   $('#form').innerHTML = `<div class="card" style="margin-bottom:16px;border-color:var(--gold)"><h2>${edit ? 'Edit material' : 'Add a material'}</h2><div class="form" style="margin-top:12px">
     <label class="f">Title<input type="text" id="fT" value="${esc(m.title)}" placeholder="e.g. Unit 3 Lesson 1 slides"></label>
     <label class="f">Type<select id="fY">${Object.entries(HUB.TYPES).map(([k, v]) => `<option value="${k}" ${k === m.type ? 'selected' : ''}>${esc(TYPEHINT[k] || v[0])}</option>`).join('')}</select></label>
-    <label class="f">Grade${gradeSel('fG', m.grade)}</label><label class="f">Semester${semSel('fSm', m.grade, sem0)}</label><label class="f">Lesson<select id="fL">${lessonOpts(m.grade, m.lesson, sem0)}</select></label></div>
+    <label class="f">Grade${gradeSel('fG', m.grade)}</label><label class="f">Semester${semSel('fSm', m.grade, sem0)}</label><label class="f">Lesson<select id="fL">${lessonOpts(m.grade, m.lesson, sem0)}</select></label><label class="f" id="fSecW">Section of the lesson <span>(Volume semesters)</span>${secSel('fSec', HUB.secOf(m))}</label></div>
     <label class="f" style="margin-top:12px">Short description <span>(optional)</span><input type="text" id="fD" value="${esc(m.desc || '')}"></label>
     <fieldset style="border:1px solid var(--line);border-radius:12px;margin-top:12px;padding:12px"><legend style="font-weight:600;padding:0 6px">Where is it?</legend>
       <div class="row"><label><input type="radio" name="src" value="file" ${!web ? 'checked' : ''}> A file in the website folder (PPT, PDF, Word, video, picture, HTML simulation)</label><label><input type="radio" name="src" value="web" ${web ? 'checked' : ''}> A web link (YouTube, PhET, Google Slides, OneDrive…)</label></div>
@@ -100,13 +101,14 @@ function form(m) {
   $$('[name=src]').forEach(r => r.onchange = () => { const w = $('[name=src]:checked').value === 'web'; $('#srcF').hidden = w; $('#srcW').hidden = !w; });
   $('#fFile').onchange = e => { const f = e.target.files[0]; if (!f) return; $('#fP').value = gFolder($('#fG').value) + f.name; if (!$('#fT').value) $('#fT').value = f.name.replace(/\.[^.]+$/, '').replace(/[_-]+/g, ' ');
     const x = HUB.ext(f.name); $('#fY').value = { ppt: 'presentation', pptx: 'presentation', pdf: 'lesson', doc: 'worksheet', docx: 'worksheet', mp4: 'video', webm: 'video', png: 'image', jpg: 'image', jpeg: 'image', html: 'simulation', htm: 'simulation' }[x] || $('#fY').value;
-    $('#fN').checked = ['html', 'htm'].includes(x); hint(); };
+    $('#fN').checked = ['html', 'htm'].includes(x); $('#fSec').value = HUB.secOf({ type: $('#fY').value }); hint(); };
+  $('#fY').onchange = () => { $('#fSec').value = HUB.secOf({ type: $('#fY').value }); };
   $('#fP').oninput = hint; hint();
   $('#fC').onclick = () => $('#form').innerHTML = '';
   $('#fS').onclick = () => { const w = $('[name=src]:checked').value === 'web', src = w ? $('#fU').value.trim() : $('#fP').value.trim().replace(/^\/+/, ''), title = $('#fT').value.trim();
     const err = !title ? 'Please give it a title.' : !src ? 'Please choose a file or type a web address.' : w && !/^https:\/\//i.test(src) ? 'Web addresses must start with https://' : '';
     if (err) { $('#fErr').innerHTML = `<div class="fb no" style="margin-top:10px">${err}</div>`; return; }
-    Object.assign(m, { title, type: $('#fY').value, grade: $('#fG').value, lesson: $('#fL').value, desc: $('#fD').value.trim(), src, newtab: $('#fN').checked });
+    Object.assign(m, { title, type: $('#fY').value, grade: $('#fG').value, lesson: $('#fL').value, desc: $('#fD').value.trim(), src, newtab: $('#fN').checked, section: $('#fSec').value });
     const sm = $('#fSm').value || 's1'; if (m.lesson) delete m.semester; else { m.semester = sm; useSem(gObj(m.grade), sm); }
     if (edit) { const i = site().materials.findIndex(x => x.id === m.id); site().materials[i] = m; change('Edited material', m.title, m.grade); }
     else { m.id = uid('m'); m.added = new Date().toISOString().slice(0, 10); site().materials.push(m); change('Added material', m.title, m.grade, [HUB.semName(gObj(m.grade), HUB.matSem(site(), m)), ...(HUB.lessonName(site(), m.grade, m.lesson) || [])].join(' · ')); }
@@ -121,14 +123,15 @@ function les() {
       <label class="f">Grade name<input type="text" id="gn" value="${esc(g.name)}"></label><label class="f">Colour<input type="color" id="gc" value="${esc(g.color)}" style="min-height:44px;width:70px"></label></div>
     ${HUB.sems(g).map(sm => { const us = g.units.map((u, ui) => [u, ui]).filter(([u]) => HUB.semOf(u) === sm.id);
       return `<div class="card semcard" style="margin-top:14px"><h2>${esc(sm.name)} <span class="mute" style="font-size:15px;font-weight:400">· ${us.length} unit${us.length === 1 ? '' : 's'}</span></h2>
-      ${us.map(([u, ui]) => `<div class="u"><div class="uhead"><input type="text" value="${esc(u.name)}" data-un="${ui}" aria-label="Unit name"><select data-usem="${ui}" aria-label="Semester of this unit" style="min-height:38px;width:150px;flex:none">${HUB.sems(g).map(x => `<option value="${esc(x.id)}" ${x.id === sm.id ? 'selected' : ''}>${esc(x.name)}</option>`).join('')}</select><button class="btn sm" data-uup="${ui}" aria-label="Move unit up">↑</button><button class="btn sm danger" data-udel="${ui}">Delete unit</button></div>
+      ${us.map(([u, ui]) => `<div class="u"><div class="uhead">${HUB.volLayout(g, sm.id) ? `<input type="text" value="${esc(u.volume || '')}" data-uvol="${ui}" aria-label="Volume" placeholder="Volume" style="max-width:150px;flex:none">` : ''}<input type="text" value="${esc(u.name)}" data-un="${ui}" aria-label="Unit name"><select data-usem="${ui}" aria-label="Semester of this unit" style="min-height:38px;width:150px;flex:none">${HUB.sems(g).map(x => `<option value="${esc(x.id)}" ${x.id === sm.id ? 'selected' : ''}>${esc(x.name)}</option>`).join('')}</select><button class="btn sm" data-uup="${ui}" aria-label="Move unit up">↑</button><button class="btn sm danger" data-udel="${ui}">Delete unit</button></div>
       ${u.lessons.map((l, li) => `<div class="l"><input type="text" value="${esc(l.name)}" data-ln="${ui}.${li}" aria-label="Lesson name"><button class="btn sm" data-lup="${ui}.${li}" aria-label="Move lesson up">↑</button><button class="btn sm danger" data-ldel="${ui}.${li}">Delete</button></div>`).join('')}
-      <button class="btn sm" data-ladd="${ui}" style="margin-top:6px">+ Add lesson</button></div>`).join('') || `<p class="mute">No units in ${esc(sm.name)} yet. Add a unit, then its lessons; then attach worksheets, PowerPoints and HTML simulations to each lesson in Materials.</p>`}
+      <button class="btn sm" data-ladd="${ui}" style="margin-top:6px">+ Add lesson</button></div>`).join('') || `<p class="mute">No units in ${esc(sm.name)} yet. ${HUB.volLayout(g, sm.id) ? 'Add a unit (type its volume in the Volume box), then its lessons; then in Materials attach files to each lesson under Lesson Explanation, Simulations, Worksheets or Homework.' : 'Add a unit, then its lessons; then attach worksheets, PowerPoints and HTML simulations to each lesson in Materials.'}</p>`}
       <div class="row" style="margin-top:14px"><button class="btn pri" data-uadd="${esc(sm.id)}">+ Add unit to ${esc(sm.name)}</button></div></div>`; }).join('')}
     <div class="row" style="margin-top:14px"><button class="btn" id="gadd">+ Add a new grade</button></div>`;
   $('#gsel').onchange = e => { curGrade = e.target.value; les(); };
   $('#gn').onchange = e => { const old = g.name; g.name = e.target.value.trim() || old; change('Renamed grade', `${old} → ${g.name}`, g.id); };
   $('#gc').onchange = e => { g.color = e.target.value; change('Changed grade colour', g.name, g.id); };
+  $$('[data-uvol]').forEach(i => i.onchange = () => { const u = g.units[+i.dataset.uvol]; u.volume = i.value.trim(); change('Set volume', `${u.name} → ${u.volume || '(none)'}`, g.id); });
   $$('[data-un]').forEach(i => i.onchange = () => { const u = g.units[+i.dataset.un], old = u.name; u.name = i.value.trim() || old; change('Renamed unit', `${old} → ${u.name}`, g.id); });
   $$('[data-ln]').forEach(i => i.onchange = () => { const [a, b] = i.dataset.ln.split('.').map(Number), l = g.units[a].lessons[b], old = l.name; l.name = i.value.trim() || old; change('Renamed lesson', `${old} → ${l.name}`, g.id); });
   $$('[data-uup]').forEach(b => b.onclick = () => { const i = +b.dataset.uup, sm = HUB.semOf(g.units[i]); let j = i - 1; while (j >= 0 && HUB.semOf(g.units[j]) !== sm) j--; if (j >= 0) { [g.units[j], g.units[i]] = [g.units[i], g.units[j]]; persist(); les(); } });
@@ -141,7 +144,7 @@ function les() {
     if (!confirm(`Delete “${l.name}”${n ? ` and its ${n} material link${n > 1 ? 's' : ''}` : ''}?`)) return;
     site().materials = site().materials.filter(m => !(m.grade === g.id && m.lesson === l.id)); g.units[a].lessons.splice(i, 1); change('Removed lesson', l.name, g.id); les(); });
   $$('[data-ladd]').forEach(b => b.onclick = () => { const u = g.units[+b.dataset.ladd], l = { id: uid('l'), name: `Lesson ${u.lessons.length + 1}: ` }; u.lessons.push(l); change('Added lesson', `${HUB.semName(g, HUB.semOf(u))} · ${u.name} · ${l.name}`, g.id); les(); $(`[data-ln="${b.dataset.ladd}.${u.lessons.length - 1}"]`).focus(); });
-  $$('[data-uadd]').forEach(b => b.onclick = () => { const sm = b.dataset.uadd, u = { id: uid('u'), name: `Unit ${g.units.length + 1}`, semester: sm, lessons: [] }; useSem(g, sm); g.units.push(u); change('Added unit', `${HUB.semName(g, sm)} · ${u.name}`, g.id); les(); const ins = $$('[data-un]'); const last = ins.find(x => +x.dataset.un === g.units.length - 1); if (last) { last.focus(); last.select(); } });
+  $$('[data-uadd]').forEach(b => b.onclick = () => { const sm = b.dataset.uadd, u = { id: uid('u'), name: `Unit ${g.units.length + 1}`, semester: sm, lessons: [] }; useSem(g, sm); if (HUB.volLayout(g, sm)) { const prev = g.units.filter(x => HUB.semOf(x) === sm && x.volume).at(-1); u.volume = prev ? prev.volume : 'Volume 2'; } g.units.push(u); change('Added unit', `${HUB.semName(g, sm)} · ${u.name}`, g.id); les(); const ins = $$('[data-un]'); const last = ins.find(x => +x.dataset.un === g.units.length - 1); if (last) { last.focus(); last.select(); } });
   $('#gadd').onclick = () => { const n = prompt('Name of the new grade (e.g. Grade 9)'); if (!n) return; const id = uid('g'); site().grades.push({ id, name: n, color: '#5d6268', semesters: clone(HUB.SEMS), units: [] }); curGrade = id; change('Added grade', n, id); les(); };
 }
 
