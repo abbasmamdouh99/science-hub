@@ -38,6 +38,7 @@
     worksheet: ['Worksheet', 'M6 3h9l4 4v14H6zM9 12h7M9 16h7M9 8h3', '#9a6b12'],
     game: ['Game', 'M6 9h12a4 4 0 0 1 0 8l-2-2H8l-2 2a4 4 0 0 1 0-8zM8 11v3M6.5 12.5h3', '#6b4fa8'],
     image: ['Picture', 'M4 5h16v14H4zM4 16l5-5 4 4 3-3 4 4M15 9h.01', '#2f8f8f'],
+    homework: ['Homework', 'M4 20h16M6 20V9l6-5 6 5v11M10 20v-6h4v6', '#a23b72'],
     link: ['Web link', 'M10 14a4 4 0 0 0 6 0l3-3a4 4 0 0 0-6-6l-1 1M14 10a4 4 0 0 0-6 0l-3 3a4 4 0 0 0 6 6l1-1', '#5d6268'],
     other: ['Other', 'M6 3h9l4 4v14H6z', '#5d6268']
   };
@@ -53,5 +54,10 @@
   H.semOf = x => (x && x.semester) || 's1';
   H.semName = (g, sid) => (H.sems(g).find(s => s.id === sid) || { name: sid === 's2' ? 'Semester 2' : 'Semester 1' }).name;
   H.matSem = (site, m) => { if (!m.lesson) return H.semOf(m); const g = site.grades.find(x => x.id === m.grade); for (const u of g?.units || []) if (u.lessons.some(l => l.id === m.lesson)) return H.semOf(u); return H.semOf(m); };
+  // Volume layout (Semester 2): Volume → Unit → Lesson, each lesson split into four sections
+  H.SECTIONS = [{ id: 'explain', name: 'Lesson Explanation' }, { id: 'sim', name: 'Simulations' }, { id: 'worksheet', name: 'Worksheets' }, { id: 'homework', name: 'Homework' }];
+  H.secOf = m => (m && m.section && H.SECTIONS.some(s => s.id === m.section)) ? m.section : ({ simulation: 'sim', game: 'sim', worksheet: 'worksheet', homework: 'homework' }[m && m.type] || 'explain');
+  H.secName = id => (H.SECTIONS.find(s => s.id === id) || H.SECTIONS[0]).name;
+  H.volLayout = (g, sid) => !!(g && Array.isArray(g.semesters) && (g.semesters.find(s => s.id === sid) || {}).layout === 'volumes');
   H.fmtDate = t => new Date(t).toLocaleString(undefined, { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' });
 })();
