@@ -1,7 +1,7 @@
 /* =====================================================================
    SCIENCE HUB CONTENT FILE
    Edit this file with the Teacher panel (teacher.html), not by hand.
-   Saved 01/01/2027 (Semester 2 prepared for Grades 4-8 by Claude)
+   Saved 02/01/2027 (Grades 4-5 topics without volume, by Claude)
    ===================================================================== */
 window.SITE = {
   "settings": {
@@ -21,7 +21,6 @@ window.SITE = {
           "id": "t4",
           "name": "Topic 4",
           "semester": "s2",
-          "volume": "Volume 2",
           "lessons": [
             {
               "id": "t4l3",
@@ -37,7 +36,6 @@ window.SITE = {
           "id": "t5",
           "name": "Topic 5",
           "semester": "s2",
-          "volume": "Volume 2",
           "lessons": [
             {
               "id": "t5l1",
@@ -67,7 +65,6 @@ window.SITE = {
           "id": "t6",
           "name": "Topic 6",
           "semester": "s2",
-          "volume": "Volume 2",
           "lessons": [
             {
               "id": "t6l1",
@@ -87,7 +84,6 @@ window.SITE = {
           "id": "t7",
           "name": "Topic 7",
           "semester": "s2",
-          "volume": "Volume 2",
           "lessons": [
             {
               "id": "t7l1",
@@ -1288,6 +1284,13 @@ window.SITE = {
       "action": "Prepared Semester 2",
       "item": "Grade 8: Volume 2 Unit 5 (3 lessons) added, empty",
       "grade": "g8",
+      "details": "added by Claude"
+    },
+    {
+      "t": 1798869829071,
+      "action": "Removed volume",
+      "item": "Grades 4 and 5: Semester 2 shows topics only (no volume)",
+      "grade": "g4",
       "details": "added by Claude"
     }
   ]
